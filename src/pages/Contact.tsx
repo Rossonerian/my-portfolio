@@ -1,15 +1,15 @@
 import { ArrowUpRight, Mail } from "lucide-react";
 import { SiGithub, SiX } from "@icons-pack/react-simple-icons";
-import DecryptedText from "@/components/bits/DecryptedText";
-import { CopyEmail } from "@/components/CopyEmail";
-import { ExternalLink } from "@/components/ExternalLink";
-import { LocalTime } from "@/components/LocalTime";
 import { Container } from "@/components/layout/Container";
+import { PageHeader } from "@/components/layout/PageHeader";
 import { Section } from "@/components/layout/Section";
 import { Button } from "@/components/ui/button";
 import { profile } from "@/data/profile";
 import { useDocumentTitle } from "@/lib/document-title";
 import { isFilled } from "@/lib/placeholders";
+import { CopyEmail } from "@/components/CopyEmail";
+import { ExternalLink } from "@/components/ExternalLink";
+import { LocalTime } from "@/components/LocalTime";
 
 export default function Contact() {
   useDocumentTitle(
@@ -24,24 +24,11 @@ export default function Contact() {
   return (
     <Container>
       <Section className="space-y-10">
-        <header className="space-y-3">
-          <div className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
-            <DecryptedText
-              text="Contact"
-              animateOn="hover"
-              speed={35}
-              maxIterations={8}
-            />
-          </div>
-          <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground">
-            Get in Touch
-          </h1>
-          {isFilled(profile.contactNote) && (
-            <p className="max-w-xl text-sm sm:text-[15px] leading-relaxed text-muted-foreground">
-              {profile.contactNote}
-            </p>
-          )}
-        </header>
+        <PageHeader
+          kicker="Contact"
+          title="Get in Touch"
+          description={isFilled(profile.contactNote) ? profile.contactNote : undefined}
+        />
 
         <div className="rounded-xl border border-border bg-surface p-6 space-y-6">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border/70 pb-4">

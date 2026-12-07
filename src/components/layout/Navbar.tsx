@@ -3,15 +3,16 @@ import { Link, useLocation } from "react-router";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { Kbd } from "@/components/ui/kbd";
 import { commandShortcutLabel } from "@/lib/platform";
+import { prefetchRoute } from "@/lib/prefetch";
 import { cn } from "@/lib/utils";
 import { Container } from "./Container";
 import { MobileNav } from "./MobileNav";
 
 const NAV_LINKS = [
-  { label: "Projects", to: "/projects", sectionId: "projects" },
-  { label: "Highlights", to: "/highlights", sectionId: "highlights" },
-  { label: "Blogs", to: "/blogs", sectionId: "blogs" },
-  { label: "Uses", to: "/uses", sectionId: "uses" },
+  { label: "Projects", to: "/projects", sectionId: "work" },
+  { label: "Highlights", to: "/highlights", sectionId: "experience" },
+  { label: "Blogs", to: "/blogs", sectionId: "experience" },
+  { label: "Uses", to: "/uses", sectionId: "stack" },
 ] as const;
 
 interface NavbarProps {
@@ -80,6 +81,8 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
                 <Link
                   key={link.to}
                   to={link.to}
+                  onMouseEnter={() => prefetchRoute(link.to)}
+                  onFocus={() => prefetchRoute(link.to)}
                   className={cn(
                     "relative px-2.5 py-1.5 text-sm transition-colors duration-150 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                     active

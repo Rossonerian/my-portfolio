@@ -1,10 +1,17 @@
 import { Container } from "@/components/layout/Container";
 import { Section } from "@/components/layout/Section";
+import { RouteLoader } from "@/components/RouteLoader";
 import { Skeleton } from "@/components/ui/skeleton";
 
 export function PageSkeleton() {
   return (
-    <div className="min-h-screen" aria-busy="true" aria-label="Loading page">
+    <div
+      className="min-h-screen"
+      role="status"
+      aria-busy="true"
+      aria-label="Loading page"
+    >
+      <RouteLoader />
       <Container>
         <Section className="space-y-8 pt-12 sm:pt-16">
           <div className="space-y-3">

@@ -2,9 +2,12 @@ import { ArrowUpRight } from "lucide-react";
 import { ExternalLink } from "@/components/ExternalLink";
 import { Reveal } from "@/components/Reveal";
 import { highlights } from "@/data/highlights";
+import type { Highlight } from "@/data/types";
 
 export function HighlightsTimeline({ limit }: { limit?: number }) {
-  const items = limit ? highlights.slice(0, limit) : highlights;
+  const items: readonly Highlight[] = limit
+    ? highlights.slice(0, limit)
+    : highlights;
 
   return (
     <div className="divide-y divide-border/60 border-y border-border/60">
@@ -16,18 +19,9 @@ export function HighlightsTimeline({ limit }: { limit?: number }) {
         >
           <div className="flex flex-col gap-2 sm:flex-row sm:gap-6">
             <div className="sm:w-28 sm:shrink-0 pt-0.5">
-              {"date" in item && item.date ? (
-                <span className="font-mono text-xs tabular-nums text-muted-foreground">
-                  {item.date}
-                </span>
-              ) : (
-                <span
-                  className="font-mono text-xs text-muted-foreground"
-                  aria-hidden="true"
-                >
-                  —
-                </span>
-              )}
+              <span className="font-mono text-xs tabular-nums text-muted-foreground">
+                {item.date ?? item.category ?? "Highlight"}
+              </span>
             </div>
 
             <div className="min-w-0 flex-1 space-y-1.5">

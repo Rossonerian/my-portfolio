@@ -1,224 +1,146 @@
 import { Link } from "react-router";
 import { ArrowRight } from "lucide-react";
-import DecryptedText from "@/components/bits/DecryptedText";
 import { BlogList } from "@/components/BlogList";
 import { CurrentlyBuilding } from "@/components/CurrentlyBuilding";
-import { GithubGraph } from "@/components/GithubGraph";
 import { Hero } from "@/components/Hero";
 import { HighlightsTimeline } from "@/components/HighlightsTimeline";
 import { Container } from "@/components/layout/Container";
+import { SectionHeader } from "@/components/layout/PageHeader";
 import { Section } from "@/components/layout/Section";
 import { PortfolioStats } from "@/components/PortfolioStats";
 import { ProjectCard } from "@/components/ProjectCard";
 import { Quote } from "@/components/Quote";
 import { Reveal } from "@/components/Reveal";
+import { SectionJumpNav } from "@/components/SectionJumpNav";
 import { TechMarquee } from "@/components/TechMarquee";
-import { UsesPreview } from "@/components/UsesPreview";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { projects } from "@/data/projects";
 import { siteConfig } from "@/data/site";
 import { useDocumentTitle } from "@/lib/document-title";
 
+const SHIPPED_FLAGSHIP_SLUGS = [
+  "pearl",
+  "paisaproof",
+  "axiom",
+  "glassmail",
+] as const;
+
 export default function Home() {
   useDocumentTitle(siteConfig.title, siteConfig.description);
 
-  const featuredProjects = projects.filter((p) => p.featured).slice(0, 6);
+  const shippedFlagships = SHIPPED_FLAGSHIP_SLUGS.map((slug) =>
+    projects.find((p) => p.slug === slug),
+  ).filter((p): p is (typeof projects)[number] => Boolean(p));
 
   return (
-    <Container>
-      <Section id="hero" className="pt-12 sm:pt-16">
-        <Hero />
-      </Section>
+    <>
+      <Container>
+        <Section id="hero" className="pt-8 sm:pt-12 pb-8 md:pb-10">
+          <Hero />
+        </Section>
 
-      <Section id="building" className="border-t border-border/60">
-        <div className="space-y-6">
-          <div className="space-y-1.5">
-            <div className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
-              <DecryptedText
-                text="01 / Building Now"
-                animateOn="hover"
-                speed={35}
-                maxIterations={8}
-              />
-            </div>
-            <h2 className="text-lg sm:text-xl font-semibold tracking-tight text-foreground">
-              Currently Building
-            </h2>
+        <Section id="work" className="border-t border-border/60">
+          <div className="space-y-6">
+            <SectionHeader
+              kicker="01 / Work & Builds"
+              title="Selected Work"
+              action={{ label: `All ${projects.length} Projects`, to: "/projects" }}
+            />
+
+            <Tabs defaultValue="building" className="space-y-5">
+              <TabsList>
+                <TabsTrigger value="building">Building Now</TabsTrigger>
+                <TabsTrigger value="shipped">Shipped Flagships</TabsTrigger>
+              </TabsList>
+
+              <TabsContent value="building">
+                <CurrentlyBuilding />
+              </TabsContent>
+
+              <TabsContent value="shipped">
+                <Reveal>
+                  <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                    {shippedFlagships.map((project) => (
+                      <ProjectCard key={project.slug} project={project} />
+                    ))}
+                  </div>
+                </Reveal>
+              </TabsContent>
+            </Tabs>
           </div>
+        </Section>
 
-          <CurrentlyBuilding />
-        </div>
-      </Section>
+        <Section id="stack" className="border-t border-border/60">
+          <TechMarquee />
+        </Section>
 
-      <Section id="technologies" className="border-t border-border/60">
-        <TechMarquee />
-      </Section>
+        <Section id="experience" className="border-t border-border/60">
+          <Reveal className="space-y-6">
+            <SectionHeader
+              kicker="03 / Experience & Writing"
+              title="Background & Notes"
+            />
 
-      <Section id="projects" className="border-t border-border/60">
-        <Reveal className="space-y-6">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div className="space-y-1.5">
-              <div className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
-                <DecryptedText
-                  text="03 / Projects"
-                  animateOn="hover"
-                  speed={35}
-                  maxIterations={8}
-                />
-              </div>
-              <h2 className="text-lg sm:text-xl font-semibold tracking-tight text-foreground">
-                Featured Work
-              </h2>
-            </div>
+            <Tabs defaultValue="highlights" className="space-y-5">
+              <TabsList>
+                <TabsTrigger value="highlights">
+                  Experience &amp; Hackathons
+                </TabsTrigger>
+                <TabsTrigger value="writing">Technical Notes</TabsTrigger>
+              </TabsList>
 
-            <Link
-              to="/projects"
-              className="group inline-flex items-center gap-1.5 font-mono text-xs text-muted-foreground transition-colors duration-150 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
-            >
-              <span>View all Projects</span>
-              <ArrowRight
-                className="size-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
-                aria-hidden="true"
-              />
-            </Link>
+              <TabsContent value="highlights" className="space-y-4">
+                <HighlightsTimeline limit={4} />
+                <div className="flex justify-end">
+                  <Link
+                    to="/highlights"
+                    className="group inline-flex items-center gap-1.5 font-mono text-xs text-muted-foreground transition-colors duration-150 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
+                  >
+                    <span>All highlights</span>
+                    <ArrowRight
+                      className="size-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
+                      aria-hidden="true"
+                    />
+                  </Link>
+                </div>
+              </TabsContent>
+
+              <TabsContent value="writing" className="space-y-4">
+                <BlogList limit={2} />
+                <div className="flex justify-end">
+                  <Link
+                    to="/blogs"
+                    className="group inline-flex items-center gap-1.5 font-mono text-xs text-muted-foreground transition-colors duration-150 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
+                  >
+                    <span>All writing</span>
+                    <ArrowRight
+                      className="size-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
+                      aria-hidden="true"
+                    />
+                  </Link>
+                </div>
+              </TabsContent>
+            </Tabs>
+          </Reveal>
+        </Section>
+
+        <Section id="metrics" className="border-t border-border/60">
+          <div className="space-y-6">
+            <SectionHeader
+              kicker="04 / Metrics & Activity"
+              title="Engineering Snapshot"
+            />
+
+            <PortfolioStats />
           </div>
+        </Section>
 
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-            {featuredProjects.map((project) => (
-              <ProjectCard key={project.slug} project={project} />
-            ))}
-          </div>
-        </Reveal>
-      </Section>
+        <Section className="pt-2 pb-14 md:pb-16">
+          <Quote />
+        </Section>
+      </Container>
 
-      <Section id="highlights" className="border-t border-border/60">
-        <Reveal className="space-y-6">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div className="space-y-1.5">
-              <div className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
-                <DecryptedText
-                  text="04 / Highlights"
-                  animateOn="hover"
-                  speed={35}
-                  maxIterations={8}
-                />
-              </div>
-              <h2 className="text-lg sm:text-xl font-semibold tracking-tight text-foreground">
-                Experience &amp; Leadership
-              </h2>
-            </div>
-
-            <Link
-              to="/highlights"
-              className="group inline-flex items-center gap-1.5 font-mono text-xs text-muted-foreground transition-colors duration-150 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
-            >
-              <span>All Highlights</span>
-              <ArrowRight
-                className="size-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
-                aria-hidden="true"
-              />
-            </Link>
-          </div>
-
-          <HighlightsTimeline limit={4} />
-        </Reveal>
-      </Section>
-
-      <Section id="blogs" className="border-t border-border/60">
-        <Reveal className="space-y-6">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div className="space-y-1.5">
-              <div className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
-                <DecryptedText
-                  text="05 / Writing"
-                  animateOn="hover"
-                  speed={35}
-                  maxIterations={8}
-                />
-              </div>
-              <h2 className="text-lg sm:text-xl font-semibold tracking-tight text-foreground">
-                Technical Notes
-              </h2>
-            </div>
-
-            <Link
-              to="/blogs"
-              className="group inline-flex items-center gap-1.5 font-mono text-xs text-muted-foreground transition-colors duration-150 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
-            >
-              <span>All Writing</span>
-              <ArrowRight
-                className="size-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
-                aria-hidden="true"
-              />
-            </Link>
-          </div>
-
-          <BlogList limit={3} />
-        </Reveal>
-      </Section>
-
-      <Section id="uses" className="border-t border-border/60">
-        <Reveal className="space-y-6">
-          <div className="space-y-1.5">
-            <div className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
-              <DecryptedText
-                text="06 / Uses"
-                animateOn="hover"
-                speed={35}
-                maxIterations={8}
-              />
-            </div>
-            <h2 className="text-lg sm:text-xl font-semibold tracking-tight text-foreground">
-              Setup &amp; Tooling
-            </h2>
-          </div>
-
-          <UsesPreview />
-        </Reveal>
-      </Section>
-
-      <Section id="stats" className="border-t border-border/60">
-        <div className="space-y-6">
-          <div className="space-y-1.5">
-            <div className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
-              <DecryptedText
-                text="07 / Metrics & Stats"
-                animateOn="hover"
-                speed={35}
-                maxIterations={8}
-              />
-            </div>
-            <h2 className="text-lg sm:text-xl font-semibold tracking-tight text-foreground">
-              Engineering Snapshot
-            </h2>
-          </div>
-
-          <PortfolioStats />
-        </div>
-      </Section>
-
-      <Section id="github" className="border-t border-border/60">
-        <Reveal className="space-y-6">
-          <div className="space-y-1.5">
-            <div className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
-              <DecryptedText
-                text="08 / Activity"
-                animateOn="hover"
-                speed={35}
-                maxIterations={8}
-              />
-            </div>
-            <h2 className="text-lg sm:text-xl font-semibold tracking-tight text-foreground">
-              GitHub Contributions
-            </h2>
-          </div>
-
-          <GithubGraph />
-        </Reveal>
-      </Section>
-
-      <Section className="pt-4 pb-16 md:pb-20">
-        <Quote />
-      </Section>
-    </Container>
+      <SectionJumpNav />
+    </>
   );
 }

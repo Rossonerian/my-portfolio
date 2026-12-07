@@ -3,6 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 import { Badge } from "@/components/ui/badge";
 import { blogs, getBlogMarkdown } from "@/data/blogs";
+import type { BlogMeta } from "@/data/types";
 import { computeReadingTime } from "@/lib/reading-time";
 
 function formatBlogDate(dateString: string): string {
@@ -16,8 +17,15 @@ function formatBlogDate(dateString: string): string {
   });
 }
 
-export function BlogList({ limit }: { limit?: number }) {
-  const items = limit ? blogs.slice(0, limit) : blogs;
+export function BlogList({
+  limit,
+  items: sourceItems,
+}: {
+  limit?: number;
+  items?: readonly BlogMeta[];
+}) {
+  const list = sourceItems ?? blogs;
+  const items = limit ? list.slice(0, limit) : list;
 
   return (
     <div className="divide-y divide-border border-y border-border">

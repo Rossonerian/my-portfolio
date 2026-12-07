@@ -89,10 +89,13 @@ async function main(): Promise<void> {
           });
 
           for (const route of ROUTES) {
+            const runAxe =
+              width === 1440 || (width === 375 && route.name === "home");
+
             await page.goto(`${BASE_URL}${route.path}`, {
               waitUntil: "networkidle",
             });
-            await page.waitForTimeout(500);
+            await page.waitForTimeout(runAxe ? 800 : 150);
 
             const check = (await page.evaluate(
               `({

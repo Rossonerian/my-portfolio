@@ -75,6 +75,7 @@ export interface Highlight {
   readonly role: string;
   readonly summary: string;
   readonly date?: string;
+  readonly category?: string;
   readonly tags: readonly string[];
   readonly url?: string | null;
 }

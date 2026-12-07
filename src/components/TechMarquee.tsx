@@ -1,6 +1,8 @@
 import { useMemo } from "react";
-import DecryptedText from "@/components/bits/DecryptedText";
+import { Link } from "react-router";
+import { ArrowRight } from "lucide-react";
 import LogoLoop, { type LogoItem } from "@/components/bits/LogoLoop";
+import { SectionHeader } from "@/components/layout/PageHeader";
 import { Reveal } from "@/components/Reveal";
 import {
   HoverCard,
@@ -81,19 +83,11 @@ export function TechMarquee() {
 
   return (
     <Reveal className="space-y-6">
-      <div className="space-y-1.5">
-        <div className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
-          <DecryptedText
-            text="02 / Technologies"
-            animateOn="hover"
-            speed={35}
-            maxIterations={8}
-          />
-        </div>
-        <h2 className="text-lg sm:text-xl font-semibold tracking-tight text-foreground">
-          Stack &amp; Tooling
-        </h2>
-      </div>
+      <SectionHeader
+        kicker="02 / Stack & Setup"
+        title="Technologies & Daily Tooling"
+        action={{ label: "Full /uses setup", to: "/uses" }}
+      />
 
       <div className="space-y-5">
         {technologyRows.map((row, rowIndex) => {
@@ -150,6 +144,23 @@ export function TechMarquee() {
             </div>
           );
         })}
+      </div>
+
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border/70 bg-surface/70 px-4 py-3 text-xs">
+        <p className="font-mono text-muted-foreground">
+          <span className="text-foreground">Daily driver:</span> Arch Linux ·
+          Zed · Ghostty · Lenovo LOQ · Pixel 9a
+        </p>
+        <Link
+          to="/uses"
+          className="group inline-flex items-center gap-1 font-mono text-foreground transition-opacity duration-150 hover:opacity-75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
+        >
+          <span>Explore /uses</span>
+          <ArrowRight
+            className="size-3 transition-transform duration-150 group-hover:translate-x-0.5"
+            aria-hidden="true"
+          />
+        </Link>
       </div>
     </Reveal>
   );

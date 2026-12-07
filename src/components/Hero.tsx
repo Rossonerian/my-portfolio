@@ -16,6 +16,7 @@ import { Button } from "@/components/ui/button";
 import { profile } from "@/data/profile";
 import { useIsTouch, useReducedMotion } from "@/lib/motion";
 import { isFilled } from "@/lib/placeholders";
+import { LinkedinIcon } from "@/lib/tech-icons";
 
 function subscribeVisibility(callback: () => void): () => void {
   if (typeof document === "undefined") return () => {};
@@ -179,20 +180,7 @@ export function Hero() {
               aria-label="LinkedIn profile"
               title="LinkedIn"
             >
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="size-4"
-                aria-hidden="true"
-              >
-                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-                <rect width="4" height="12" x="2" y="9" />
-                <circle cx="4" cy="4" r="2" />
-              </svg>
+              <LinkedinIcon className="size-4" />
             </ExternalLink>
           </Button>
         )}
@@ -213,6 +201,27 @@ export function Hero() {
           </Magnet>
         )}
       </div>
+
+      <nav
+        aria-label="Jump to section"
+        className="flex flex-wrap items-center gap-x-2 gap-y-1 pt-1 font-mono text-xs text-muted-foreground"
+      >
+        <span className="text-[11px] uppercase tracking-wider pr-1">Jump:</span>
+        {[
+          { id: "work", label: "Work & Builds" },
+          { id: "stack", label: "Stack & Setup" },
+          { id: "experience", label: "Experience & Notes" },
+          { id: "metrics", label: "Metrics & Activity" },
+        ].map((item) => (
+          <a
+            key={item.id}
+            href={`#${item.id}`}
+            className="inline-flex min-h-7 items-center rounded-sm px-1.5 py-1 transition-colors duration-150 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            {item.label}
+          </a>
+        ))}
+      </nav>
     </Reveal>
   );
 }
