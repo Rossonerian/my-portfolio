@@ -4,6 +4,7 @@ import { ArrowUpRight, ChevronDown, GitFork, Star } from "lucide-react";
 import CountUp from "@/components/bits/CountUp";
 import { ExternalLink } from "@/components/ExternalLink";
 import { Reveal } from "@/components/Reveal";
+import { Skeleton } from "@/components/ui/skeleton";
 import {
   Tooltip,
   TooltipContent,
@@ -11,6 +12,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { profile } from "@/data/profile";
+import { fetchWithCache } from "@/lib/cache";
 import { EASE_OUT, useReducedMotion } from "@/lib/motion";
 
 type ContributionLevel =
@@ -119,34 +121,46 @@ export function GithubGraph() {
   const reducedMotion = useReducedMotion();
   const scrollRef = useRef<HTMLDivElement>(null);
   const cellRefs = useRef<(HTMLButtonElement | null)[][]>([]);
+  const shouldFetchLive =
+    import.meta.env.PROD || import.meta.env.VITE_GITHUB_LIVE === "true";
+
   const [data, setData] = useState<GithubApiSuccess | null>(null);
+  const [loading, setLoading] = useState(shouldFetchLive);
   const [reposOpen, setReposOpen] = useState(false);
   const [activeCell, setActiveCell] = useState<{ week: number; day: number }>({
     week: 0,
     day: 0,
   });
 
-  const shouldFetchLive =
-    import.meta.env.PROD || import.meta.env.VITE_GITHUB_LIVE === "true";
-
   useEffect(() => {
     if (!shouldFetchLive) return;
     let cancelled = false;
 
-    fetch("/api/github")
-      .then((res) => (res.ok ? (res.json() as Promise<GithubApiResponse>) : null))
+    fetchWithCache<GithubApiResponse | null>(
+      "github_contributions",
+      async () => {
+        const res = await fetch("/api/github");
+        return res.ok ? ((await res.json()) as GithubApiResponse) : null;
+      },
+      15 * 60 * 1000,
+    )
       .then((payload) => {
-        if (cancelled || !payload || !payload.available) return;
-        setData(payload);
-        const lastWeekIndex = Math.max(0, payload.weeks.length - 1);
-        const lastDayIndex = Math.max(
-          0,
-          (payload.weeks[lastWeekIndex]?.contributionDays.length ?? 1) - 1,
-        );
-        setActiveCell({ week: lastWeekIndex, day: lastDayIndex });
+        if (cancelled) return;
+        if (payload && payload.available) {
+          setData(payload);
+          const lastWeekIndex = Math.max(0, payload.weeks.length - 1);
+          const lastDayIndex = Math.max(
+            0,
+            (payload.weeks[lastWeekIndex]?.contributionDays.length ?? 1) - 1,
+          );
+          setActiveCell({ week: lastWeekIndex, day: lastDayIndex });
+        }
       })
       .catch(() => {
         // Silent fallback to neutral empty grid
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
       });
 
     return () => {
@@ -206,7 +220,9 @@ export function GithubGraph() {
       <div className="rounded-xl border border-border bg-surface p-4 sm:p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-baseline gap-2 text-sm">
-            {data ? (
+            {loading ? (
+              <Skeleton className="h-4 w-44" />
+            ) : data ? (
               <>
                 <span className="inline-block min-w-[4ch] font-mono font-medium tabular-nums text-foreground">
                   <CountUp to={data.total} duration={0.8} separator="," />

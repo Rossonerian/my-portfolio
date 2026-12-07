@@ -7,6 +7,7 @@ import { Hero } from "@/components/Hero";
 import { HighlightsTimeline } from "@/components/HighlightsTimeline";
 import { Container } from "@/components/layout/Container";
 import { Section } from "@/components/layout/Section";
+import { PortfolioStats } from "@/components/PortfolioStats";
 import { ProjectCard } from "@/components/ProjectCard";
 import { Quote } from "@/components/Quote";
 import { Reveal } from "@/components/Reveal";
@@ -154,12 +155,32 @@ export default function Home() {
         </Reveal>
       </Section>
 
+      <Section id="stats" className="border-t border-border/60">
+        <div className="space-y-6">
+          <div className="space-y-1.5">
+            <div className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
+              <DecryptedText
+                text="06 / Metrics & Stats"
+                animateOn="hover"
+                speed={35}
+                maxIterations={8}
+              />
+            </div>
+            <h2 className="text-lg sm:text-xl font-semibold tracking-tight text-foreground">
+              Engineering Snapshot
+            </h2>
+          </div>
+
+          <PortfolioStats />
+        </div>
+      </Section>
+
       <Section id="github" className="border-t border-border/60">
         <Reveal className="space-y-6">
           <div className="space-y-1.5">
             <div className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
               <DecryptedText
-                text="06 / Activity"
+                text="07 / Activity"
                 animateOn="hover"
                 speed={35}
                 maxIterations={8}

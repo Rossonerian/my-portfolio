@@ -10,6 +10,8 @@ import {
 import { ThemeProvider, useTheme } from "next-themes";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
+import { InteractiveBackground } from "@/components/InteractiveBackground";
+import { PageSkeleton } from "@/components/PageSkeleton";
 import { PageTransition } from "@/components/PageTransition";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { siteConfig } from "@/data/site";
@@ -37,10 +39,6 @@ const BlogPost = lazy(() => import("@/pages/BlogPost"));
 const Uses = lazy(() => import("@/pages/Uses"));
 const Contact = lazy(() => import("@/pages/Contact"));
 const NotFound = lazy(() => import("@/pages/NotFound"));
-
-function PageFallback() {
-  return <div className="min-h-screen" aria-hidden="true" />;
-}
 
 function RootShell() {
   const { pathname, hash } = useLocation();
@@ -93,7 +91,8 @@ function RootShell() {
   }, [pathname, hash]);
 
   const shell = (
-    <div className="flex min-h-screen flex-col bg-background text-foreground">
+    <div className="relative flex min-h-screen flex-col bg-transparent text-foreground">
+      <InteractiveBackground />
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:border focus:border-border focus:bg-surface focus:px-3 focus:py-1.5 focus:font-mono focus:text-xs focus:text-foreground"
@@ -104,7 +103,7 @@ function RootShell() {
       <Navbar onOpenCommand={openCommand} />
 
       <main id="main-content" className="flex-1">
-        <Suspense fallback={<PageFallback />}>
+        <Suspense fallback={<PageSkeleton />}>
           <PageTransition key={pathname}>
             <Outlet />
           </PageTransition>

@@ -21,8 +21,8 @@ export const profile = {
   availability: "Open to software engineering internships & early-stage builds",
   contactNote:
     "Open to software engineering internships, early-stage product builds, and AI systems collaborations.",
-  email: null, // TODO(ADD): [ADD_EMAIL]
-  linkedin: null, // TODO(ADD): [ADD_LINKEDIN_URL]
+  email: "hardhikbhatia0@gmail.com",
+  linkedin: "https://www.linkedin.com/in/hardhik-bhatia-33594b395",
   x: null, // TODO(ADD): [ADD_X_URL_OR_REMOVE]
   resumeUrl: null, // TODO(ADD): [ADD_ACTUAL_PDF_IN_PUBLIC] /resume.pdf
 } as const satisfies Profile;

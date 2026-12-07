@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { fetchWithCache } from "@/lib/cache";
 
 interface VisitorResponse {
   enabled: boolean;
@@ -11,15 +12,18 @@ export function VisitorCounter() {
 
   useEffect(() => {
     if (!enabled) return undefined;
-    const controller = new AbortController();
+    let cancelled = false;
 
-    fetch("/api/visitors", {
-      method: "POST",
-      signal: controller.signal,
-    })
-      .then((res) => (res.ok ? (res.json() as Promise<VisitorResponse>) : null))
+    fetchWithCache<VisitorResponse | null>(
+      "visitor_count",
+      async () => {
+        const res = await fetch("/api/visitors", { method: "POST" });
+        return res.ok ? ((await res.json()) as VisitorResponse) : null;
+      },
+      5 * 60 * 1000,
+    )
       .then((data) => {
-        if (data?.enabled && typeof data.count === "number") {
+        if (!cancelled && data?.enabled && typeof data.count === "number") {
           setCount(data.count);
         }
       })
@@ -27,7 +31,9 @@ export function VisitorCounter() {
         // Opt-in telemetry: silently ignore network/availability failures
       });
 
-    return () => controller.abort();
+    return () => {
+      cancelled = true;
+    };
   }, [enabled]);
 
   if (!enabled || count === null) {

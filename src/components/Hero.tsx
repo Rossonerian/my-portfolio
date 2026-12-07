@@ -1,15 +1,21 @@
 import { useSyncExternalStore } from "react";
 import { Link } from "react-router";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Mail } from "lucide-react";
 import { SiGithub } from "@icons-pack/react-simple-icons";
 import BlurText from "@/components/bits/BlurText";
 import Magnet from "@/components/bits/Magnet";
 import RotatingText from "@/components/bits/RotatingText";
 import { ExternalLink } from "@/components/ExternalLink";
 import { Reveal } from "@/components/Reveal";
+import {
+  AccentText,
+  MarkerHighlight,
+  UnderlineAccent,
+} from "@/components/TextHighlights";
 import { Button } from "@/components/ui/button";
 import { profile } from "@/data/profile";
 import { useIsTouch, useReducedMotion } from "@/lib/motion";
+import { isFilled } from "@/lib/placeholders";
 
 function subscribeVisibility(callback: () => void): () => void {
   if (typeof document === "undefined") return () => {};
@@ -101,7 +107,18 @@ export function Hero() {
 
       <div className="space-y-2.5">
         <p className="max-w-2xl text-sm sm:text-[15px] leading-relaxed text-muted-foreground">
-          {profile.bio}
+          I build{" "}
+          <MarkerHighlight tone="indigo">
+            AI-native web and mobile products
+          </MarkerHighlight>
+          ,{" "}
+          <UnderlineAccent tone="emerald">
+            multi-agent developer workflows
+          </UnderlineAccent>
+          , and{" "}
+          <AccentText tone="sky">fast full-stack systems</AccentText> with
+          TypeScript, React, Python, and FastAPI—pairing engineering depth with
+          sharp visual and product execution.
         </p>
         <p className="font-mono text-xs text-muted-foreground">
           {profile.education}
@@ -142,6 +159,43 @@ export function Hero() {
             <SiGithub size={16} color="currentColor" aria-hidden="true" />
           </ExternalLink>
         </Button>
+
+        {isFilled(profile.email) && (
+          <Button asChild variant="outline" size="icon-lg">
+            <a
+              href={`mailto:${profile.email}`}
+              aria-label="Send email"
+              title={profile.email}
+            >
+              <Mail className="size-4" aria-hidden="true" />
+            </a>
+          </Button>
+        )}
+
+        {isFilled(profile.linkedin) && (
+          <Button asChild variant="outline" size="icon-lg">
+            <ExternalLink
+              href={profile.linkedin}
+              aria-label="LinkedIn profile"
+              title="LinkedIn"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="size-4"
+                aria-hidden="true"
+              >
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                <rect width="4" height="12" x="2" y="9" />
+                <circle cx="4" cy="4" r="2" />
+              </svg>
+            </ExternalLink>
+          </Button>
+        )}
 
         {profile.resumeUrl && (
           <Magnet

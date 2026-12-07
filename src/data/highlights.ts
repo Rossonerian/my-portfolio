@@ -13,10 +13,10 @@ export const highlights = [
   {
     id: "team-kaalkrit",
     org: "Team KAALKRIT (Sir MVIT)",
-    role: "Website Developer & Media Lead — Drone & Robotics Innovation Team",
+    role: "Former Website Developer & Media Lead — Drone & Robotics Innovation Team",
     summary:
-      "Website developer (deployed on Vercel), media manager, scriptwriter, and visual lead for Sir MVIT's drone and robotics innovation team.",
-    tags: ["Vercel", "Robotics", "Visual Lead"],
+      "Served as website developer (deployed on Vercel), media manager, scriptwriter, and visual lead for Sir MVIT's drone and robotics innovation team.",
+    tags: ["Former Lead", "Vercel", "Robotics"],
     url: null,
   },
   {
