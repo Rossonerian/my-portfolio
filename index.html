@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en" suppressHydrationWarning>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hardhik Bhatia — Software Engineer &amp; AI Systems Builder</title>
+    <meta
+      name="description"
+      content="Hardhik Bhatia — Software Engineer & AI Systems Builder in Bengaluru. Building AI-native web and mobile products, multi-agent developer workflows, and fast full-stack systems."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Hardhik Bhatia — Software Engineer &amp; AI Systems Builder" />
+    <meta
+      property="og:description"
+      content="Building AI-native web and mobile products, multi-agent developer workflows, and fast full-stack systems with TypeScript, React, Python, and FastAPI."
+    />
+    <meta property="og:image" content="/og.png" />
+    <meta property="og:image:alt" content="Hardhik Bhatia — Software Engineer &amp; AI Systems Builder" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="/og.png" />
+    <meta name="twitter:title" content="Hardhik Bhatia — Software Engineer &amp; AI Systems Builder" />
+    <meta
+      name="twitter:description"
+      content="Building AI-native web and mobile products, multi-agent developer workflows, and fast full-stack systems."
+    />
+    <meta name="theme-color" content="#FAFAFA" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#09090B" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("theme");
+          var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+          if (stored === "dark" || (!stored && prefersDark)) {
+            document.documentElement.classList.add("dark");
+          } else {
+            document.documentElement.classList.remove("dark");
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

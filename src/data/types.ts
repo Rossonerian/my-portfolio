@@ -1,0 +1,92 @@
+export interface Profile {
+  readonly name: string;
+  readonly githubHandle: string;
+  readonly githubUrl: string;
+  readonly avatarUrl?: string | null;
+  readonly role: string;
+  readonly rotatingRoles: readonly string[];
+  readonly location: string;
+  readonly hometown: string;
+  readonly timezone: "Asia/Kolkata";
+  readonly education: string;
+  readonly bio: string;
+  readonly availability?: string | null;
+  readonly contactNote?: string | null;
+  readonly email: string | null;
+  readonly linkedin: string | null;
+  readonly x: string | null;
+  readonly resumeUrl: string | null;
+}
+
+export interface TechnologyItem {
+  readonly name: string;
+  readonly iconKey?: string;
+}
+
+export interface TechnologyRow {
+  readonly label: string;
+  readonly items: readonly TechnologyItem[];
+}
+
+export interface Project {
+  readonly slug: string;
+  readonly title: string;
+  readonly tagline: string;
+  readonly description: string;
+  readonly stack: readonly string[];
+  readonly links: {
+    readonly live: string | null;
+    readonly github: string | null;
+  };
+  readonly role?: string;
+  readonly timeline?: string;
+  readonly image?: string | null;
+  readonly featured: boolean;
+  readonly highlights: readonly string[];
+  readonly overview?: string;
+  readonly problem?: string;
+  readonly approach?: string;
+}
+
+export interface Highlight {
+  readonly id: string;
+  readonly org: string;
+  readonly role: string;
+  readonly summary: string;
+  readonly date?: string;
+  readonly tags: readonly string[];
+  readonly url?: string | null;
+}
+
+export interface BlogMeta {
+  readonly slug: string;
+  readonly title: string;
+  readonly date: string;
+  readonly excerpt: string;
+  readonly tags: readonly string[];
+  readonly draft: boolean;
+}
+
+export interface UsesItem {
+  readonly name: string;
+  readonly detail: string;
+}
+
+export interface UsesCategory {
+  readonly title: string;
+  readonly items: readonly UsesItem[];
+}
+
+export interface SiteConfig {
+  readonly title: string;
+  readonly description: string;
+  readonly url: string | null;
+  readonly quote: {
+    readonly text: string;
+    readonly author: string;
+  };
+  readonly features: {
+    readonly clickSpark: boolean;
+    readonly grain: boolean;
+  };
+}
