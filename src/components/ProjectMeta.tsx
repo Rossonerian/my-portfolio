@@ -1,7 +1,14 @@
-import { ArrowUpRight, Globe } from "lucide-react";
+import { ArrowUpRight, Globe, Lock } from "lucide-react";
 import { SiGithub } from "@icons-pack/react-simple-icons";
 import { ExternalLink } from "@/components/ExternalLink";
+import { Badge } from "@/components/ui/badge";
 import type { Project } from "@/data/types";
+
+const STATUS_LABELS = {
+  active: "Active",
+  shipped: "Shipped",
+  prototype: "Prototype",
+} as const;
 
 export function ProjectMeta({ project }: { project: Project }) {
   const hasLinks = Boolean(project.links.live || project.links.github);
@@ -32,6 +39,27 @@ export function ProjectMeta({ project }: { project: Project }) {
           </dd>
         </div>
       )}
+
+      <div className="space-y-1">
+        <dt className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
+          Status &amp; Visibility
+        </dt>
+        <dd className="flex flex-wrap items-center gap-2">
+          <Badge variant="outline" className="font-mono text-[11px]">
+            {STATUS_LABELS[project.status]}
+          </Badge>
+          {project.visibility === "public" ? (
+            <Badge variant="secondary" className="font-mono text-[11px]">
+              {project.license ? `${project.license} · Open Source` : "Open Source"}
+            </Badge>
+          ) : (
+            <Badge variant="secondary" className="gap-1 font-mono text-[11px]">
+              <Lock className="size-3" aria-hidden="true" />
+              {project.visibility === "proprietary" ? "Proprietary" : "Private"}
+            </Badge>
+          )}
+        </dd>
+      </div>
 
       {hasStack && (
         <div className="space-y-1.5 sm:col-span-2">

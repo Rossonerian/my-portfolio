@@ -84,7 +84,7 @@ export function TechMarquee() {
       <div className="space-y-1.5">
         <div className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
           <DecryptedText
-            text="01 / Technologies"
+            text="02 / Technologies"
             animateOn="hover"
             speed={35}
             maxIterations={8}

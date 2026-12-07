@@ -1,11 +1,22 @@
 import { Link, useParams } from "react-router";
 import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArchitectureFlow } from "@/components/ArchitectureFlow";
 import GradualBlur from "@/components/bits/GradualBlur";
 import { Container } from "@/components/layout/Container";
 import { Section } from "@/components/layout/Section";
 import { ProjectCover } from "@/components/ProjectCover";
 import { ProjectMeta } from "@/components/ProjectMeta";
+import { RedactedNotice } from "@/components/RedactedNotice";
 import { ScrollProgress } from "@/components/ScrollProgress";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import { Badge } from "@/components/ui/badge";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { TerminalPreview } from "@/components/ui/terminal-preview";
 import { profile } from "@/data/profile";
 import { projects } from "@/data/projects";
 import type { Project } from "@/data/types";
@@ -69,47 +80,174 @@ export default function ProjectDetail() {
             <ProjectCover project={project} size="detail" />
           </div>
 
-          <div className="space-y-8">
-            {project.overview && (
-              <section className="space-y-2.5">
+          <Tabs defaultValue="overview" className="space-y-6">
+            <TabsList className="w-full justify-start overflow-x-auto">
+              <TabsTrigger value="overview">Overview</TabsTrigger>
+              <TabsTrigger value="architecture">
+                Architecture &amp; Specs
+              </TabsTrigger>
+              {project.docs?.decisions && project.docs.decisions.length > 0 && (
+                <TabsTrigger value="decisions">Decisions</TabsTrigger>
+              )}
+              {project.docs?.roadmap && project.docs.roadmap.length > 0 && (
+                <TabsTrigger value="roadmap">Roadmap</TabsTrigger>
+              )}
+            </TabsList>
+
+            <TabsContent value="overview" className="space-y-8">
+              {project.overview && (
+                <section className="space-y-2.5">
+                  <h2 className="text-lg sm:text-xl font-semibold tracking-tight text-foreground">
+                    Overview
+                  </h2>
+                  <p className="text-sm sm:text-[15px] leading-relaxed text-muted-foreground">
+                    {project.overview}
+                  </p>
+                </section>
+              )}
+
+              {project.problem && (
+                <section className="space-y-2.5">
+                  <h2 className="text-lg sm:text-xl font-semibold tracking-tight text-foreground">
+                    Problem
+                  </h2>
+                  <p className="text-sm sm:text-[15px] leading-relaxed text-muted-foreground">
+                    {project.problem}
+                  </p>
+                </section>
+              )}
+
+              {project.approach && (
+                <section className="space-y-2.5">
+                  <h2 className="text-lg sm:text-xl font-semibold tracking-tight text-foreground">
+                    {project.visibility === "public"
+                      ? "Approach & Architecture"
+                      : "Approach & Outcomes"}
+                  </h2>
+                  <p className="text-sm sm:text-[15px] leading-relaxed text-muted-foreground">
+                    {project.approach}
+                  </p>
+                </section>
+              )}
+
+              {project.highlights.length > 0 && (
+                <section className="space-y-3">
+                  <h2 className="text-lg sm:text-xl font-semibold tracking-tight text-foreground">
+                    Highlights
+                  </h2>
+                  <ul className="space-y-2 border-l border-border pl-4">
+                    {project.highlights.map((item) => (
+                      <li
+                        key={item}
+                        className="text-sm sm:text-[15px] leading-relaxed text-muted-foreground"
+                      >
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )}
+            </TabsContent>
+
+            <TabsContent value="architecture" className="space-y-8">
+              {project.visibility !== "public" ? (
+                <RedactedNotice
+                  visibility={project.visibility}
+                  note={project.redactionNote}
+                  projectTitle={project.title}
+                />
+              ) : (
+                <>
+                  {project.docs?.architectureSteps &&
+                  project.docs.architectureSteps.length > 0 ? (
+                    <section className="space-y-4">
+                      <h2 className="text-lg sm:text-xl font-semibold tracking-tight text-foreground">
+                        System Flow
+                      </h2>
+                      <ArchitectureFlow
+                        steps={project.docs.architectureSteps}
+                      />
+                    </section>
+                  ) : (
+                    project.approach && (
+                      <section className="space-y-2.5">
+                        <h2 className="text-lg sm:text-xl font-semibold tracking-tight text-foreground">
+                          Architecture Summary
+                        </h2>
+                        <p className="text-sm sm:text-[15px] leading-relaxed text-muted-foreground">
+                          {project.approach}
+                        </p>
+                      </section>
+                    )
+                  )}
+
+                  {project.docs?.quickstart &&
+                    project.docs.quickstart.length > 0 && (
+                      <section className="space-y-3">
+                        <h2 className="text-lg sm:text-xl font-semibold tracking-tight text-foreground">
+                          Quickstart
+                        </h2>
+                        <TerminalPreview
+                          title={project.slug}
+                          commands={project.docs.quickstart}
+                        />
+                      </section>
+                    )}
+
+                  {project.stack.length > 0 && (
+                    <section className="space-y-3">
+                      <h2 className="text-lg sm:text-xl font-semibold tracking-tight text-foreground">
+                        Verified Stack
+                      </h2>
+                      <div className="flex flex-wrap gap-2">
+                        {project.stack.map((tech) => (
+                          <Badge
+                            key={tech}
+                            variant="secondary"
+                            className="font-mono text-xs"
+                          >
+                            {tech}
+                          </Badge>
+                        ))}
+                      </div>
+                    </section>
+                  )}
+                </>
+              )}
+            </TabsContent>
+
+            {project.docs?.decisions && project.docs.decisions.length > 0 && (
+              <TabsContent value="decisions" className="space-y-4">
                 <h2 className="text-lg sm:text-xl font-semibold tracking-tight text-foreground">
-                  Overview
+                  Engineering Decisions &amp; Trade-offs
                 </h2>
-                <p className="text-sm sm:text-[15px] leading-relaxed text-muted-foreground">
-                  {project.overview}
-                </p>
-              </section>
+                <Accordion type="single" collapsible className="w-full">
+                  {project.docs.decisions.map((decision, idx) => (
+                    <AccordionItem key={decision.title} value={`item-${idx}`}>
+                      <AccordionTrigger className="text-left text-sm font-medium">
+                        {decision.title}
+                      </AccordionTrigger>
+                      <AccordionContent className="text-sm leading-relaxed text-muted-foreground">
+                        {decision.rationale}
+                      </AccordionContent>
+                    </AccordionItem>
+                  ))}
+                </Accordion>
+              </TabsContent>
             )}
 
-            {project.problem && (
-              <section className="space-y-2.5">
-                <h2 className="text-lg sm:text-xl font-semibold tracking-tight text-foreground">
-                  Problem
-                </h2>
-                <p className="text-sm sm:text-[15px] leading-relaxed text-muted-foreground">
-                  {project.problem}
-                </p>
-              </section>
-            )}
-
-            {project.approach && (
-              <section className="space-y-2.5">
-                <h2 className="text-lg sm:text-xl font-semibold tracking-tight text-foreground">
-                  Approach &amp; Architecture
-                </h2>
-                <p className="text-sm sm:text-[15px] leading-relaxed text-muted-foreground">
-                  {project.approach}
-                </p>
-              </section>
-            )}
-
-            {project.highlights.length > 0 && (
-              <section className="space-y-3">
-                <h2 className="text-lg sm:text-xl font-semibold tracking-tight text-foreground">
-                  Highlights
-                </h2>
+            {project.docs?.roadmap && project.docs.roadmap.length > 0 && (
+              <TabsContent value="roadmap" className="space-y-4">
+                <div className="flex items-center gap-2">
+                  <h2 className="text-lg sm:text-xl font-semibold tracking-tight text-foreground">
+                    Status &amp; Next Steps
+                  </h2>
+                  <Badge variant="outline" className="font-mono text-[11px]">
+                    {project.status}
+                  </Badge>
+                </div>
                 <ul className="space-y-2 border-l border-border pl-4">
-                  {project.highlights.map((item) => (
+                  {project.docs.roadmap.map((item) => (
                     <li
                       key={item}
                       className="text-sm sm:text-[15px] leading-relaxed text-muted-foreground"
@@ -118,9 +256,9 @@ export default function ProjectDetail() {
                     </li>
                   ))}
                 </ul>
-              </section>
+              </TabsContent>
             )}
-          </div>
+          </Tabs>
 
           <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-border bg-surface p-5">
             <p className="text-sm text-muted-foreground">

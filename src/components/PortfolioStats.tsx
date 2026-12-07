@@ -168,7 +168,12 @@ export function PortfolioStats() {
                 onMouseLeave={() => setHoveredLang(null)}
                 onFocus={() => setHoveredLang(lang.name)}
                 onBlur={() => setHoveredLang(null)}
-                className="flex items-center justify-between gap-2 rounded px-1.5 py-0.5 text-left text-xs transition-colors duration-150 hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-default"
+                className={cn(
+                  "flex items-center justify-between gap-2 rounded border px-1.5 py-0.5 text-left text-xs transition-colors duration-150 hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer",
+                  hoveredLang === lang.name
+                    ? "border-border bg-surface-subtle"
+                    : "border-transparent",
+                )}
               >
                 <span className="inline-flex items-center gap-2 min-w-0">
                   <span

@@ -28,6 +28,22 @@ export interface TechnologyRow {
   readonly items: readonly TechnologyItem[];
 }
 
+export type ProjectVisibility = "public" | "proprietary" | "private";
+export type ProjectStatus = "active" | "shipped" | "prototype";
+
+export interface ProjectDocs {
+  readonly architectureSteps?: readonly {
+    readonly title: string;
+    readonly detail: string;
+  }[];
+  readonly decisions?: readonly {
+    readonly title: string;
+    readonly rationale: string;
+  }[];
+  readonly quickstart?: readonly string[];
+  readonly roadmap?: readonly string[];
+}
+
 export interface Project {
   readonly slug: string;
   readonly title: string;
@@ -38,6 +54,10 @@ export interface Project {
     readonly live: string | null;
     readonly github: string | null;
   };
+  readonly visibility: ProjectVisibility;
+  readonly status: ProjectStatus;
+  readonly license?: string;
+  readonly redactionNote?: string;
   readonly role?: string;
   readonly timeline?: string;
   readonly image?: string | null;
@@ -46,6 +66,7 @@ export interface Project {
   readonly overview?: string;
   readonly problem?: string;
   readonly approach?: string;
+  readonly docs?: ProjectDocs;
 }
 
 export interface Highlight {

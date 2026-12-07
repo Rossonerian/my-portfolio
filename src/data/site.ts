@@ -4,7 +4,7 @@ export const siteConfig = {
   title: "Hardhik Bhatia — Software Engineer & AI Systems Builder",
   description:
     "Portfolio of Hardhik Bhatia (Rossonerian) — Software Engineer & AI Systems Builder building AI-native web and mobile products, multi-agent workflows, and fast full-stack systems.",
-  url: null, // TODO(ADD): [ADD_DOMAIN]
+  url: "https://my-portfolio-navy-nu-27.vercel.app",
   quote: {
     text: "Simplicity is prerequisite for reliability.",
     author: "Edsger W. Dijkstra",

@@ -1,10 +1,11 @@
 import { Link } from "react-router";
-import { ArrowUpRight, Globe } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Globe, Lock } from "lucide-react";
 import { SiGithub } from "@icons-pack/react-simple-icons";
 import GlareHover from "@/components/bits/GlareHover";
 import SpotlightCard from "@/components/bits/SpotlightCard";
 import { ExternalLink } from "@/components/ExternalLink";
 import { ProjectCover } from "@/components/ProjectCover";
+import { Badge } from "@/components/ui/badge";
 import type { Project } from "@/data/types";
 import { useIsTouch, useReducedMotion } from "@/lib/motion";
 
@@ -72,7 +73,7 @@ export function ProjectCard({ project }: { project: Project }) {
                   <ExternalLink
                     href={project.links.live}
                     aria-label={`${project.title} live site`}
-                    className="inline-flex size-7 items-center justify-center rounded-md text-muted-foreground transition-colors duration-150 hover:bg-surface-subtle hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
+                    className="inline-flex size-9 sm:size-7 items-center justify-center rounded-md text-muted-foreground transition-colors duration-150 hover:bg-surface-subtle hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
                   >
                     <Globe className="size-3.5" aria-hidden="true" />
                   </ExternalLink>
@@ -81,7 +82,7 @@ export function ProjectCard({ project }: { project: Project }) {
                   <ExternalLink
                     href={project.links.github}
                     aria-label={`${project.title} GitHub repository`}
-                    className="inline-flex size-7 items-center justify-center rounded-md text-muted-foreground transition-colors duration-150 hover:bg-surface-subtle hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
+                    className="inline-flex size-9 sm:size-7 items-center justify-center rounded-md text-muted-foreground transition-colors duration-150 hover:bg-surface-subtle hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
                   >
                     <SiGithub size={14} color="currentColor" aria-hidden="true" />
                   </ExternalLink>
@@ -96,8 +97,14 @@ export function ProjectCard({ project }: { project: Project }) {
         </div>
       </div>
 
-      {visibleStack.length > 0 && (
-        <div className="flex flex-wrap gap-1.5 pt-1">
+      <div className="flex items-end justify-between gap-2 pt-1">
+        <div className="flex flex-wrap gap-1.5">
+          {project.visibility !== "public" && (
+            <Badge variant="secondary" className="gap-1 font-mono text-[11px]">
+              <Lock className="size-2.5" aria-hidden="true" />
+              {project.visibility === "proprietary" ? "Proprietary" : "Private"}
+            </Badge>
+          )}
           {visibleStack.map((tech) => (
             <span
               key={tech}
@@ -107,7 +114,15 @@ export function ProjectCard({ project }: { project: Project }) {
             </span>
           ))}
         </div>
-      )}
+
+        <span
+          className="inline-flex shrink-0 items-center gap-1 font-mono text-[11px] text-muted-foreground transition-colors duration-150 group-hover:text-foreground"
+          aria-hidden="true"
+        >
+          <span>Read docs</span>
+          <ArrowRight className="size-3 transition-transform duration-150 group-hover:translate-x-0.5" />
+        </span>
+      </div>
     </SpotlightCard>
   );
 }

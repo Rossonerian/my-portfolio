@@ -11,6 +11,7 @@ const ROUTES = [
   { name: "home", path: "/" },
   { name: "projects", path: "/projects" },
   { name: "project-karmi", path: "/projects/karmi" },
+  { name: "project-agent-office", path: "/projects/agent-office" },
   { name: "highlights", path: "/highlights" },
   { name: "blogs", path: "/blogs" },
   {
@@ -91,7 +92,7 @@ async function main(): Promise<void> {
             await page.goto(`${BASE_URL}${route.path}`, {
               waitUntil: "networkidle",
             });
-            await page.waitForTimeout(250);
+            await page.waitForTimeout(500);
 
             const check = (await page.evaluate(
               `({
