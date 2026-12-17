@@ -50,7 +50,7 @@ export function ProjectMeta({ project }: { project: Project }) {
           </Badge>
           {project.visibility === "public" ? (
             <Badge variant="secondary" className="font-mono text-[11px]">
-              {project.license ? `${project.license} · Open Source` : "Open Source"}
+              {project.license ? `${project.license} · Open Source` : "Public"}
             </Badge>
           ) : (
             <Badge variant="secondary" className="gap-1 font-mono text-[11px]">

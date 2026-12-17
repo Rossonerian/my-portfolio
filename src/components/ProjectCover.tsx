@@ -46,11 +46,15 @@ export function ProjectCover({ project, size = "card" }: ProjectCoverProps) {
           : "flex h-full w-full flex-col justify-between bg-surface-subtle p-4 select-none"
       }
     >
-      <div className="flex items-center justify-between gap-2 font-mono text-[11px] text-muted-foreground">
-        <span className="truncate">{project.role}</span>
+      <div
+        className={`flex items-center gap-2 font-mono text-[11px] text-muted-foreground ${
+          size === "detail" ? "justify-between" : "justify-end"
+        }`}
+      >
+        {size === "detail" && <span>{project.role}</span>}
         <span className="shrink-0">
           {project.visibility === "public"
-            ? project.license ?? STATUS_LABEL[project.status]
+            ? project.license ?? (size === "detail" ? STATUS_LABEL[project.status] : "")
             : "Proprietary"}
         </span>
       </div>
@@ -77,7 +81,9 @@ export function ProjectCover({ project, size = "card" }: ProjectCoverProps) {
         <span>
           {project.visibility === "proprietary"
             ? "Source withheld"
-            : "Open source"}
+            : project.license
+              ? "Open source"
+              : "Public"}
         </span>
       </div>
     </div>

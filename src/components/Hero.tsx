@@ -50,7 +50,7 @@ export function Hero() {
         </Button>
 
         <div className="flex items-center gap-2">
-          <Button asChild variant="outline" size="icon-lg">
+          <Button asChild variant="outline" size="icon" className="size-11 sm:size-9">
             <ExternalLink
               href={profile.githubUrl}
               aria-label="GitHub profile"
@@ -61,7 +61,7 @@ export function Hero() {
           </Button>
 
           {isFilled(profile.linkedin) && (
-            <Button asChild variant="outline" size="icon-lg">
+            <Button asChild variant="outline" size="icon" className="size-11 sm:size-9">
               <ExternalLink
                 href={profile.linkedin}
                 aria-label="LinkedIn profile"
@@ -73,7 +73,7 @@ export function Hero() {
           )}
 
           {isFilled(profile.email) && (
-            <Button asChild variant="outline" size="icon-lg">
+            <Button asChild variant="outline" size="icon" className="size-11 sm:size-9">
               <a
                 href={`mailto:${profile.email}`}
                 aria-label={`Email ${profile.email}`}

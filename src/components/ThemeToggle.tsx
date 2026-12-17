@@ -33,7 +33,7 @@ export function ThemeToggle() {
       onClick={handleToggle}
       disabled={!mounted}
       aria-label={mounted ? (isDark ? "Switch to light mode" : "Switch to dark mode") : "Toggle theme"}
-      className="h-9 w-9 shrink-0 text-muted-foreground hover:text-foreground cursor-pointer"
+      className="size-11 sm:size-9 shrink-0 text-muted-foreground hover:text-foreground cursor-pointer"
     >
       {!mounted ? (
         <span className="size-4" aria-hidden="true" />

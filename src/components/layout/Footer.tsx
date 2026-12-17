@@ -41,7 +41,7 @@ export function Footer() {
           <ExternalLink
             href={profile.githubUrl}
             aria-label="GitHub profile"
-            className="inline-flex size-9 items-center justify-center rounded-md transition-colors duration-150 hover:bg-surface-subtle hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="inline-flex size-11 sm:size-9 items-center justify-center rounded-md transition-colors duration-150 hover:bg-surface-subtle hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <SiGithub className="size-4" aria-hidden="true" />
           </ExternalLink>
@@ -50,7 +50,7 @@ export function Footer() {
             <a
               href={`mailto:${profile.email}`}
               aria-label="Send email"
-              className="inline-flex size-9 items-center justify-center rounded-md transition-colors duration-150 hover:bg-surface-subtle hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="inline-flex size-11 sm:size-9 items-center justify-center rounded-md transition-colors duration-150 hover:bg-surface-subtle hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <Mail className="size-4" aria-hidden="true" />
             </a>
@@ -60,7 +60,7 @@ export function Footer() {
             <ExternalLink
               href={profile.linkedin}
               aria-label="LinkedIn profile"
-              className="inline-flex size-9 items-center justify-center rounded-md transition-colors duration-150 hover:bg-surface-subtle hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="inline-flex size-11 sm:size-9 items-center justify-center rounded-md transition-colors duration-150 hover:bg-surface-subtle hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <LinkedinIcon className="size-4" />
             </ExternalLink>
@@ -70,7 +70,7 @@ export function Footer() {
             <ExternalLink
               href={profile.x}
               aria-label="X profile"
-              className="inline-flex size-9 items-center justify-center rounded-md transition-colors duration-150 hover:bg-surface-subtle hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="inline-flex size-11 sm:size-9 items-center justify-center rounded-md transition-colors duration-150 hover:bg-surface-subtle hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <SiX className="size-4" aria-hidden="true" />
             </ExternalLink>

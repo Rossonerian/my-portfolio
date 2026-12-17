@@ -89,10 +89,10 @@ export function CopyEmail({
     <Button
       type="button"
       variant="outline"
-      size="sm"
+      size="default"
       onClick={handleCopy}
       aria-label={`Copy email address ${email}`}
-      className={cn("gap-2 font-mono text-xs cursor-pointer", className)}
+      className={cn("min-h-11 sm:min-h-9 gap-2 font-mono text-xs cursor-pointer", className)}
     >
       {status === "copied" ? (
         <Check className="size-3.5 text-accent-status" aria-hidden="true" />

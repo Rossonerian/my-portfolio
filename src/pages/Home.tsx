@@ -131,7 +131,7 @@ export default function Home() {
                     return (
                       <li
                         key={item.name}
-                        className="inline-flex items-center gap-1.5 rounded-md border border-border bg-surface-subtle px-2.5 py-1 font-mono text-xs text-foreground/90"
+                        className="inline-flex items-center gap-1.5 rounded-sm bg-surface-subtle/60 px-2 py-0.5 font-mono text-xs text-foreground/90"
                       >
                         {icon}
                         <span>{item.name}</span>
@@ -181,8 +181,8 @@ export default function Home() {
               <>
                 <Button
                   asChild
-                  size="sm"
-                  className="bg-accent-primary text-background hover:bg-accent-primary-hover"
+                  size="default"
+                  className="min-h-11 sm:min-h-9 bg-accent-primary text-background hover:bg-accent-primary-hover"
                 >
                   <a href={`mailto:${profile.email}`}>
                     <Mail className="size-3.5" aria-hidden="true" />
@@ -193,7 +193,7 @@ export default function Home() {
               </>
             )}
 
-            <Button asChild variant="outline" size="sm">
+            <Button asChild variant="outline" size="default" className="min-h-11 sm:min-h-9">
               <ExternalLink href={profile.githubUrl}>
                 <SiGithub size={14} color="currentColor" aria-hidden="true" />
                 <span>GitHub</span>
@@ -201,7 +201,7 @@ export default function Home() {
             </Button>
 
             {hasLinkedin && profile.linkedin && (
-              <Button asChild variant="outline" size="sm">
+              <Button asChild variant="outline" size="default" className="min-h-11 sm:min-h-9">
                 <ExternalLink href={profile.linkedin}>
                   <LinkedinIcon className="size-3.5" />
                   <span>LinkedIn</span>

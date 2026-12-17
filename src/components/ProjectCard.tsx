@@ -59,7 +59,7 @@ export function ProjectCard({
                   <ExternalLink
                     href={project.links.live}
                     aria-label={`${project.title} live deployment`}
-                    className="inline-flex size-9 items-center justify-center rounded-md text-muted-foreground transition-colors duration-150 hover:bg-surface-subtle hover:text-foreground"
+                    className="inline-flex size-11 sm:size-9 items-center justify-center rounded-md text-muted-foreground transition-colors duration-150 hover:bg-surface-subtle hover:text-foreground"
                   >
                     <Globe className="size-4" aria-hidden="true" />
                   </ExternalLink>
@@ -68,7 +68,7 @@ export function ProjectCard({
                   <ExternalLink
                     href={project.links.github}
                     aria-label={`${project.title} GitHub repository`}
-                    className="inline-flex size-9 items-center justify-center rounded-md text-muted-foreground transition-colors duration-150 hover:bg-surface-subtle hover:text-foreground"
+                    className="inline-flex size-11 sm:size-9 items-center justify-center rounded-md text-muted-foreground transition-colors duration-150 hover:bg-surface-subtle hover:text-foreground"
                   >
                     <SiGithub size={15} color="currentColor" aria-hidden="true" />
                   </ExternalLink>
@@ -161,7 +161,7 @@ export function ProjectCard({
                     <ExternalLink
                       href={project.links.live}
                       aria-label={`${project.title} live deployment`}
-                      className="inline-flex size-9 items-center justify-center rounded-md border border-border bg-background text-muted-foreground transition-colors duration-150 hover:border-border-strong hover:text-foreground"
+                      className="inline-flex size-11 sm:size-9 items-center justify-center rounded-md border border-border bg-background text-muted-foreground transition-colors duration-150 hover:border-border-strong hover:text-foreground"
                     >
                       <Globe className="size-4" aria-hidden="true" />
                     </ExternalLink>
@@ -170,7 +170,7 @@ export function ProjectCard({
                     <ExternalLink
                       href={project.links.github}
                       aria-label={`${project.title} GitHub repository`}
-                      className="inline-flex size-9 items-center justify-center rounded-md border border-border bg-background text-muted-foreground transition-colors duration-150 hover:border-border-strong hover:text-foreground"
+                      className="inline-flex size-11 sm:size-9 items-center justify-center rounded-md border border-border bg-background text-muted-foreground transition-colors duration-150 hover:border-border-strong hover:text-foreground"
                     >
                       <SiGithub size={15} color="currentColor" aria-hidden="true" />
                     </ExternalLink>

@@ -37,7 +37,7 @@ export function MobileNav() {
             variant="ghost"
             size="icon"
             aria-label="Open navigation menu"
-            className="h-9 w-9 text-muted-foreground hover:text-foreground cursor-pointer"
+            className="size-11 sm:size-9 text-muted-foreground hover:text-foreground cursor-pointer"
           >
             <Menu className="size-4" aria-hidden="true" />
           </Button>
