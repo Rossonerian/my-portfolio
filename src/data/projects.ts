@@ -148,41 +148,69 @@ export const projects = [
     slug: "karmi",
     title: "Karmi",
     tagline:
-      "Bounded personal AI assistant platform with web/PWA shell and mobile delivery.",
+      "Bounded privacy-scoped AI assistant with FastAPI backend, Flutter mobile client, and shadow model routing.",
     description:
-      "Cross-platform AI assistant combining a FastAPI/Python backend, PostgreSQL persistence, and multi-provider gateway routing with strict spend and safety boundaries.",
-    stack: ["Python", "FastAPI", "PostgreSQL", "TypeScript", "Mobile / PWA"],
+      "Cross-platform assistant combining a FastAPI + PostgreSQL/Redis gateway, Flutter Android/iOS app, and Python-served web/admin shell with daily request caps.",
+    stack: ["Python", "FastAPI", "PostgreSQL", "Flutter", "Dart", "Redis"],
     links: {
-      live: "https://ai.karmi.app",
-      github: null,
+      live: null,
+      github: "https://github.com/Ruud-en-Blauw/Karmi",
     },
-    visibility: "proprietary",
+    visibility: "public",
     status: "active",
-    redactionNote:
-      "Karmi's internal model-routing heuristics, evaluation datasets, and production infrastructure configurations are proprietary and withheld.",
-    role: "Builder & Systems Engineer",
+    role: "Co-Builder & Release/UI Contributor",
     contribution:
-      "Contributed to backend service architecture, owned-channel web/PWA shell integration, model gateway guardrails, and cross-platform delivery.",
+      "Implemented the Ananta teal theme across the Flutter app and web manifest, release-acceptance verification on device, deterministic markdown cache benchmarks, and privacy/PII scrubbing.",
     image: null,
     featured: true,
     featuredRank: 3,
     currentlyBuilding: true,
     repoFullName: "Ruud-en-Blauw/Karmi",
     highlights: [
-      "Hosted web/PWA deployment at ai.karmi.app paired with mobile beta client support",
-      "Server-side provider gateway keeping API keys isolated with daily request caps and budget enforcement",
-      "PostgreSQL persistence and offline evaluation harness separating candidate scoring from live traffic",
+      "Server-side model gateway enforcing configurable daily request caps with a deterministic demo fallback, so provider keys never reach clients",
+      "Flutter Android/iOS beta client with Clerk email-code and SSO sign-in plus in-app bug reporting",
+      "PostgreSQL with Alembic migrations, Redis rate limits, and Parakh shadow-bundle contract checks in CI",
     ],
     overview:
-      "Karmi is an active AI assistant product live at ai.karmi.app, built around bounded daily workflows, server-enforced safety checks, and unified web/mobile delivery.",
+      "Karmi is a beta AI assistant built around bounded daily usage, server-enforced request caps, and a Flutter mobile client backed by a FastAPI gateway.",
     problem:
-      "Everyday AI assistants often leak provider complexity to clients or lack deterministic caps on model spend and permissions.",
+      "Consumer AI assistants often expose provider keys to clients, lack hard daily request caps, or silently swap models without offline evaluation.",
     approach:
-      "Structured a bounded FastAPI + PostgreSQL backend behind a unified web/PWA and mobile client surface, keeping provider routing and evaluation isolated server-side.",
+      "A server-side FastAPI gateway with PostgreSQL + Redis rate limits and Clerk auth sits behind the Flutter client, while a shadow-only Parakh policy integration records candidate routing decisions without affecting live replies.",
     docs: {
-      roadmap: [
-        "Expanding offline evaluation coverage and mobile beta reliability",
-        "Refining daily assistant latency across web and mobile shells",
+      architectureSteps: [
+        {
+          title: "Flutter Mobile & Owned Web Shell",
+          detail:
+            "Android/iOS client and Python-served web/admin shell share one authenticated API surface.",
+        },
+        {
+          title: "FastAPI Gateway & Clerk Auth",
+          detail:
+            "Verifies sessions and routes model calls server-side so provider credentials stay off devices.",
+        },
+        {
+          title: "PostgreSQL + Redis Rate-Limit Store",
+          detail:
+            "Persists conversations with Alembic-managed schema and enforces per-user daily request caps.",
+        },
+        {
+          title: "Shadow-Only Parakh Policy Evaluator",
+          detail:
+            "Scores candidate routing decisions from signed Parakh bundles without changing live responses.",
+        },
+      ],
+      decisions: [
+        {
+          title: "Server-side gateway with strict daily caps",
+          rationale:
+            "Keeps provider keys out of clients and bounds spend per user regardless of client behaviour.",
+        },
+        {
+          title: "Shadow-only model routing",
+          rationale:
+            "Separates offline candidate scoring from live replies so routing changes are measured before they ship.",
+        },
       ],
     },
   },
@@ -337,6 +365,251 @@ export const projects = [
         },
       ],
       quickstart: ["./gradlew :app:assembleDebug"],
+    },
+  },
+  {
+    slug: "munshiji",
+    title: "Munshiji",
+    tagline:
+      "Local-first Rust GitHub workstation combining a TUI, native desktop GUI, and scriptable CLI.",
+    description:
+      "Local-first repository and GitHub control plane in Rust with offline caching, non-blocking workspace scans, risk-gated operations, and native gh/git auth.",
+    stack: ["Rust", "Ratatui", "egui / eframe", "SQLite", "Clap"],
+    links: {
+      live: null,
+      github: null,
+    },
+    visibility: "proprietary",
+    status: "active",
+    redactionNote:
+      "Munshiji's source repository, internal data schema, and operation-engine implementation are private and intentionally withheld.",
+    role: "Author",
+    contribution:
+      "Designed and built the Rust application end to end: local inventory cache, terminal UI, native desktop GUI, CLI, and the risk-gated git/gh execution flow.",
+    image: null,
+    featured: false,
+    currentlyBuilding: true,
+    repoFullName: null,
+    highlights: [
+      "Three interfaces over one core: Ratatui terminal UI, native egui desktop GUI, and a scriptable Clap CLI",
+      "Models remote repositories separately from local checkouts and worktrees",
+      "Passive tiered scanning tuned for low-RAM machines",
+      "Risk-tiered confirmations for state-changing actions with zero stored credentials",
+    ],
+    overview:
+      "Munshiji is a local-first Rust workstation for developers managing many local clones, worktrees, and GitHub remotes from one place.",
+    problem:
+      "Developers juggling many local clones, worktrees, and GitHub remotes lack fast offline inventory visibility and safe, auditable bulk git/gh actions.",
+    approach:
+      "Delegates authentication to the native git and gh CLIs, caches repository state locally for instant offline startup, and gates state-changing commands behind previews and audit logs. Internal implementation details are withheld.",
+  },
+  {
+    slug: "parakh",
+    title: "Parakh (ModelLab)",
+    tagline:
+      "Offline-first Python model evaluation laboratory and signed policy-bundle verifier.",
+    description:
+      "Reproducible LLM evaluation CLI and Textual TUI with a 60-case synthetic seed bank, reward/router optimization loop, and Ed25519-signed shadow bundles.",
+    stack: ["Python", "SQLite", "Textual", "Pytest", "Ruff"],
+    links: {
+      live: null,
+      github: "https://github.com/Ruud-en-Blauw/Parakh",
+    },
+    visibility: "public",
+    status: "active",
+    role: "Lead Author",
+    contribution:
+      "Built the model_lab evaluation pipeline, benchmark seed bank, optimization lane, and specification architecture.",
+    image: null,
+    featured: false,
+    currentlyBuilding: true,
+    repoFullName: "Ruud-en-Blauw/Parakh",
+    highlights: [
+      "Frozen 60-case seed bank split 36 train / 12 calibration / 12 sealed holdout",
+      "Fail-closed verify gate checking regressions, dirty Git state, and explicit cost/latency ceilings",
+      "Ed25519-signed read-only shadow bundle export consumed by Karmi",
+      "Interactive Textual TUI alongside an argparse CLI",
+    ],
+    overview:
+      "Parakh is an offline-first evaluation lab for comparing LLM routing policies against reproducible baselines before anything reaches production.",
+    problem:
+      "Comparing LLM routing policies without reproducible baselines or fail-closed verification risks promoting unmeasured regressions to production.",
+    approach:
+      "An offline SQLite evaluation lab with a frozen seed bank, deterministic fake-provider simulation, and Ed25519-signed candidate artifacts verified before promotion.",
+    docs: {
+      architectureSteps: [
+        {
+          title: "Seed Bank & Telemetry Ingestion",
+          detail:
+            "Loads the frozen synthetic seed bank and run telemetry into a local SQLite store.",
+        },
+        {
+          title: "Reward & Router Offline Training",
+          detail:
+            "Optimizes reward and routing candidates against train and calibration splits only.",
+        },
+        {
+          title: "Fail-Closed Verification Gate",
+          detail:
+            "Rejects candidates on holdout regressions, dirty Git state, or cost/latency ceiling breaches.",
+        },
+        {
+          title: "Ed25519-Signed Shadow Bundle Export",
+          detail:
+            "Publishes verified policies as signed, read-only bundles for shadow evaluation downstream.",
+        },
+      ],
+      decisions: [
+        {
+          title: "Fail-closed offline verification over live auto-promotion",
+          rationale:
+            "A candidate must pass explicit gates before it can influence any downstream system.",
+        },
+        {
+          title: "Simulated baselines kept separate from paid runs",
+          rationale:
+            "Synthetic runs are labelled SIMULATED and paid pilot runs require an explicit --allow-paid flag.",
+        },
+      ],
+    },
+  },
+  {
+    slug: "pandav-1",
+    title: "BriefReady (Pandav-1)",
+    tagline:
+      "Turns raw client requests into evidence-backed project briefs with quote verification.",
+    description:
+      "Next.js workspace extracting requirements against verbatim source quotes, running one-question-at-a-time interviews, and exporting team lanes and agent hand-offs.",
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Zod", "Vercel"],
+    links: {
+      live: "https://briefready-eta-cyan.vercel.app",
+      github: "https://github.com/Ruud-en-Blauw/Pandav-1",
+    },
+    visibility: "public",
+    status: "shipped",
+    role: "Product & Full-Stack Lead",
+    contribution:
+      "Top contributor on a team of four: authored the v2 source-of-truth spec, rules-only Advisor Buddy, Buddy chat API and UI, token estimator, team capacity scheduler, and pre-launch break-test fixes.",
+    image: null,
+    featured: false,
+    currentlyBuilding: false,
+    repoFullName: "Ruud-en-Blauw/Pandav-1",
+    highlights: [
+      "Every Confirmed requirement must match a verbatim substring of the source request",
+      "One-question-at-a-time clarification interview with a client question queue",
+      "Team capacity scheduler with PLAN.md, BRIEF.md, and CONTEXT.md exports",
+      "Offline mock-provider mode and local-only browser persistence",
+    ],
+    overview:
+      "BriefReady is a hackathon-built workspace that converts messy client requests into project briefs where every confirmed point is traceable to the original text.",
+    problem:
+      "Raw client requests contain ambiguities that AI brief generators often mask by inventing unverified requirements.",
+    approach:
+      "AI extracts candidate points while pure TypeScript code verifies citations against the source, computes clarity scores, and gates exports, with Zod schemas at every boundary.",
+    docs: {
+      architectureSteps: [
+        {
+          title: "Workspace UI & Reducer Store",
+          detail:
+            "React workspace holds request, interview, and brief state in a single reducer persisted to localStorage.",
+        },
+        {
+          title: "Verification & Ranking Engine",
+          detail:
+            "Pure TypeScript checks quote provenance and computes clarity scores independently of the model.",
+        },
+        {
+          title: "Versioned AI Provider Routes",
+          detail:
+            "Next.js routes call the configured provider or an offline mock fixture through Zod-validated contracts.",
+        },
+        {
+          title: "Export & Handoff Generator",
+          detail:
+            "Produces brief, plan, and context documents plus team lanes and agent hand-offs.",
+        },
+      ],
+      decisions: [
+        {
+          title: "Code owns verification, AI only extracts",
+          rationale:
+            "Quote checks and scoring are deterministic so a model cannot promote an invented requirement to Confirmed.",
+        },
+        {
+          title: "Local-only persistence",
+          rationale:
+            "Workspace state stays in browser localStorage with no server-side logging of request text.",
+        },
+      ],
+    },
+  },
+  {
+    slug: "field-yield",
+    title: "FieldYield",
+    tagline:
+      "Full-stack football-asset trading platform with FastAPI, PostgreSQL, Supabase Auth, and React.",
+    description:
+      "React/Vite SPA and FastAPI trading backend supporting authenticated wallets, idempotent SQL market orders, Active/Reserve squad management, and strict price-freshness checks.",
+    stack: ["React", "TypeScript", "Vite", "Python", "FastAPI", "PostgreSQL", "Supabase"],
+    links: {
+      live: null,
+      github: "https://github.com/Ruud-en-Blauw/FieldYield",
+    },
+    visibility: "public",
+    status: "shipped",
+    role: "Lead Full-Stack Engineer",
+    contribution:
+      "Built the React/Vite frontend, V1 production integration, Alembic migration authority, CORS/auth fixes, and production architecture docs.",
+    image: null,
+    featured: false,
+    currentlyBuilding: false,
+    repoFullName: "Ruud-en-Blauw/FieldYield",
+    highlights: [
+      "Payload-bound idempotency keys return HTTP 409 on payload mismatch, with ordered PostgreSQL account locks",
+      "Server-derived Active (25) / Reserve (15) squad state and price-freshness enforcement",
+      "External market-engine credentials stay server-only behind a strict browser-to-API boundary",
+    ],
+    overview:
+      "FieldYield is a full-stack trading platform for football assets, built so balances, holdings, and orders stay consistent under concurrent requests.",
+    problem:
+      "Trading prototypes often rely on seeded demo state or non-atomic order writes that break balance, holding, and idempotency invariants under concurrent requests.",
+    approach:
+      "An empty-state-clean React/Vite SPA over a FastAPI backend with Alembic-managed PostgreSQL, Supabase Auth verification, Redis rate limits, and payload-bound idempotency keys.",
+    docs: {
+      architectureSteps: [
+        {
+          title: "React/Vite SPA & Supabase Session",
+          detail:
+            "Browser client signs in with Supabase and calls only the FastAPI backend.",
+        },
+        {
+          title: "FastAPI API & Token Verification",
+          detail:
+            "Verifies Supabase tokens and validates order payloads before touching the ledger.",
+        },
+        {
+          title: "PostgreSQL Ledger & Alembic Migrations",
+          detail:
+            "Applies orders atomically with ordered account locks; Alembic is the only schema authority.",
+        },
+        {
+          title: "Redis Rate Limits & Optional Market Engine",
+          detail:
+            "Throttles requests and keeps the external market-engine adapter disabled by default.",
+        },
+      ],
+      decisions: [
+        {
+          title: "Local SQL ledger as source of truth",
+          rationale:
+            "The external market-engine contract stays disabled so balances never depend on a third-party service.",
+        },
+        {
+          title: "Alembic over runtime auto-create",
+          rationale:
+            "Schema changes are explicit, reviewable migrations rather than implicit table creation at startup.",
+        },
+      ],
     },
   },
   {

@@ -14,12 +14,12 @@ bun run audit        # Playwright full-matrix + axe-core WCAG 2.2 AA + CLS + red
 
 ## 2. Authoritative Project Registry (`src/data/projects.ts`)
 
-`src/data/projects.ts` is the single source of truth for all work shown across `/`, `/projects`, `/projects/:slug`, and `CommandPalette`.
+`src/data/projects.ts` is the single source of truth for all work shown across `/`, `/projects`, and `/projects/:slug`.
 
 ### Visibility Controls
 - **`"public"`**: Open-source or publicly documented project. Renders full case study, architecture flow, decisions, quickstart, and repository/live links.
 - **`"proprietary"`**: Approved high-level overview only. Renders problem, role, contribution, and `RedactedNotice`; omits internal source links and private implementation details.
-- **`"private"`**: Excluded from `publicProjects`, `selectedWorkProjects`, `currentlyBuildingProjects`, `CommandPalette`, and `sitemap.xml`. Navigating to `/projects/<private-slug>` renders `404 Not Found`.
+- **`"private"`**: Excluded from `publicProjects`, `selectedWorkProjects`, `currentlyBuildingProjects`, and `sitemap.xml`. Navigating to `/projects/<private-slug>` renders `404 Not Found`.
 
 ### Ordering Selected Work
 - Set `featured: true` and `featuredRank: 1..5` on the top 3–5 entries.
@@ -28,7 +28,7 @@ bun run audit        # Playwright full-matrix + axe-core WCAG 2.2 AA + CLS + red
 
 ## 3. Publishing Technical Writing (`src/data/blogs.ts`)
 
-- Only entries with `draft: false` appear on `/`, `/blogs`, `CommandPalette`, and `/blogs/:slug`.
+- Only entries with `draft: false` appear on `/`, `/blogs`, and `/blogs/:slug`.
 - Add new Markdown files under `src/content/blogs/<slug>.md`, register metadata in `src/data/blogs.ts` with `draft: true` while drafting, and flip to `draft: false` only when ready to publish (and add the URL to `public/sitemap.xml`).
 
 ## 4. GitHub Project Discovery Automation (`automation/github-discovery/`)

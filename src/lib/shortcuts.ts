@@ -2,7 +2,6 @@ import { useEffect, useRef } from "react";
 import { useNavigate } from "react-router";
 
 interface UseGlobalShortcutsOptions {
-  onOpenCommand: () => void;
   onOpenHelp: () => void;
   onToggleTheme: () => void;
 }
@@ -24,7 +23,6 @@ const GO_ROUTES: Record<string, string> = {
 };
 
 export function useGlobalShortcuts({
-  onOpenCommand,
   onOpenHelp,
   onToggleTheme,
 }: UseGlobalShortcutsOptions): void {
@@ -33,12 +31,6 @@ export function useGlobalShortcuts({
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
-      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
-        event.preventDefault();
-        onOpenCommand();
-        return;
-      }
-
       if (event.metaKey || event.ctrlKey || event.altKey) {
         return;
       }
@@ -81,5 +73,5 @@ export function useGlobalShortcuts({
 
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [navigate, onOpenCommand, onOpenHelp, onToggleTheme]);
+  }, [navigate, onOpenHelp, onToggleTheme]);
 }

@@ -14,6 +14,10 @@ const ROUTES = [
   { name: "project-pearl", path: "/projects/pearl" },
   { name: "project-karmi", path: "/projects/karmi" },
   { name: "project-glassmail", path: "/projects/glassmail" },
+  { name: "project-munshiji", path: "/projects/munshiji" },
+  { name: "project-parakh", path: "/projects/parakh" },
+  { name: "project-pandav-1", path: "/projects/pandav-1" },
+  { name: "project-field-yield", path: "/projects/field-yield" },
   { name: "highlights", path: "/highlights" },
   { name: "blogs", path: "/blogs" },
   { name: "uses", path: "/uses" },
@@ -221,6 +225,27 @@ async function main(): Promise<void> {
           failures.push("Draft blog post remained publicly accessible");
         }
 
+        // Proprietary Munshiji: redaction notice shown, zero GitHub links in page content
+        await page.goto(`${BASE_URL}/projects/munshiji`, {
+          waitUntil: "networkidle",
+        });
+        const munshijiText = (await page.evaluate(
+          `document.querySelector("main")?.innerText ?? ""`,
+        )) as string;
+        if (!munshijiText.includes("Technical Internals Redacted")) {
+          failures.push(
+            "/projects/munshiji did not render 'Technical Internals Redacted'",
+          );
+        }
+        const munshijiGithubLinks = (await page.evaluate(
+          `document.querySelectorAll('main a[href*="github.com"]').length`,
+        )) as number;
+        if (munshijiGithubLinks !== 0) {
+          failures.push(
+            `/projects/munshiji rendered ${munshijiGithubLinks} GitHub link(s); expected 0`,
+          );
+        }
+
         await context.close();
       }
 
@@ -301,7 +326,7 @@ async function main(): Promise<void> {
         await context.close();
       }
 
-      // 6. Keyboard shortcuts: Cmd/Ctrl+K opens palette, g p navigates to /projects
+      // 6. Keyboard shortcuts: Cmd/Ctrl+K opens nothing (palette removed), g p navigates to /projects
       {
         const context = await browser.newContext({
           viewport: { width: 1440, height: 900 },
@@ -310,10 +335,13 @@ async function main(): Promise<void> {
         await page.goto(`${BASE_URL}/`, { waitUntil: "networkidle" });
 
         await page.keyboard.press("Control+k");
-        const dialog = page.locator('[role="dialog"]');
-        await dialog.waitFor({ state: "visible", timeout: 4000 });
-        await page.keyboard.press("Escape");
-        await dialog.waitFor({ state: "hidden", timeout: 4000 });
+        await page.waitForTimeout(500);
+        const dialogCount = await page.locator('[role="dialog"]').count();
+        if (dialogCount > 0) {
+          failures.push(
+            `Control+k opened ${dialogCount} dialog(s); command palette should be removed`,
+          );
+        }
 
         await page.keyboard.press("g");
         await page.keyboard.press("p");
@@ -334,7 +362,7 @@ async function main(): Promise<void> {
   }
 
   console.log(
-    `\nAudit passed: ${ROUTES.length * VIEWPORTS.length * THEMES.length} matrix checks, privacy/draft isolation, axe-core, CLS, /opensource redirect, reduced-motion, and shortcuts.`,
+    `\nAudit passed: ${ROUTES.length * VIEWPORTS.length * THEMES.length} matrix checks, privacy/draft isolation, Munshiji redaction, axe-core, CLS, /opensource redirect, reduced-motion, and shortcuts (no Ctrl+K palette).`,
   );
 }
 

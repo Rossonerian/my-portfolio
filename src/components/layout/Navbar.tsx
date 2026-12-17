@@ -1,8 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router";
 import { ThemeToggle } from "@/components/ThemeToggle";
-import { Kbd } from "@/components/ui/kbd";
-import { commandShortcutLabel } from "@/lib/platform";
 import { prefetchRoute } from "@/lib/prefetch";
 import { cn } from "@/lib/utils";
 import { Container } from "./Container";
@@ -15,11 +13,7 @@ const NAV_LINKS = [
   { label: "Contact", to: "/contact", sectionId: "contact" },
 ] as const;
 
-interface NavbarProps {
-  onOpenCommand: () => void;
-}
-
-export function Navbar({ onOpenCommand }: NavbarProps) {
+export function Navbar() {
   const { pathname, hash } = useLocation();
   const isHome = pathname === "/";
   const [activeSection, setActiveSection] = useState<string | null>(null);
@@ -107,19 +101,8 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
             })}
           </nav>
 
-          <button
-            type="button"
-            onClick={onOpenCommand}
-            className="pressable hidden sm:inline-flex items-center gap-1 rounded-md border border-border bg-surface px-2 py-1 font-mono text-[11px] text-muted-foreground hover:border-border-strong hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
-          >
-            <span className="sr-only">Open command palette </span>
-            <Kbd className="h-4 min-w-0 bg-transparent px-0 font-mono text-[11px] text-inherit">
-              {commandShortcutLabel}
-            </Kbd>
-          </button>
-
           <ThemeToggle />
-          <MobileNav onOpenCommand={onOpenCommand} />
+          <MobileNav />
         </div>
       </Container>
     </header>

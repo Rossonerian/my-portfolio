@@ -25,6 +25,7 @@ interface GitHubRepo {
 interface DiscoveryState {
   schemaVersion: number;
   username: string;
+  orgs?: string[];
   lastRunAt: string | null;
   repos: Record<
     string,
@@ -73,6 +74,7 @@ const EXCLUDED_REPO_PATTERNS = [
   /^Rossonerian$/i,
   /^my-portfolio$/i,
   /^homebrew-/i,
+  /^\.github$/i,
   /\.github\.io$/i,
   /^Trial$/i,
   /^Calcify$/i,
@@ -229,9 +231,18 @@ function computeRelevance(
   return { score, signals };
 }
 
+function parseOrgsEnv(raw: string | undefined): string[] {
+  if (raw === undefined) return ["Ruud-en-Blauw"];
+  return raw
+    .split(",")
+    .map((org) => org.trim())
+    .filter((org) => org.length > 0 && org.toLowerCase() !== "none");
+}
+
 async function main(): Promise<void> {
   const { dryRun, minSizeKb, outputDir } = parseArgs(process.argv.slice(2));
   const username = process.env.GITHUB_USERNAME || "Rossonerian";
+  const orgs = parseOrgsEnv(process.env.GITHUB_ORGS);
   const token = process.env.GITHUB_TOKEN;
 
   const projectsFile = resolve(process.cwd(), "src/data/projects.ts");
@@ -243,16 +254,37 @@ async function main(): Promise<void> {
   const registered = extractRegisteredProjects(projectsFile);
   const prevState: DiscoveryState = existsSync(stateFile)
     ? (JSON.parse(readFileSync(stateFile, "utf8")) as DiscoveryState)
-    : { schemaVersion: 1, username, lastRunAt: null, repos: {} };
+    : { schemaVersion: 1, username, orgs, lastRunAt: null, repos: {} };
 
-  const repos = await githubFetch<GitHubRepo[]>(
-    `https://api.github.com/users/${encodeURIComponent(username)}/repos?per_page=100&sort=updated`,
+  const userRepos = await githubFetch<GitHubRepo[]>(
+    `https://api.github.com/users/${encodeURIComponent(username)}/repos?type=public&per_page=100&sort=updated`,
     token,
   );
 
-  if (!repos) {
+  if (!userRepos) {
     throw new Error(`Could not fetch repositories for ${username}`);
   }
+
+  const repoMap = new Map<string, GitHubRepo>();
+  for (const repo of userRepos) {
+    repoMap.set(repo.full_name.toLowerCase(), repo);
+  }
+
+  for (const org of orgs) {
+    const orgRepos = await githubFetch<GitHubRepo[]>(
+      `https://api.github.com/orgs/${encodeURIComponent(org)}/repos?type=public&per_page=100&sort=updated`,
+      token,
+    );
+    if (!orgRepos) {
+      console.warn(`Warning: could not fetch public repositories for org ${org}`);
+      continue;
+    }
+    for (const repo of orgRepos) {
+      repoMap.set(repo.full_name.toLowerCase(), repo);
+    }
+  }
+
+  const repos = Array.from(repoMap.values());
 
   const proposals: ProposalEntry[] = [];
   const skipped: { repo: string; reason: string }[] = [];
@@ -418,6 +450,7 @@ async function main(): Promise<void> {
     `# GitHub Project Discovery Proposal`,
     "",
     `- **Account:** \`${username}\``,
+    `- **Organizations:** ${orgs.length > 0 ? orgs.map((org) => `\`${org}\``).join(", ") : "None"}`,
     `- **Scanned public repos:** ${repos.length}`,
     `- **Proposals generated:** ${proposals.length}`,
     `- **Skipped / already up-to-date:** ${skipped.length}`,
@@ -471,6 +504,7 @@ async function main(): Promise<void> {
   const nextState: DiscoveryState = {
     schemaVersion: 1,
     username,
+    orgs,
     lastRunAt: new Date().toISOString(),
     repos: nextStateRepos,
   };

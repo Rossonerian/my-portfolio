@@ -26,9 +26,9 @@
 2. **Pearl** (`slug: pearl`, `visibility: proprietary`, `status: active`)
    - Private, local-first native macOS personal AI assistant built in compiled Swift (AppKit, CoreAudio, EventKit, SQLite) with a floating notch pill HUD, push-to-talk voice, local memory, and MCP tool integration.
    - Repo is private (`github: null` withheld).
-3. **Karmi** (`slug: karmi`, `visibility: proprietary`, `status: active`)
-   - Daily AI assistant and multi-model orchestration platform (`https://ai.karmi.app`), combining a FastAPI/Python backend, PostgreSQL persistence, and cross-platform web/mobile delivery.
-   - High-level public summary only (`github: null` withheld).
+3. **Karmi** (`slug: karmi`, `visibility: public`, `status: active`)
+   - Bounded privacy-scoped AI assistant (beta) combining a FastAPI gateway, PostgreSQL + Redis rate limits, Clerk auth, a Flutter Android/iOS client, and shadow-only Parakh model routing. Built with the `Ruud-en-Blauw` team; Hardhik's role is Co-Builder & Release/UI Contributor.
+   - Repo: `https://github.com/Ruud-en-Blauw/Karmi` (no verified live domain; `links.live: null`)
 4. **PaisaProof** (`slug: paisaproof`, `visibility: public`, `status: shipped`)
    - Indian retail investor literacy and deterministic financial claim verification platform (`https://paisaproof.vercel.app`) separating verbatim LLM extraction from deterministic NSE/BSE scoring and EN/Hinglish guardrails.
    - Repo: `https://github.com/Rossonerian/AADHA_PS`
@@ -38,7 +38,8 @@
 
 ## 4. Secondary & Excluded Entries
 
-- **Secondary Public/Proprietary Builds:** `lclock` (`Rossonerian/Lclock`), `hydropulse` (`Rossonerian/hydropulse`), `verity` (`Rossonerian/BET_Catcher`), `axiom` (`https://axiom4.online`, `proprietary`).
+- **Secondary Public/Proprietary Builds:** `munshiji` (`proprietary`, private repo, `github: null` + `redactionNote`), `parakh` (`Ruud-en-Blauw/Parakh`), `pandav-1` (`Ruud-en-Blauw/Pandav-1`, `https://briefready-eta-cyan.vercel.app`), `field-yield` (`Ruud-en-Blauw/FieldYield`, Vercel deployment paused so `links.live: null`), `lclock` (`Rossonerian/Lclock`), `hydropulse` (`Rossonerian/hydropulse`), `verity` (`Rossonerian/BET_Catcher`), `axiom` (`https://axiom4.online`, `proprietary`).
+- **Ruud-en-Blauw org works:** Munshiji, Parakh, BriefReady (Pandav-1), Karmi, FieldYield. `automation/github-discovery` scans public repos in `GITHUB_ORGS` (default `Ruud-en-Blauw`) alongside `Rossonerian`.
 - **Excluded Private Entry:** `rosso-stack` (`visibility: private`) — excluded from public listings, search, and sitemap.
 
 ## 5. Technical Focus (Grouped, No Percentages)

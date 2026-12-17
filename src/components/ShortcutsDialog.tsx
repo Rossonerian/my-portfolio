@@ -6,7 +6,6 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Kbd, KbdGroup } from "@/components/ui/kbd";
-import { modKey } from "@/lib/platform";
 
 interface ShortcutsDialogProps {
   open: boolean;
@@ -14,7 +13,6 @@ interface ShortcutsDialogProps {
 }
 
 const SHORTCUTS: { label: string; keys: string[] }[] = [
-  { label: "Open command palette", keys: [modKey, "K"] },
   { label: "Toggle light / dark theme", keys: ["T"] },
   { label: "Show keyboard shortcuts", keys: ["?"] },
   { label: "Go to Home", keys: ["G", "H"] },

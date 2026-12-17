@@ -11,7 +11,7 @@
 ## 2. Layout & Spatial Architecture
 
 - **Centered Editorial Column:** `max-w-3xl` (768px) with `px-5 sm:px-6 md:px-8` horizontal padding and generous vertical rhythm (`py-12 md:py-16`), separated by subtle 1px hairline dividers.
-- **Minimal Sticky Header (`h-14`):** Left monogram (`HB` -> `/`); right links (`Work`, `About`, `Writing`, `Contact`) + `⌘K` Command Palette + `ThemeToggle` + compact mobile drawer (`< sm`).
+- **Minimal Sticky Header (`h-14`):** Left monogram (`HB` -> `/`); right links (`Work`, `About`, `Writing`, `Contact`) + `ThemeToggle` + compact mobile drawer (`< sm`).
 - **Homepage Flow:** Hero -> Selected Work (5 curated flagship case studies) -> Currently Building -> About -> Technical Focus (grouped static grid) -> Experience & Achievements -> Writing (published articles only) -> Contact -> Footer.
 - **Case Studies (`/projects/:slug`):** Continuous single-column editorial reading layout with metadata strip, 16:10 screenshot or architectural frame, Problem, Role & Contribution, Technical Approach, System Architecture (or Redaction Notice for `proprietary`), Key Engineering Decisions, Quickstart, and Prev/Next navigation.
 

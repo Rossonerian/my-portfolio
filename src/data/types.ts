@@ -111,12 +111,14 @@ export interface UsesCategory {
   readonly items: readonly UsesItem[];
 }
 
+export interface SiteQuote {
+  readonly text: string;
+  readonly author: string;
+}
+
 export interface SiteConfig {
   readonly title: string;
   readonly description: string;
   readonly url: string | null;
-  readonly quote: {
-    readonly text: string;
-    readonly author: string;
-  };
+  readonly quotes: readonly SiteQuote[];
 }

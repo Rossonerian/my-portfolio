@@ -5,9 +5,9 @@
 Evaluate whether a recruiter, engineering manager, founder, or technical collaborator understands Hardhik Bhatia's engineering identity, flagship systems, and proof of work within the first 30 seconds.
 
 1. **First-30-Second Comprehension:** Can a first-time visitor accurately state Hardhik's focus areas (AI systems, developer tools, full-stack backends, native macOS/Android) and location without scrolling past the hero + top of Selected Work?
-2. **Evidence & Case Study Discovery:** Can visitors quickly distinguish open-source work (`Agent Office`, `PaisaProof`, `GlassMail`) from proprietary work (`Pearl`, `Karmi`) and locate architecture/decision details?
+2. **Evidence & Case Study Discovery:** Can visitors quickly distinguish open-source work (`Agent Office`, `PaisaProof`, `GlassMail`, `Karmi`) from proprietary work (`Pearl`, `Munshiji`) and locate architecture/decision details?
 3. **Navigation & Filtering Efficiency:** Do visitors move smoothly between Home, `/projects` technology filters, `/projects/:slug`, and `/contact` without confusion?
-4. **Accessibility & Device Parity:** Can keyboard-only and mobile (`375px`) users navigate menus, copy email addresses, toggle themes, and open the command palette (`⌘K`/`Ctrl+K`) without friction?
+4. **Accessibility & Device Parity:** Can keyboard-only and mobile (`375px`) users navigate menus, copy email addresses, and toggle themes without friction?
 
 ## 2. Methodology & Participants
 
@@ -23,9 +23,9 @@ Evaluate whether a recruiter, engineering manager, founder, or technical collabo
 |---|---|---|---|
 | T1 | **30-Second Impression:** Open `/` and stop after 30 seconds. Describe who Hardhik is, what he builds, and which project looks strongest to inspect first. | Accurately names AI systems/dev tools/full-stack/native focus + selects one of the 5 Selected Work projects. | <= 30s |
 | T2 | **Inspect Open-Source Architecture:** Open the `Agent Office` case study and find its system flow, key engineering decisions, and install command. | Locates Architecture steps, Decisions accordion, and Quickstart command without back-tracking. | <= 45s |
-| T3 | **Proprietary Boundary Clarity:** Open `Pearl` or `Karmi` and explain why no source repository link is shown. | Reads `Proprietary` indicator and `RedactedNotice` clearly without assuming a broken link. | <= 25s |
+| T3 | **Proprietary Boundary Clarity:** Open `Pearl` or `Munshiji` and explain why no source repository link is shown. | Reads `Proprietary` indicator and `RedactedNotice` clearly without assuming a broken link. | <= 25s |
 | T4 | **Technology Filter & Recovery:** Go to `/projects`, filter by `Rust` or `Kotlin`, then clear the filter to view all projects again. | Filters cleanly, observes live project count update, and resets to full list. | <= 30s |
-| T5 | **Contact & Keyboard Access:** Copy Hardhik's email address using keyboard navigation (`Tab` / `Enter` or `⌘K` -> `Copy email`) and toggle Dark/Light mode (`T` or header toggle). | Copies email with visible/screen-reader confirmation and toggles theme smoothly. | <= 30s |
+| T5 | **Contact & Keyboard Access:** Copy Hardhik's email address using keyboard navigation (`Tab` / `Enter`) and toggle Dark/Light mode (`T` or header toggle). | Copies email with visible/screen-reader confirmation and toggles theme smoothly. | <= 30s |
 
 ## 4. Metrics
 

@@ -16,11 +16,6 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { useGlobalShortcuts } from "@/lib/shortcuts";
 import { SmoothScrollProvider } from "@/lib/smooth-scroll";
 
-const CommandPalette = lazy(() =>
-  import("@/components/CommandPalette").then((m) => ({
-    default: m.CommandPalette,
-  })),
-);
 const ShortcutsDialog = lazy(() =>
   import("@/components/ShortcutsDialog").then((m) => ({
     default: m.ShortcutsDialog,
@@ -40,20 +35,8 @@ const NotFound = lazy(() => import("@/pages/NotFound"));
 function RootShell() {
   const { pathname, hash } = useLocation();
   const { resolvedTheme, setTheme } = useTheme();
-  const [commandOpen, setCommandOpen] = useState(false);
-  const [hasOpenedCommand, setHasOpenedCommand] = useState(false);
   const [helpOpen, setHelpOpen] = useState(false);
   const [hasOpenedHelp, setHasOpenedHelp] = useState(false);
-
-  const openCommand = useCallback(() => {
-    setHasOpenedCommand(true);
-    setCommandOpen(true);
-  }, []);
-
-  const toggleCommand = useCallback(() => {
-    setHasOpenedCommand(true);
-    setCommandOpen((prev) => !prev);
-  }, []);
 
   const toggleHelp = useCallback(() => {
     setHasOpenedHelp(true);
@@ -65,7 +48,6 @@ function RootShell() {
   }, [resolvedTheme, setTheme]);
 
   useGlobalShortcuts({
-    onOpenCommand: toggleCommand,
     onOpenHelp: toggleHelp,
     onToggleTheme: handleToggleTheme,
   });
@@ -91,7 +73,7 @@ function RootShell() {
         Skip to content
       </a>
 
-      <Navbar onOpenCommand={openCommand} />
+      <Navbar />
 
       <main id="main-content" className="flex-1">
         <Suspense fallback={<PageSkeleton />}>
@@ -103,11 +85,6 @@ function RootShell() {
 
       <Footer />
 
-      {hasOpenedCommand && (
-        <Suspense fallback={null}>
-          <CommandPalette open={commandOpen} onOpenChange={setCommandOpen} />
-        </Suspense>
-      )}
       {hasOpenedHelp && (
         <Suspense fallback={null}>
           <ShortcutsDialog open={helpOpen} onOpenChange={setHelpOpen} />

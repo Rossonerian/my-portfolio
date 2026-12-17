@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router";
-import { Menu, Search } from "lucide-react";
+import { Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -24,11 +24,7 @@ const MORE_MOBILE_LINKS = [
   { label: "Uses & Setup", to: "/uses" },
 ] as const;
 
-interface MobileNavProps {
-  onOpenCommand: () => void;
-}
-
-export function MobileNav({ onOpenCommand }: MobileNavProps) {
+export function MobileNav() {
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
 
@@ -97,22 +93,6 @@ export function MobileNav({ onOpenCommand }: MobileNavProps) {
                 </Link>
               ))}
             </div>
-          </div>
-
-          <div className="mt-5 border-t border-border pt-4">
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              className="w-full justify-start gap-2 font-mono text-xs text-muted-foreground cursor-pointer"
-              onClick={() => {
-                setOpen(false);
-                onOpenCommand();
-              }}
-            >
-              <Search className="size-3.5" aria-hidden="true" />
-              <span>Command Palette</span>
-            </Button>
           </div>
         </SheetContent>
       </Sheet>

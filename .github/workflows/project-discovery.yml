@@ -26,6 +26,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_USERNAME: Rossonerian
+          GITHUB_ORGS: Ruud-en-Blauw
         run: bun automation/github-discovery/discover.ts
 
       - name: Open Draft PR if proposals changed
