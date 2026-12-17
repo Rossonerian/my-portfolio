@@ -7,7 +7,7 @@ import { useDocumentTitle } from "@/lib/document-title";
 
 export default function Highlights() {
   useDocumentTitle(
-    `Highlights — ${profile.name}`,
+    `Experience & Achievements — ${profile.name}`,
     "Engineering experience, technical leadership, workshops, and hackathons.",
   );
 
@@ -15,9 +15,8 @@ export default function Highlights() {
     <Container>
       <Section className="space-y-10">
         <PageHeader
-          kicker="Highlights & Builds"
-          title="Experience, Leadership & Hackathons"
-          description="Startup product engineering, campus technical teams, workshops, and competitive builds."
+          title="Experience & Achievements"
+          description="Startup product engineering, campus technical leadership, workshops, and competitive builds."
         />
 
         <HighlightsTimeline />

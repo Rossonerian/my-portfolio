@@ -10,16 +10,13 @@ import { Link, useParams } from "react-router";
 import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { ArrowLeft, Check, Copy } from "lucide-react";
-import GradualBlur from "@/components/bits/GradualBlur";
 import { Container } from "@/components/layout/Container";
 import { Section } from "@/components/layout/Section";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import { slugifyHeading, TableOfContents } from "@/components/TableOfContents";
-import { Badge } from "@/components/ui/badge";
-import { blogs, getBlogMarkdown } from "@/data/blogs";
+import { getBlogMarkdown, getPublishedBlogBySlug } from "@/data/blogs";
 import { profile } from "@/data/profile";
 import { useDocumentTitle } from "@/lib/document-title";
-import { useIsTouch, useReducedMotion } from "@/lib/motion";
 import { computeReadingTime } from "@/lib/reading-time";
 import NotFound from "./NotFound";
 
@@ -54,7 +51,7 @@ function CodeBlock({
   language: string;
   code: string;
 }) {
-  const [copied, setCopied] = useState(false);
+  const [status, setStatus] = useState<"idle" | "copied" | "error">("idle");
   const timerRef = useRef<number | null>(null);
 
   useEffect(() => {
@@ -68,14 +65,14 @@ function CodeBlock({
   const handleCopy = async () => {
     try {
       await navigator.clipboard.writeText(code);
+      setStatus("copied");
     } catch {
-      // Clipboard unsupported
+      setStatus("error");
     }
-    setCopied(true);
     if (timerRef.current !== null) {
       window.clearTimeout(timerRef.current);
     }
-    timerRef.current = window.setTimeout(() => setCopied(false), 1500);
+    timerRef.current = window.setTimeout(() => setStatus("idle"), 1500);
   };
 
   return (
@@ -90,11 +87,13 @@ function CodeBlock({
           aria-label="Copy code block"
           className="inline-flex items-center gap-1 font-mono text-[11px] text-muted-foreground transition-colors duration-150 hover:text-foreground cursor-pointer"
         >
-          {copied ? (
+          {status === "copied" ? (
             <>
               <Check className="size-3 text-accent-status" aria-hidden="true" />
               <span>Copied</span>
             </>
+          ) : status === "error" ? (
+            <span>Copy failed</span>
           ) : (
             <>
               <Copy className="size-3" aria-hidden="true" />
@@ -106,17 +105,17 @@ function CodeBlock({
       <pre className="overflow-x-auto p-4 font-mono text-xs sm:text-[13px] leading-relaxed text-foreground">
         <code>{code}</code>
       </pre>
+      <span className="sr-only" aria-live="polite">
+        {status === "copied" ? "Code block copied to clipboard" : ""}
+      </span>
     </div>
   );
 }
 
 export default function BlogPost() {
   const { slug } = useParams<{ slug: string }>();
-  const post = blogs.find((b) => b.slug === slug);
+  const post = slug ? getPublishedBlogBySlug(slug) : undefined;
   const markdown = post ? getBlogMarkdown(post.slug) : "";
-
-  const isTouch = useIsTouch();
-  const reducedMotion = useReducedMotion();
 
   useDocumentTitle(
     post ? `${post.title} — ${profile.name}` : `Post Not Found — ${profile.name}`,
@@ -155,18 +154,9 @@ export default function BlogPost() {
             </Link>
 
             <header className="space-y-3 border-b border-border pb-6">
-              <div className="flex flex-wrap items-center gap-2 font-mono text-xs tabular-nums text-muted-foreground">
+              <div className="flex flex-wrap items-center gap-3 font-mono text-xs tabular-nums text-muted-foreground">
                 <time dateTime={post.date}>{formatBlogDate(post.date)}</time>
-                <span aria-hidden="true">·</span>
                 <span>{readTime} min read</span>
-                {post.draft && (
-                  <Badge
-                    variant="outline"
-                    className="h-4 px-1.5 font-mono text-[10px] uppercase tracking-wider text-muted-foreground"
-                  >
-                    Draft
-                  </Badge>
-                )}
               </div>
 
               <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground">
@@ -178,7 +168,7 @@ export default function BlogPost() {
                   {post.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="rounded border border-border/70 bg-surface-subtle/60 px-2 py-0.5 font-mono text-[11px] text-muted-foreground"
+                      className="rounded border border-border bg-surface-subtle px-2 py-0.5 font-mono text-[11px] text-muted-foreground"
                     >
                       {tag}
                     </span>
@@ -254,7 +244,7 @@ export default function BlogPost() {
                 ),
                 li: ({ children }) => <li className="leading-relaxed">{children}</li>,
                 blockquote: ({ children }) => (
-                  <blockquote className="my-5 border-l-2 border-border pl-4 italic text-foreground/85">
+                  <blockquote className="my-5 border-l-2 border-border pl-4 text-foreground/85">
                     {children}
                   </blockquote>
                 ),
@@ -285,7 +275,7 @@ export default function BlogPost() {
                   }
                   return (
                     <code
-                      className="rounded border border-border/60 bg-surface-subtle px-1.5 py-0.5 font-mono text-[0.85em] text-foreground"
+                      className="rounded border border-border bg-surface-subtle px-1.5 py-0.5 font-mono text-[0.85em] text-foreground"
                       {...props}
                     >
                       {children}
@@ -319,18 +309,6 @@ export default function BlogPost() {
           </article>
         </Section>
       </Container>
-
-      {!isTouch && !reducedMotion && (
-        <GradualBlur
-          target="page"
-          position="bottom"
-          autoHide
-          height="3.5rem"
-          strength={1.2}
-          opacity={0.75}
-          zIndex={30}
-        />
-      )}
     </>
   );
 }

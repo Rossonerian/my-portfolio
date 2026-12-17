@@ -2,235 +2,13 @@ import type { Project } from "./types";
 
 export const projects = [
   {
-    slug: "karmi",
-    title: "Karmi",
-    tagline: "Daily AI assistant and multi-model orchestration platform.",
-    description:
-      "Unified cross-platform AI assistant across web (PWA) and mobile with multi-model capabilities and persistent user workflows.",
-    stack: ["React Native (Expo)", "TypeScript", "PWA"],
-    links: {
-      live: "https://ai.karmi.app",
-      github: null, // TODO(VERIFY): [VERIFY_PUBLIC_VISIBILITY] Ruud-en-Blauw/Karmi
-    },
-    visibility: "proprietary",
-    status: "active",
-    redactionNote:
-      "Architecture internals, model-routing heuristics, prompt orchestration, and backend endpoints for Karmi are proprietary and intentionally redacted.",
-    role: "Builder & Systems Engineer",
-    featured: true,
-    highlights: [
-      "Unified cross-platform delivery across PWA and mobile",
-      "Consistent daily assistant experience designed for low-friction workflows",
-      "Active production deployment at ai.karmi.app",
-    ],
-    overview:
-      "Karmi is an active daily AI assistant platform live at ai.karmi.app, focused on delivering a unified, responsive experience across web (PWA) and mobile.",
-    problem:
-      "Fragmented chat clients and inconsistent mobile-to-desktop experiences slow down everyday AI-assisted work.",
-    approach:
-      "Designed a unified cross-platform client architecture pairing mobile and web delivery under a consistent interaction model. Internal orchestration details are withheld.",
-    docs: {
-      roadmap: [
-        "Continued polish across mobile and PWA responsiveness",
-        "Expanded daily assistant workflows while keeping latency low",
-      ],
-    },
-  },
-  {
-    slug: "axiom",
-    title: "Axiom",
-    tagline:
-      "Full-stack web platform with custom auth infrastructure and animated UI.",
-    description:
-      "Production web platform configured with custom DNS, Google OAuth, and bespoke animated avatar interactions.",
-    stack: ["Next.js", "React", "TypeScript", "Vercel"],
-    links: {
-      live: "https://axiom4.online",
-      github: null, // TODO(ADD): [ADD_REPO_OR_PRIVATE]
-    },
-    visibility: "proprietary",
-    status: "shipped",
-    redactionNote:
-      "Source repository and internal authentication/animation infrastructure for Axiom are private and withheld.",
-    role: "Full-Stack Engineer",
-    featured: true,
-    highlights: [
-      "Production deployment on Vercel configured with custom DNS (axiom4.online)",
-      "Seamless Google OAuth onboarding and session continuity",
-      "Bespoke animated avatar interactions in a responsive React UI",
-    ],
-    overview:
-      "Axiom is a full-stack web platform deployed at axiom4.online, pairing production authentication UX with custom animated interface states.",
-    problem:
-      "Web platforms often bolt on generic auth screens and static layouts that break visual continuity on sign-in and onboarding.",
-    approach:
-      "Built a cohesive Next.js / TypeScript web experience with custom DNS and integrated OAuth flows.",
-  },
-  {
-    slug: "college-scraper",
-    title: "Smart College Content Aggregator",
-    tagline:
-      "Automated campus notice scraping and categorization dashboard for Sir MVIT.",
-    description:
-      "Periodically scrapes, parses, and categorizes university announcements from sirmvit.edu into a clean, searchable student interface.",
-    stack: [
-      "Python",
-      "FastAPI",
-      "BeautifulSoup4",
-      "SQLite",
-      "APScheduler",
-      "React",
-      "Tailwind CSS",
-    ],
-    links: {
-      live: null, // TODO(ADD): [ADD_DEMO_OR_OMIT]
-      github: "https://github.com/Rossonerian/college-scraper",
-    },
-    visibility: "public",
-    status: "shipped",
-    role: "Author",
-    featured: true,
-    highlights: [
-      "Scheduled scraping and parsing of announcements from sirmvit.edu via APScheduler and BeautifulSoup4",
-      "FastAPI backend with SQLite persistence for structured storage",
-      "Searchable React and Tailwind CSS dashboard for quick student lookup",
-    ],
-    overview:
-      "Smart College Content Aggregator automates collecting, parsing, and categorizing university announcements from sirmvit.edu into a searchable student dashboard.",
-    problem:
-      "Official campus notices are scattered across HTML pages and PDFs, making it easy for students to miss time-sensitive updates.",
-    approach:
-      "Paired an APScheduler + BeautifulSoup4 extraction pipeline in Python/FastAPI and SQLite with a fast, searchable React and Tailwind CSS frontend.",
-    docs: {
-      architectureSteps: [
-        {
-          title: "Scheduled Ingestion",
-          detail:
-            "APScheduler triggers periodic fetches of official notice pages from sirmvit.edu.",
-        },
-        {
-          title: "HTML Parsing & Categorization",
-          detail:
-            "BeautifulSoup4 extracts titles, dates, links, and categorizes announcements.",
-        },
-        {
-          title: "SQLite Storage & FastAPI",
-          detail:
-            "Normalized notices persist in SQLite and are served through FastAPI endpoints.",
-        },
-        {
-          title: "Searchable Student UI",
-          detail:
-            "React + Tailwind CSS frontend provides instant filtering by category and keyword.",
-        },
-      ],
-      decisions: [
-        {
-          title: "SQLite over a managed Postgres cluster",
-          rationale:
-            "Campus notice volume is modest and read-heavy, so SQLite keeps deployment single-file and zero-cost.",
-        },
-        {
-          title: "APScheduler in-process polling",
-          rationale:
-            "Avoids external cron infrastructure while keeping refresh intervals configurable.",
-        },
-      ],
-    },
-  },
-  {
-    slug: "footwear-catalog",
-    title: "Offline Android Footwear Catalog App",
-    tagline:
-      "Native offline Android catalog builder with on-device background removal and WhatsApp export.",
-    description:
-      "Runs on-device ML segmentation entirely offline so catalog operators can clean product photos and export shareable cards directly to WhatsApp.",
-    stack: ["Kotlin", "Jetpack Compose", "Material 3"],
-    links: {
-      live: null, // TODO(ADD): [ADD_APK_OR_DEMO_OR_OMIT]
-      github: null, // TODO(ADD): [ADD_REPO_URL]
-    },
-    visibility: "proprietary",
-    status: "shipped",
-    redactionNote:
-      "Client catalog workflows, packaging pipelines, and distribution APKs are withheld for commercial privacy.",
-    role: "Android Developer",
-    featured: true,
-    highlights: [
-      "100% offline on-device background removal with zero cloud dependency",
-      "Native Kotlin and Jetpack Compose UI built with Material 3",
-      "Direct export of cleaned catalog cards to WhatsApp for merchant workflows",
-    ],
-    overview:
-      "An offline-first native Android application built with Kotlin and Jetpack Compose that turns raw product photos into clean, WhatsApp-ready footwear catalog cards.",
-    problem:
-      "Small footwear merchants and catalog operators often work in low-connectivity environments and lack fast tools to remove cluttered backgrounds before sharing photos.",
-    approach:
-      "Built an offline-capable Material 3 Jetpack Compose experience with one-tap WhatsApp card export.",
-  },
-  {
-    slug: "scrape-buster",
-    title: "Scrape Buster",
-    tagline: "Hackathon web-scraping defense and analysis tool (Top 6 finish).",
-    description:
-      "Placed Top 6 at an offline hackathon with a working end-to-end prototype built under time pressure.",
-    stack: [], // TODO(VERIFY): [VERIFY_EXACT_STACK] Python, TypeScript
-    links: {
-      live: null, // TODO(ADD): [ADD_URL_OR_OMIT]
-      github: null, // TODO(ADD): [ADD_REPO_URL]
-    },
-    visibility: "public",
-    status: "prototype",
-    role: "Hackathon Builder",
-    featured: true,
-    highlights: [
-      "Placed Top 6 at an offline hackathon",
-      "Built a working end-to-end web-scraping defense and analysis prototype",
-      "Designed, implemented, and demonstrated under strict hackathon time pressure",
-    ],
-    overview:
-      "Scrape Buster is a web-scraping defense and traffic analysis prototype that placed Top 6 at an offline hackathon.",
-    problem:
-      "Automated scrapers extract site data and strain endpoints without permission, requiring accessible detection and analysis tooling.",
-    approach:
-      "Built an end-to-end detection and inspection prototype under offline hackathon constraints.",
-  },
-  {
-    slug: "dementia-care-ai",
-    title: "AI Cognitive Care Platform",
-    tagline:
-      "Dual-channel cognitive gaming and scheduled conversational phone call system for elderly care in North-East India.",
-    description:
-      "Combines accessible mobile cognitive exercises with scheduled voice check-ins designed for low-friction accessibility.",
-    stack: ["React Native (Expo)", "FastAPI", "Python"],
-    links: {
-      live: null, // TODO(ADD): [ADD_URL_OR_OMIT]
-      github: null, // TODO(ADD): [ADD_REPO_URL]
-    },
-    visibility: "public",
-    status: "prototype",
-    role: "Full-Stack & Mobile Engineer",
-    featured: true,
-    highlights: [
-      "Dual-channel design pairing mobile cognitive games with scheduled voice check-ins",
-      "Built for elderly dementia care accessibility in North-East India",
-      "Cross-platform React Native (Expo) client backed by Python and FastAPI",
-    ],
-    overview:
-      "A dual-channel cognitive care platform combining React Native (Expo) exercises with scheduled conversational phone check-ins for elderly dementia care in North-East India.",
-    problem:
-      "Elderly patients and families often struggle with complex app-only interfaces, creating barriers to consistent cognitive engagement.",
-    approach:
-      "Paired low-friction mobile cognitive exercises in React Native (Expo) with a FastAPI/Python backend coordinating scheduled conversational voice calls.",
-  },
-  {
     slug: "agent-office",
-    title: "office_mode (agent-office)",
+    title: "Agent Office (office_mode)",
     tagline:
-      "Pixel-art native desktop app and terminal TUI for monitoring and steering AI coding agents.",
+      "Pixel-art native desktop studio and terminal TUI for monitoring and steering AI coding agents.",
     description:
-      "Live floorplan for Claude Code and Antigravity sessions with Boss Inbox reports, permission approvals, swarm intern desks, and whiteboard sync.",
-    stack: ["Rust", "egui / eframe", "Homebrew"],
+      "Live office floorplan for Claude Code, Antigravity, OpenCode, Codex, and Ollama sessions with permission approvals, swarm desks, and zero telemetry.",
+    stack: ["Rust", "egui / eframe", "Terminal Graphics", "Homebrew"],
     links: {
       live: "https://github.com/Rossonerian/agent-office/releases/latest",
       github: "https://github.com/Rossonerian/agent-office",
@@ -238,135 +16,184 @@ export const projects = [
     visibility: "public",
     status: "active",
     license: "MIT",
-    role: "Author",
-    featured: false,
+    role: "Author & Maintainer",
+    contribution:
+      "Designed and implemented the pure-Rust session observer, state engine, native egui desktop studio, multi-protocol terminal renderer, and Homebrew distribution.",
+    image: "/screenshots/agent-office-modern.webp",
+    imageAlt:
+      "Agent Office desktop floorplan showing coding agents at desk pods with live status bubbles",
+    screenshots: [
+      {
+        src: "/screenshots/agent-office-modern.webp",
+        alt: "Agent Office desktop studio running the Modern theme",
+        caption: "Native egui desktop studio (Modern theme)",
+      },
+      {
+        src: "/screenshots/agent-office-cyberpunk.webp",
+        alt: "Agent Office desktop studio running the Cyberpunk theme",
+        caption: "Themeable office floorplan (Cyberpunk theme)",
+      },
+    ],
+    featured: true,
+    featuredRank: 1,
+    currentlyBuilding: true,
+    repoFullName: "Rossonerian/agent-office",
     highlights: [
-      "Dual interface: native desktop GUI (office-desktop via eframe/egui) and terminal TUI (Kitty Graphics, Sixel/iTerm2, 24-bit half-blocks)",
-      "Real-time agent floorplan tracking Claude Code sessions, subagents, and Antigravity swarm members",
-      "Interactive Boss Inbox, live PermissionRequest approvals, AskUserQuestion replies, and persisted whiteboard checklist",
-      "Distributed via Homebrew tap (brew install Rossonerian/tap/office_mode) across macOS, Linux, and Windows",
+      "Dual interface: native desktop GUI (office-desktop via eframe/egui) and terminal TUI (Kitty Graphics, Sixel/iTerm2, 24-bit half-blocks, and --text)",
+      "Real-time desk pod and intern-desk mapping for Claude Code sessions, agy/agy-route calls, Antigravity Swarm Teams, OpenCode, and Codex",
+      "Interactive Boss Inbox, permission approve/deny triage, persisted whiteboard checklist, and local Unix socket IPC with zero telemetry",
+      "Distributed cross-platform via Homebrew tap (brew install Rossonerian/tap/office_mode), Scoop, and Cargo",
     ],
     overview:
-      "office_mode turns active AI coding agent sessions into an interactive pixel-art office—letting developers inspect typing/reading/waiting states, approve permissions, read hand-off reports, and track progress without juggling raw terminal tabs.",
+      "Agent Office turns concurrent AI coding agent sessions into a readable spatial floorplan so engineers can inspect typing, reading, waiting, and blocked states at a glance without juggling raw terminal tabs.",
     problem:
-      "Running multiple coding agents and swarm workers in parallel makes it hard to tell who is blocked, waiting for permission, or finished.",
+      "Running multiple coding agents and subagent swarms in parallel makes it difficult to tell which worker is blocked on a permission prompt, stalled, or finished.",
     approach:
-      "Built a pure-Rust observer and renderer that watches session/swarm state directories and renders either a native egui desktop window or a high-color terminal TUI.",
+      "Built a local-first, pure-Rust observer and dual-target renderer watching session hook events over a local socket and rendering both a native egui desktop window and an adaptive terminal TUI.",
     docs: {
       architectureSteps: [
         {
-          title: "Session & Swarm Discovery",
+          title: "Hook & Socket Ingestion",
           detail:
-            "Polls local Claude Code, agy-route, and Antigravity swarm state files to map active agents into desk pods and intern desks.",
+            "Lightweight office-hook binary captures Claude Code, Antigravity, and OpenCode lifecycle events and streams them locally over a Unix domain socket.",
         },
         {
-          title: "State & Floorplan Engine",
+          title: "Session & Floorplan State Engine",
           detail:
-            "Derives pose states (typing, reading, running, thinking, done, waiting) and routes Boss Inbox messages and whiteboard updates.",
+            "Maps active sessions and swarm workers onto desk pods, derives pose/queue states, and persists whiteboard tasks and Boss Inbox reports.",
         },
         {
           title: "Dual Renderer (egui / Terminal)",
           detail:
-            "Outputs either the native office-desktop window or terminal frames via Kitty Graphics, Sixel/iTerm2, or 24-bit half-block fallback.",
+            "Renders the native office-desktop canvas or terminal frames using Kitty Graphics, Sixel, 24-bit half-blocks, or accessible --text fallback.",
         },
         {
-          title: "Interactive Control Loop",
+          title: "Interactive Triage & Customization",
           detail:
-            "Handles in-office permission approvals, AskUserQuestion replies, custom sprite/theme drag-and-drop imports, and rate-limited audio chimes.",
+            "Supports in-app permission approvals, ⌘K command palette, theme packs, custom sprite imports, and reduced-motion/ASCII modes.",
         },
       ],
       decisions: [
         {
-          title: "Native Rust (eframe/egui) instead of Electron",
+          title: "Native Rust (eframe/egui) over Electron",
           rationale:
-            "Keeps memory footprint minimal when running persistently alongside heavy IDE and agent workloads.",
+            "Keeps memory and CPU footprint minimal when running persistently alongside heavy IDEs and multiple language servers.",
         },
         {
-          title: "Layered terminal graphics fallback",
+          title: "Graceful terminal capability fallback",
           rationale:
-            "Supports Kitty Graphics and Sixel for crisp sprites while degrading cleanly to 24-bit half-blocks in standard terminals.",
+            "Detects Kitty Graphics and Sixel for crisp pixel sprites while falling back cleanly to 24-bit half-blocks or plain text.",
+        },
+        {
+          title: "Strictly local IPC with zero network telemetry",
+          rationale:
+            "Agent transcripts and tool invocations stay on the developer's machine using local socket transport and atomic config writes.",
         },
       ],
       quickstart: [
         "brew install Rossonerian/tap/office_mode",
-        "office desktop",
+        "office setup",
+        "office desktop --demo",
       ],
       roadmap: [
-        "Continued theme pack refinements and agent state adapters",
-        "Expanded cross-platform desktop polish",
+        "Continued theme pack refinements and additional agent adapter coverage",
+        "Cross-platform packaging polish across macOS, Linux, and Windows",
       ],
     },
   },
   {
     slug: "pearl",
-    title: "Pearl (v3.3.0)",
+    title: "Pearl",
     tagline:
-      "Private, local-first native macOS personal AI assistant built in compiled Swift for Apple Silicon.",
+      "Local-first native macOS personal AI assistant built in compiled Swift for Apple Silicon.",
     description:
-      "Floating notch pill HUD with push-to-talk voice, 6-class personal memory, Finder-safe filesystem tools, and MCP compliance with zero telemetry.",
+      "Floating notch pill HUD with push-to-talk voice, local personal memory, reversible file operations, and MCP tool integration—without Electron or telemetry.",
     stack: ["Swift", "AppKit", "SQLite", "MCP"],
     links: {
       live: null,
-      github: "https://github.com/Rossonerian/Pearl",
+      github: null,
     },
-    visibility: "public",
+    visibility: "proprietary",
     status: "active",
-    license: "MIT / Apache-2.0",
-    role: "Author",
-    featured: false,
+    redactionNote:
+      "Pearl's source repository, internal routing policies, and provider implementations are currently private and intentionally withheld.",
+    role: "Author & Systems Engineer",
+    contribution:
+      "Engineered the native Swift AppKit notch HUD, push-to-talk audio pipeline, deterministic command router, local SQLite memory store, and MCP stdio integration.",
+    image: null,
+    featured: true,
+    featuredRank: 2,
+    currentlyBuilding: true,
+    repoFullName: null,
     highlights: [
-      "Compiled Swift using direct AppKit, CoreAudio, EventKit, SQLite, and IOKit system calls",
-      "Floating pill HUD beneath the macOS notch with push-to-talk voice and anaphoric reference resolution",
-      "Zero telemetry, zero background LLM daemons, zero TCP listeners, and 240/240 automated tests passing",
-      "MCP 2024-11-05 compliant unified tool registration across Native HUD, CLI, and MCP",
+      "Compiled Swift talking directly to AppKit, CoreAudio, EventKit, and SQLite rather than wrapping a browser runtime",
+      "Floating HUD positioned beneath the macOS display notch with push-to-talk voice and multi-turn anaphora resolution",
+      "Permissioned filesystem operations backed by security-scoped bookmarks and reversible Finder Trash moves",
+      "Zero background LLM daemons, zero TCP listeners, and zero outbound telemetry",
     ],
     overview:
-      "Pearl V3.3 is a local-first, native macOS personal AI assistant engineered for Apple Silicon (MacBook Neo, A18 Pro, and M-Series Macs), replacing heavyweight Electron shells with direct macOS system APIs.",
+      "Pearl is a local-first native macOS assistant designed for Apple Silicon, focused on low idle resource usage, inspectable on-disk state, and direct OS integration.",
     problem:
-      "Desktop AI assistants often ship as memory-hungry Electron wrappers with background daemons and opaque telemetry.",
+      "Desktop AI assistants commonly ship as memory-heavy Electron wrappers with persistent background daemons and opaque cloud telemetry.",
     approach:
-      "Engineered directly in compiled Swift with security-scoped folder bookmarks, reversible Finder Trash file operations, and a single authoritative tool registry.",
+      "Built directly in compiled Swift with a deterministic tier for local system controls, on-device parameter extraction where available, and explicit user confirmation before sensitive actions. Internal implementation details are withheld.",
     docs: {
-      architectureSteps: [
-        {
-          title: "Notch Pill HUD & CoreAudio Input",
-          detail:
-            "Lightweight AppKit overlay beneath the display notch paired with push-to-talk audio capture.",
-        },
-        {
-          title: "Deterministic Router & Model Executor",
-          detail:
-            "Resolves anaphoric references and injects unified tool schemas into AppleFMProvider or FrontierProvider.",
-        },
-        {
-          title: "Permissioned System & MCP Layer",
-          detail:
-            "Enforces path-traversal checks, security-scoped bookmarks, and Finder Trash rollback across native and MCP tools.",
-        },
+      roadmap: [
+        "Continued hardening of local sandboxing and MCP tool ergonomics",
+        "Refining voice latency and notch HUD interaction polish",
       ],
-      decisions: [
-        {
-          title: "Zero TCP listeners & zero background LLM daemons",
-          rationale:
-            "Reduces attack surface and idle battery drain on unified-memory Apple Silicon laptops.",
-        },
-        {
-          title: "Unified tool registration path",
-          rationale:
-            "Eliminates schema drift between the Native HUD, CLI, and MCP 2024-11-05 server.",
-        },
+    },
+  },
+  {
+    slug: "karmi",
+    title: "Karmi",
+    tagline:
+      "Bounded personal AI assistant platform with web/PWA shell and mobile delivery.",
+    description:
+      "Cross-platform AI assistant combining a FastAPI/Python backend, PostgreSQL persistence, and multi-provider gateway routing with strict spend and safety boundaries.",
+    stack: ["Python", "FastAPI", "PostgreSQL", "TypeScript", "Mobile / PWA"],
+    links: {
+      live: "https://ai.karmi.app",
+      github: null,
+    },
+    visibility: "proprietary",
+    status: "active",
+    redactionNote:
+      "Karmi's internal model-routing heuristics, evaluation datasets, and production infrastructure configurations are proprietary and withheld.",
+    role: "Builder & Systems Engineer",
+    contribution:
+      "Contributed to backend service architecture, owned-channel web/PWA shell integration, model gateway guardrails, and cross-platform delivery.",
+    image: null,
+    featured: true,
+    featuredRank: 3,
+    currentlyBuilding: true,
+    repoFullName: "Ruud-en-Blauw/Karmi",
+    highlights: [
+      "Hosted web/PWA deployment at ai.karmi.app paired with mobile beta client support",
+      "Server-side provider gateway keeping API keys isolated with daily request caps and budget enforcement",
+      "PostgreSQL persistence and offline evaluation harness separating candidate scoring from live traffic",
+    ],
+    overview:
+      "Karmi is an active AI assistant product live at ai.karmi.app, built around bounded daily workflows, server-enforced safety checks, and unified web/mobile delivery.",
+    problem:
+      "Everyday AI assistants often leak provider complexity to clients or lack deterministic caps on model spend and permissions.",
+    approach:
+      "Structured a bounded FastAPI + PostgreSQL backend behind a unified web/PWA and mobile client surface, keeping provider routing and evaluation isolated server-side.",
+    docs: {
+      roadmap: [
+        "Expanding offline evaluation coverage and mobile beta reliability",
+        "Refining daily assistant latency across web and mobile shells",
       ],
-      quickstart: ["pearl tools list"],
     },
   },
   {
     slug: "paisaproof",
-    title: "PaisaProof (AADHA_PS)",
+    title: "PaisaProof",
     tagline:
       "Indian retail investor literacy and deterministic financial claim verification platform.",
     description:
-      "Pairs confidence-calibrated investor learning (L1–L4) with a verbatim-grounded claim verifier backed by NSE/BSE market data and EN/Hinglish guardrails.",
-    stack: ["Next.js", "TypeScript", "FastAPI", "Python", "Vercel"],
+      "Separates verbatim-grounded LLM claim extraction from deterministic NSE/BSE market scoring, pairing Brier-calibrated learning levels (L1–L4) with EN/Hinglish guardrails.",
+    stack: ["Next.js", "TypeScript", "Python", "FastAPI", "PostgreSQL"],
     links: {
       live: "https://paisaproof.vercel.app",
       github: "https://github.com/Rossonerian/AADHA_PS",
@@ -374,46 +201,58 @@ export const projects = [
     visibility: "public",
     status: "shipped",
     role: "Full-Stack & AI Engineer",
-    featured: false,
+    contribution:
+      "Architected the Next.js frontend, FastAPI verification endpoints, verbatim-grounding extraction boundary, deterministic red-flag engine, and EN/Hinglish output guardrails.",
+    image: null,
+    featured: true,
+    featuredRank: 4,
+    currentlyBuilding: false,
+    repoFullName: "Rossonerian/AADHA_PS",
     highlights: [
-      "Deterministic verification: LLM is restricted strictly to verbatim-grounded claim extraction",
-      "Server-enforced L1–L4 literacy progression using Brier calibration and historical scenarios",
-      "English and Hinglish output guardrails ensuring zero buy/sell/hold advice",
+      "Strict separation of concerns: LLM performs verbatim-grounded claim extraction only and never generates verdicts or numerical ratings",
+      "Server-enforced L1–L4 literacy progression built on confidence-calibrated quizzes and historical market scenarios",
+      "Deterministic red-flag and source track-record scoring against split-adjusted NSE/BSE market data",
+      "Output guardrail layer blocking buy/sell/hold advice across both English and Hinglish responses",
     ],
     overview:
-      "PaisaProof is an educational retail investor literacy and claim verification platform built around strict separation between LLM extraction and deterministic financial scoring.",
+      "PaisaProof is an educational retail investor literacy and financial claim verification platform built to help learners evaluate social-media stock tips without exposing them to hallucinated AI advice.",
     problem:
-      "Retail investors face unverified social media stock tips, while naive AI wrappers risk hallucinating financial verdicts or giving restricted investment advice.",
+      "Retail investors routinely encounter unverified stock tips online, while naive LLM wrappers risk fabricating financial ratings or issuing restricted investment advice.",
     approach:
-      "Restricted the language model to structured claim extraction grounded in verbatim source excerpts, while running all red-flag checks and source track-record scoring deterministically against split-adjusted NSE/BSE data.",
+      "Restricted the language model strictly to structured claim extraction grounded in verbatim source excerpts, while running all red-flag checks and historical outcome scoring deterministically against market data.",
     docs: {
       architectureSteps: [
         {
           title: "Next.js App Router Frontend",
           detail:
-            "Delivers onboarding calibration quizzes, L1–L4 learning modules, and claim inspection views with Recharts.",
+            "Delivers onboarding calibration quizzes, L1–L4 learning modules, and claim inspection views backed by Recharts visualizations.",
         },
         {
           title: "Verbatim Claim Extraction",
           detail:
-            "FastAPI extraction layer parses pasted tips into symbol, direction, entry/target/stop, and deadline—rejecting ungrounded claims.",
+            "FastAPI extraction layer parses pasted tips into structured symbols, direction, targets, and deadlines—sending ungrounded claims to manual review.",
         },
         {
-          title: "Deterministic Red-Flag & Scoring Engine",
+          title: "Deterministic Scoring & Cron",
           detail:
-            "Evaluates claims against NSE/BSE market prices, surveillance lists, and fixed rules without LLM involvement.",
+            "Evaluates logged claims deterministically against split-adjusted NSE/BSE prices, surveillance lists, and fixed red-flag rules.",
         },
         {
-          title: "EN / Hinglish Guardrails",
+          title: "EN / Hinglish Guardrail Layer",
           detail:
-            "Every generated response passes core.guardrails.check_output() to guarantee educational-only framing.",
+            "Validates every generated explanation through core.guardrails.check_output() so educational framing is always preserved.",
         },
       ],
       decisions: [
         {
           title: "LLM for extraction only, never verdicts",
           rationale:
-            "Prevents hallucinated numerical ratings and keeps every score reproducible against market data.",
+            "Eliminates hallucinated numerical ratings and ensures every verification score is reproducible from market data and fixed rules.",
+        },
+        {
+          title: "Explicit real vs. synthetic data origin tagging",
+          rationale:
+            "Every record carries a data_origin flag surfaced in the UI so learners always know when they are inspecting historical vs. synthetic drills.",
         },
       ],
     },
@@ -424,44 +263,77 @@ export const projects = [
     tagline:
       "Local-first Android Gmail client with IMAP IDLE, Android Keystore, and tracker-blocking reader.",
     description:
-      "Privacy-first mobile email client storing mail metadata locally in Room, securing credentials in Android Keystore, and stripping tracking pixels.",
-    stack: ["Kotlin", "Dart", "SQLite"],
+      "Privacy-first mobile email client caching threads locally in Room, isolating credentials in Android Keystore, and sanitizing HTML emails without analytics or remote proxies.",
+    stack: ["Kotlin", "Android", "Room / SQLite", "IMAP / SMTP"],
     links: {
       live: null,
       github: "https://github.com/Rossonerian/GlassMail",
     },
     visibility: "public",
     status: "active",
+    license: "Apache-2.0",
     role: "Author",
-    featured: false,
+    contribution:
+      "Built the Kotlin Android app, TLS IMAP/IDLE and SMTP transport layer, Android Keystore credential vault, Room offline cache, and hardened HTML WebView reader.",
+    image: "/screenshots/glassmail-primary.webp",
+    imageAlt:
+      "GlassMail Android inbox showing threaded messages on a translucent dark surface",
+    screenshots: [
+      {
+        src: "/screenshots/glassmail-primary.webp",
+        alt: "GlassMail primary inbox view on Android",
+        caption: "Primary threaded inbox (Android Kotlin app)",
+      },
+      {
+        src: "/screenshots/glassmail-reader.webp",
+        alt: "GlassMail promotions category list on Android",
+        caption: "Category filtering and message list ergonomics",
+      },
+    ],
+    featured: true,
+    featuredRank: 5,
+    currentlyBuilding: true,
+    repoFullName: "Rossonerian/GlassMail",
     highlights: [
-      "IMAP over TLS + IDLE push notifications with WorkManager 15-minute sync fallback and SMTP STARTTLS",
-      "Local Room database caching and credential isolation via Android Keystore",
-      "Restricted HTML WebView disabling JS and remote images while removing detectable tracking pixels",
-      "Includes a parallel Flutter migration host (Flutter 3.47.5 / Dart 3.13.4)",
+      "Direct IMAP over TLS + IDLE push notifications with WorkManager 15-minute sync fallback and SMTP STARTTLS",
+      "Android Keystore credential isolation with zeroing of sensitive byte/char arrays and zero remote mail proxying",
+      "Restricted HTML WebView disabling JavaScript, remote images, and file/content access while stripping tracking pixels",
+      "Offline full-text search via Room cache, configurable swipe actions, and undo-send window",
     ],
     overview:
-      "GlassMail is a local-first Android email client engineered for smooth mailbox ergonomics and strict privacy—operating with zero analytics or third-party telemetry.",
+      "GlassMail is a local-first Android email client for Gmail engineered around direct provider transport, strict on-device credential protection, and zero third-party telemetry.",
     problem:
-      "Modern mobile email clients often proxy user mail through remote servers, embed tracking telemetry, or render unsafe HTML.",
+      "Modern mobile email clients frequently route mail through intermediary servers, embed analytics SDKs, or render unsafe HTML with tracking pixels.",
     approach:
-      "Talks directly to the mail provider over TLS, caches threads locally in Room, and strips tracking pixels inside a locked-down WebView.",
+      "Connects directly to Gmail over TLS 1.2/1.3 with RFC 2818 hostname verification, persists mailbox state locally in Room, and locks down HTML rendering inside a hardened WebView.",
     docs: {
       architectureSteps: [
         {
           title: "Android Keystore Credential Vault",
           detail:
-            "Holds account secrets on-device without transmitting credentials to intermediate servers.",
+            "Encrypts and holds account secrets on-device using Android Keystore with concurrency locking and explicit array zeroing.",
         },
         {
           title: "IMAP IDLE & WorkManager Sync",
           detail:
-            "Maintains real-time mailbox updates over TLS with a resilient 15-minute WorkManager fallback.",
+            "Maintains push mailbox updates over TLS with UIDVALIDITY guards and a resilient 15-minute WorkManager fallback.",
         },
         {
-          title: "Room Local Cache & Restricted WebView",
+          title: "Room Local Cache & Hardened WebView",
           detail:
-            "Enables offline full-text search while rendering sanitized HTML with JavaScript and tracking pixels blocked.",
+            "Supports offline search and attachment caching while rendering sanitized HTML with JS, network loads, and tracking pixels blocked.",
+        },
+      ],
+      decisions: [
+        {
+          title: "Direct IMAP/SMTP over a cloud sync proxy",
+          rationale:
+            "Removes intermediary server infrastructure so mail and credentials never leave the device except directly to the mail provider.",
+        },
+        {
+          title: "Restricted WebView with strict CSP",
+          rationale:
+            "Blocks remote image beacons, subframes, and zero-click redirects while allowing explicit user-tapped links to open externally.",
         },
       ],
       quickstart: ["./gradlew :app:assembleDebug"],
@@ -472,7 +344,7 @@ export const projects = [
     title: "Expressive Clock (Lclock)",
     tagline: "Liquid Glass and Material You fusion clock application for Android.",
     description:
-      "Native Kotlin and Jetpack Compose clock app blending expressive Liquid Glass surfaces with Material You dynamic color.",
+      "Native Kotlin and Jetpack Compose clock app blending expressive translucent surface depth with Material You dynamic color.",
     stack: ["Kotlin", "Jetpack Compose", "Material 3"],
     links: {
       live: null,
@@ -481,17 +353,22 @@ export const projects = [
     visibility: "public",
     status: "active",
     role: "Author",
+    contribution:
+      "Implemented native Jetpack Compose surface components, Material You dynamic color integration, and Gradle Android build configuration.",
+    image: null,
     featured: false,
+    currentlyBuilding: true,
+    repoFullName: "Rossonerian/Lclock",
     highlights: [
       "Built natively in Kotlin with Jetpack Compose and Material You",
-      "Explores tactile Liquid Glass layering paired with Android dynamic theming",
+      "Explores layered translucent surface rendering paired with Android dynamic theming",
     ],
     overview:
-      "Expressive Clock (Lclock) is an Android clock application built with Kotlin and Jetpack Compose that pairs Material You color adaptation with Liquid Glass surface craft.",
+      "Expressive Clock (Lclock) is an Android clock application built with Kotlin and Jetpack Compose pairing Material You color adaptation with custom translucent surface craft.",
     problem:
       "Default utility clock apps rarely explore expressive surface depth alongside Material You dynamic palettes.",
     approach:
-      "Built a clean Gradle/Compose architecture extending open-source Material Clock foundations with custom Liquid Glass surfaces.",
+      "Built a clean Gradle/Compose architecture extending open-source Material Clock foundations with custom surface shaders and layering.",
     docs: {
       architectureSteps: [
         {
@@ -505,16 +382,13 @@ export const projects = [
             "Standard Android Studio / Gradle wrapper build targeting modern Android devices.",
         },
       ],
-      roadmap: [
-        "Iterative surface motion and alarm/timer UX polish",
-      ],
     },
   },
   {
     slug: "hydropulse",
     title: "DHARA (HydroPulse)",
     tagline:
-      "AI-enhanced municipal hydraulic digital twin for underground water leak localization.",
+      "Municipal hydraulic digital twin for subterranean water leak localization.",
     description:
       "Built for Lakshya 2026 @ SJBIT: models a 130-node Kengeri ward EPANET network using US EPA WNTR and 5 sentinel sensors with zero new field grids.",
     stack: ["Python", "JavaScript", "Vercel"],
@@ -525,14 +399,19 @@ export const projects = [
     visibility: "public",
     status: "shipped",
     role: "Builder",
+    contribution:
+      "Built the EPANET/WNTR network modeling pipeline, sensor placement selection, two-stage leak triangulation flow, and web dashboard.",
+    image: null,
     featured: false,
+    currentlyBuilding: false,
+    repoFullName: "Rossonerian/hydropulse",
     highlights: [
       "Models Kengeri ward's 130-node EPANET hydraulic network from OSM street topology",
       "Selects 5 sentinel sensors via betweenness centrality and hop separation",
       "Two-stage triangulation (cosine screening -> EPA WNTR physics re-simulation) + valve isolation cut-set",
     ],
     overview:
-      "DHARA (powered by HydroPulse) is a municipal hydraulic digital twin created for Lakshya 2026 at SJBIT to pinpoint subterranean water leaks using only 5 sentinel pressure sensors.",
+      "DHARA (HydroPulse) is a municipal hydraulic digital twin created for Lakshya 2026 at SJBIT to pinpoint subterranean water leaks using 5 sentinel pressure sensors.",
     problem:
       "Buried water mains lose significant Non-Revenue Water unseen beneath streets before surface symptoms appear.",
     approach:
@@ -541,8 +420,7 @@ export const projects = [
       architectureSteps: [
         {
           title: "OSM Topology -> EPANET Network",
-          detail:
-            "Builds a 130-node hydraulic model for Bengaluru's Kengeri ward.",
+          detail: "Builds a 130-node hydraulic model for Bengaluru's Kengeri ward.",
         },
         {
           title: "Sentinel Placement",
@@ -552,7 +430,7 @@ export const projects = [
         {
           title: "Two-Stage Triangulation",
           detail:
-            "Scale-invariant cosine screening narrows to top 5 candidates, verified by EPA WNTR re-simulation.",
+            "Scale-invariant cosine screening narrows to top candidates, verified by EPA WNTR re-simulation.",
         },
         {
           title: "Valve Isolation Cut-Set",
@@ -577,7 +455,12 @@ export const projects = [
     visibility: "public",
     status: "shipped",
     role: "Builder",
+    contribution:
+      "Implemented the synthetic SQLite seeder, FastAPI drift-scoring and counterfactual explanation endpoints, and React analyst review console.",
+    image: null,
     featured: false,
+    currentlyBuilding: false,
+    repoFullName: "Rossonerian/BET_Catcher",
     highlights: [
       "Own-baseline drift and peer-context scoring designed to avoid penalizing legitimate businesses",
       "Evidence-grounded counterfactual explanations and merchant change declarations",
@@ -611,12 +494,46 @@ export const projects = [
     },
   },
   {
+    slug: "axiom",
+    title: "Axiom",
+    tagline:
+      "Full-stack web platform with custom auth infrastructure and animated UI.",
+    description:
+      "Production web platform configured with custom DNS, Google OAuth, and responsive React interface states.",
+    stack: ["Next.js", "React", "TypeScript", "Vercel"],
+    links: {
+      live: "https://axiom4.online",
+      github: null,
+    },
+    visibility: "proprietary",
+    status: "shipped",
+    redactionNote:
+      "Source repository and internal authentication/animation infrastructure for Axiom are private and withheld.",
+    role: "Full-Stack Engineer",
+    contribution:
+      "Built the Next.js / TypeScript frontend, Clerk/OAuth onboarding flow, and production Vercel + DNS deployment.",
+    image: null,
+    featured: false,
+    currentlyBuilding: false,
+    repoFullName: null,
+    highlights: [
+      "Production deployment on Vercel configured with custom DNS (axiom4.online)",
+      "Seamless Google OAuth onboarding and session continuity",
+      "Responsive React interface with custom animated states",
+    ],
+    overview:
+      "Axiom is a full-stack web platform deployed at axiom4.online, pairing production authentication UX with custom animated interface states.",
+    problem:
+      "Web platforms often bolt on generic auth screens and static layouts that break visual continuity on sign-in and onboarding.",
+    approach:
+      "Built a cohesive Next.js / TypeScript web experience with custom DNS and integrated OAuth flows.",
+  },
+  {
     slug: "rosso-stack",
     title: "ROSSO Stack",
-    tagline:
-      "Private multi-agent developer workflow and task orchestration harness.",
+    tagline: "Private multi-agent developer workflow and orchestration harness.",
     description:
-      "Personal multi-agent routing, review-gate, and workspace-isolation harness powering day-to-day software engineering workflows.",
+      "Personal multi-agent routing and verification harness kept private.",
     stack: ["TypeScript", "Bun", "MCP"],
     links: {
       live: null,
@@ -625,19 +542,33 @@ export const projects = [
     visibility: "private",
     status: "active",
     redactionNote:
-      "Routing policies, role prompts, guard hooks, and local CLI internals for ROSSO Stack are private and intentionally redacted.",
+      "ROSSO Stack is private and excluded from public listings.",
     role: "Architect & Maintainer",
+    contribution: "Private internal tooling.",
+    image: null,
     featured: false,
-    highlights: [
-      "Deterministic role routing across planning, implementation, review, and verification stages",
-      "Isolated worktree execution with strict guardrails against accidental destructive git actions",
-      "Integrated into daily terminal workflows alongside Claude Code, Codex, and Antigravity",
-    ],
-    overview:
-      "ROSSO Stack is a private multi-agent orchestration system built to make terminal-first AI coding predictable, token-efficient, and verification-driven.",
-    problem:
-      "Unstructured single-agent loops burn context, skip verification, and risk colliding edits across multi-file tasks.",
-    approach:
-      "Separated planning, execution, review, and verification into explicit stages backed by deterministic local tooling. Internal configurations are kept private.",
+    currentlyBuilding: false,
+    repoFullName: null,
+    highlights: [],
   },
 ] as const satisfies readonly Project[];
+
+export const publicProjects: readonly Project[] = projects.filter(
+  (project) => project.visibility !== "private",
+);
+
+export const selectedWorkProjects: readonly Project[] = [...publicProjects]
+  .filter((project) => project.featuredRank !== undefined)
+  .sort((a, b) => (a.featuredRank ?? 99) - (b.featuredRank ?? 99));
+
+export const currentlyBuildingProjects: readonly Project[] =
+  publicProjects.filter((project) => Boolean(project.currentlyBuilding));
+
+export const secondaryProjects: readonly Project[] = publicProjects.filter(
+  (project) => project.featuredRank === undefined,
+);
+
+export function getPublicProjectBySlug(slug: string | undefined): Project | undefined {
+  if (!slug) return undefined;
+  return publicProjects.find((project) => project.slug === slug);
+}

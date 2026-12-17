@@ -9,10 +9,10 @@ import { Container } from "./Container";
 import { MobileNav } from "./MobileNav";
 
 const NAV_LINKS = [
-  { label: "Projects", to: "/projects", sectionId: "work" },
-  { label: "Highlights", to: "/highlights", sectionId: "experience" },
-  { label: "Blogs", to: "/blogs", sectionId: "experience" },
-  { label: "Uses", to: "/uses", sectionId: "stack" },
+  { label: "Work", to: "/projects", sectionId: "work" },
+  { label: "About", to: "/#about", sectionId: "about" },
+  { label: "Writing", to: "/blogs", sectionId: "writing" },
+  { label: "Contact", to: "/contact", sectionId: "contact" },
 ] as const;
 
 interface NavbarProps {
@@ -20,7 +20,7 @@ interface NavbarProps {
 }
 
 export function Navbar({ onOpenCommand }: NavbarProps) {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   const isHome = pathname === "/";
   const [activeSection, setActiveSection] = useState<string | null>(null);
 
@@ -60,7 +60,7 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
   }, [isHome]);
 
   return (
-    <header className="sticky top-0 z-40 h-14 border-b border-border/50 bg-background/80 backdrop-blur-md">
+    <header className="sticky top-0 z-40 h-14 border-b border-border/70 bg-background/90 backdrop-blur-sm">
       <Container className="flex h-full items-center justify-between gap-4">
         <Link
           to="/"
@@ -74,15 +74,20 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
           <nav aria-label="Primary navigation" className="hidden sm:flex items-center gap-1">
             {NAV_LINKS.map((link) => {
               const active = isHome
-                ? activeSection === link.sectionId
+                ? activeSection === link.sectionId ||
+                  (link.to.startsWith("/#") && hash === link.to.slice(1))
                 : pathname.startsWith(link.to);
 
               return (
                 <Link
                   key={link.to}
                   to={link.to}
-                  onMouseEnter={() => prefetchRoute(link.to)}
-                  onFocus={() => prefetchRoute(link.to)}
+                  onMouseEnter={() => {
+                    if (!link.to.startsWith("/#")) prefetchRoute(link.to);
+                  }}
+                  onFocus={() => {
+                    if (!link.to.startsWith("/#")) prefetchRoute(link.to);
+                  }}
                   className={cn(
                     "relative px-2.5 py-1.5 text-sm transition-colors duration-150 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                     active
@@ -94,7 +99,7 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
                   {active && (
                     <span
                       aria-hidden="true"
-                      className="absolute inset-x-2.5 -bottom-px h-px bg-foreground/70"
+                      className="absolute inset-x-2.5 -bottom-px h-0.5 rounded-full bg-accent-primary"
                     />
                   )}
                 </Link>
@@ -105,7 +110,7 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
           <button
             type="button"
             onClick={onOpenCommand}
-            className="hidden sm:inline-flex items-center gap-1 rounded-md border border-border/70 bg-surface-subtle/60 px-2 py-1 font-mono text-[11px] text-muted-foreground transition-colors duration-150 hover:border-foreground/25 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
+            className="pressable hidden sm:inline-flex items-center gap-1 rounded-md border border-border bg-surface px-2 py-1 font-mono text-[11px] text-muted-foreground hover:border-border-strong hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
           >
             <span className="sr-only">Open command palette </span>
             <Kbd className="h-4 min-w-0 bg-transparent px-0 font-mono text-[11px] text-inherit">

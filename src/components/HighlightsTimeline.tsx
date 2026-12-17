@@ -1,6 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
 import { ExternalLink } from "@/components/ExternalLink";
-import { Reveal } from "@/components/Reveal";
 import { highlights } from "@/data/highlights";
 import type { Highlight } from "@/data/types";
 
@@ -10,13 +9,9 @@ export function HighlightsTimeline({ limit }: { limit?: number }) {
     : highlights;
 
   return (
-    <div className="divide-y divide-border/60 border-y border-border/60">
-      {items.map((item, index) => (
-        <Reveal
-          key={item.id}
-          delay={index * 0.04}
-          className="py-5 first:pt-4 last:pb-4"
-        >
+    <div className="divide-y divide-border border-y border-border">
+      {items.map((item) => (
+        <div key={item.id} className="py-5 first:pt-4 last:pb-4">
           <div className="flex flex-col gap-2 sm:flex-row sm:gap-6">
             <div className="sm:w-28 sm:shrink-0 pt-0.5">
               <span className="font-mono text-xs tabular-nums text-muted-foreground">
@@ -55,7 +50,7 @@ export function HighlightsTimeline({ limit }: { limit?: number }) {
                   {item.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="rounded-md border border-border/70 bg-surface-subtle/60 px-2 py-0.5 font-mono text-[11px] text-muted-foreground"
+                      className="rounded-md border border-border bg-surface-subtle px-2 py-0.5 font-mono text-[11px] text-muted-foreground"
                     >
                       {tag}
                     </span>
@@ -64,7 +59,7 @@ export function HighlightsTimeline({ limit }: { limit?: number }) {
               )}
             </div>
           </div>
-        </Reveal>
+        </div>
       ))}
     </div>
   );

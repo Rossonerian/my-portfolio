@@ -15,46 +15,41 @@ export function TerminalPreview({
   output,
   className,
 }: TerminalPreviewProps) {
-  const [copied, setCopied] = useState(false);
+  const [status, setStatus] = useState<"idle" | "copied" | "error">("idle");
 
   const handleCopy = async () => {
     try {
       await navigator.clipboard.writeText(commands.join("\n"));
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1500);
+      setStatus("copied");
     } catch {
-      // Ignore clipboard permission errors
+      setStatus("error");
     }
+    window.setTimeout(() => setStatus("idle"), 1600);
   };
 
   return (
     <div
       className={cn(
-        "overflow-hidden rounded-lg border border-border bg-surface-subtle/80 font-mono text-xs",
+        "overflow-hidden rounded-lg border border-border bg-surface font-mono text-xs",
         className,
       )}
     >
-      <div className="flex items-center justify-between border-b border-border/80 bg-surface px-3.5 py-2">
-        <div className="flex items-center gap-2">
-          <div className="flex items-center gap-1.5" aria-hidden="true">
-            <span className="size-2 rounded-full bg-border" />
-            <span className="size-2 rounded-full bg-border" />
-            <span className="size-2 rounded-full bg-border" />
-          </div>
-          <span className="text-[11px] text-muted-foreground">{title}</span>
-        </div>
+      <div className="flex items-center justify-between border-b border-border bg-surface-subtle/60 px-3.5 py-2">
+        <span className="text-[11px] text-muted-foreground">{title}</span>
 
         <button
           type="button"
           onClick={handleCopy}
           aria-label="Copy commands"
-          className="inline-flex items-center gap-1 rounded px-2 py-1 text-[11px] text-muted-foreground transition-colors duration-150 hover:bg-surface-subtle hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
+          className="pressable inline-flex items-center gap-1 rounded px-2 py-1 text-[11px] text-muted-foreground hover:bg-surface hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
         >
-          {copied ? (
+          {status === "copied" ? (
             <>
-              <Check className="size-3 text-accent-emerald" aria-hidden="true" />
+              <Check className="size-3 text-accent-status" aria-hidden="true" />
               <span>Copied</span>
             </>
+          ) : status === "error" ? (
+            <span>Copy failed</span>
           ) : (
             <>
               <Copy className="size-3" aria-hidden="true" />
@@ -72,7 +67,7 @@ export function TerminalPreview({
       >
         {commands.map((cmd) => (
           <div key={cmd} className="flex items-start gap-2 text-foreground">
-            <span className="select-none text-accent-emerald" aria-hidden="true">
+            <span className="select-none text-accent-primary" aria-hidden="true">
               $
             </span>
             <code className="whitespace-pre">{cmd}</code>
@@ -90,7 +85,11 @@ export function TerminalPreview({
       </div>
 
       <span className="sr-only" aria-live="polite">
-        {copied ? "Copied commands to clipboard" : ""}
+        {status === "copied"
+          ? "Copied commands to clipboard"
+          : status === "error"
+            ? "Could not copy commands to clipboard"
+            : ""}
       </span>
     </div>
   );

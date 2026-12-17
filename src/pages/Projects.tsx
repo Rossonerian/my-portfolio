@@ -1,20 +1,20 @@
 import { useMemo, useState } from "react";
 import { useSearchParams } from "react-router";
-import { AnimatePresence, motion } from "motion/react";
 import { FilterChip } from "@/components/FilterChip";
 import { Container } from "@/components/layout/Container";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Section } from "@/components/layout/Section";
 import { ProjectCard } from "@/components/ProjectCard";
+import { Button } from "@/components/ui/button";
 import { profile } from "@/data/profile";
-import { projects } from "@/data/projects";
+import { publicProjects } from "@/data/projects";
 import { useDocumentTitle } from "@/lib/document-title";
-import { EASE_OUT, useReducedMotion } from "@/lib/motion";
+import { useReducedMotion } from "@/lib/motion";
 
 export default function Projects() {
   useDocumentTitle(
-    `Projects — ${profile.name}`,
-    "Shipped web, mobile, and AI systems projects by Hardhik Bhatia.",
+    `Work — ${profile.name}`,
+    "Selected AI systems, developer tools, full-stack web apps, and native desktop and mobile projects by Hardhik Bhatia.",
   );
 
   const [searchParams, setSearchParams] = useSearchParams();
@@ -24,7 +24,7 @@ export default function Projects() {
 
   const allTags = useMemo(() => {
     const counts = new Map<string, number>();
-    for (const project of projects) {
+    for (const project of publicProjects) {
       for (const tag of project.stack) {
         counts.set(tag, (counts.get(tag) ?? 0) + 1);
       }
@@ -51,8 +51,8 @@ export default function Projects() {
   const hiddenTagCount = Math.max(0, allTags.length - visibleTags.length);
 
   const filteredProjects = useMemo(() => {
-    if (!selectedTag) return projects;
-    return projects.filter((project) =>
+    if (!selectedTag) return publicProjects;
+    return publicProjects.filter((project) =>
       project.stack.some(
         (tech) => tech.toLowerCase() === selectedTag.toLowerCase(),
       ),
@@ -60,7 +60,10 @@ export default function Projects() {
   }, [selectedTag]);
 
   const featuredProjects = useMemo(
-    () => filteredProjects.filter((p) => p.featured),
+    () =>
+      filteredProjects
+        .filter((p) => p.featured)
+        .sort((a, b) => (a.featuredRank ?? 99) - (b.featuredRank ?? 99)),
     [filteredProjects],
   );
   const moreProjects = useMemo(
@@ -80,9 +83,8 @@ export default function Projects() {
     <Container>
       <Section className="space-y-8">
         <PageHeader
-          kicker="Projects"
-          title="Shipped Systems & Builds"
-          description="End-to-end web platforms, mobile applications, and developer tools. Select any technology below to filter."
+          title="Work & Case Studies"
+          description="Curated systems across AI orchestration, developer tooling, full-stack web infrastructure, and native desktop and mobile applications."
         />
 
         <div className="space-y-3">
@@ -117,7 +119,7 @@ export default function Projects() {
                 type="button"
                 aria-expanded={showAllTags}
                 onClick={() => setShowAllTags((prev) => !prev)}
-                className="rounded-md border border-dashed border-border px-2.5 py-1 font-mono text-xs text-muted-foreground transition-colors duration-150 hover:border-foreground/30 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
+                className="rounded-md border border-dashed border-border px-2.5 py-1 font-mono text-xs text-muted-foreground transition-colors duration-150 hover:border-border-strong hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
               >
                 {showAllTags ? "Show less" : `+${hiddenTagCount} more`}
               </button>
@@ -134,71 +136,65 @@ export default function Projects() {
         </div>
 
         {filteredProjects.length === 0 ? (
-          <div className="rounded-xl border border-border bg-surface p-8 text-center">
+          <div className="rounded-xl border border-border bg-surface p-8 text-center space-y-4">
             <p className="text-sm text-muted-foreground">
-              No projects match &ldquo;{selectedTag}&rdquo;.
+              No public projects match &ldquo;{selectedTag}&rdquo;.
             </p>
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={() => selectTag(null)}
+            >
+              Reset filter
+            </Button>
           </div>
         ) : !selectedTag ? (
           <div className="space-y-12">
             <div className="space-y-4">
-              <h2 className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
-                Featured
+              <h2 className="text-base font-medium text-foreground">
+                Selected Work
               </h2>
-              <ProjectGrid items={featuredProjects} reducedMotion={reducedMotion} />
+              <div className="space-y-4">
+                {featuredProjects.map((project) => (
+                  <ProjectCard
+                    key={project.slug}
+                    project={project}
+                    variant="featured"
+                  />
+                ))}
+              </div>
             </div>
 
             {moreProjects.length > 0 && (
-              <div className="space-y-4 border-t border-border/60 pt-10">
-                <h2 className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
-                  More builds
+              <div className="space-y-4 border-t border-border pt-10">
+                <h2 className="text-base font-medium text-foreground">
+                  Additional Builds
                 </h2>
-                <ProjectGrid items={moreProjects} reducedMotion={reducedMotion} />
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                  {moreProjects.map((project) => (
+                    <ProjectCard
+                      key={project.slug}
+                      project={project}
+                      variant="compact"
+                    />
+                  ))}
+                </div>
               </div>
             )}
           </div>
         ) : (
-          <ProjectGrid items={filteredProjects} reducedMotion={reducedMotion} />
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            {filteredProjects.map((project) => (
+              <ProjectCard
+                key={project.slug}
+                project={project}
+                variant="compact"
+              />
+            ))}
+          </div>
         )}
       </Section>
     </Container>
-  );
-}
-
-function ProjectGrid({
-  items,
-  reducedMotion,
-}: {
-  items: readonly (typeof projects)[number][];
-  reducedMotion: boolean;
-}) {
-  if (reducedMotion) {
-    return (
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        {items.map((project) => (
-          <ProjectCard key={project.slug} project={project} />
-        ))}
-      </div>
-    );
-  }
-
-  return (
-    <motion.div layout className="grid grid-cols-1 gap-4 md:grid-cols-2">
-      <AnimatePresence mode="popLayout">
-        {items.map((project) => (
-          <motion.div
-            key={project.slug}
-            layout
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.22, ease: EASE_OUT }}
-            className="flex"
-          >
-            <ProjectCard project={project} />
-          </motion.div>
-        ))}
-      </AnimatePresence>
-    </motion.div>
   );
 }

@@ -2,12 +2,12 @@ import { siteConfig } from "@/data/site";
 
 export function Quote() {
   return (
-    <figure className="border-t border-border/60 pt-10 text-center">
-      <blockquote className="font-serif italic text-xl sm:text-2xl text-foreground/90 tracking-tight">
+    <figure className="border-t border-border/70 pt-10">
+      <blockquote className="text-base sm:text-lg font-medium tracking-tight text-foreground/90">
         &ldquo;{siteConfig.quote.text}&rdquo;
       </blockquote>
       <figcaption className="mt-2 font-mono text-xs text-muted-foreground">
-        &mdash; {siteConfig.quote.author}
+        — {siteConfig.quote.author}
       </figcaption>
     </figure>
   );

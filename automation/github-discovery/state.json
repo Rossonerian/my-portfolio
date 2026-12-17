@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "username": "Rossonerian",
+  "lastRunAt": null,
+  "repos": {
+    "Rossonerian/agent-office": {
+      "pushedAt": "2026-12-08T08:25:03Z",
+      "latestTag": "v2.0.0",
+      "status": "tracked-in-portfolio"
+    },
+    "Rossonerian/AADHA_PS": {
+      "pushedAt": "2026-11-21T06:22:39Z",
+      "latestTag": null,
+      "status": "tracked-in-portfolio"
+    },
+    "Rossonerian/GlassMail": {
+      "pushedAt": "2026-12-08T08:50:53Z",
+      "latestTag": null,
+      "status": "tracked-in-portfolio"
+    },
+    "Rossonerian/Lclock": {
+      "pushedAt": "2026-12-08T09:04:28Z",
+      "latestTag": null,
+      "status": "tracked-in-portfolio"
+    },
+    "Rossonerian/hydropulse": {
+      "pushedAt": "2026-11-06T05:27:29Z",
+      "latestTag": null,
+      "status": "tracked-in-portfolio"
+    },
+    "Rossonerian/BET_Catcher": {
+      "pushedAt": "2026-11-11T15:16:58Z",
+      "latestTag": null,
+      "status": "tracked-in-portfolio"
+    }
+  }
+}

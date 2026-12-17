@@ -1,146 +1,220 @@
 import { Link } from "react-router";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Mail } from "lucide-react";
+import { SiGithub } from "@icons-pack/react-simple-icons";
 import { BlogList } from "@/components/BlogList";
+import { CopyEmail } from "@/components/CopyEmail";
 import { CurrentlyBuilding } from "@/components/CurrentlyBuilding";
+import { ExternalLink } from "@/components/ExternalLink";
 import { Hero } from "@/components/Hero";
 import { HighlightsTimeline } from "@/components/HighlightsTimeline";
 import { Container } from "@/components/layout/Container";
 import { SectionHeader } from "@/components/layout/PageHeader";
 import { Section } from "@/components/layout/Section";
-import { PortfolioStats } from "@/components/PortfolioStats";
 import { ProjectCard } from "@/components/ProjectCard";
 import { Quote } from "@/components/Quote";
-import { Reveal } from "@/components/Reveal";
-import { SectionJumpNav } from "@/components/SectionJumpNav";
-import { TechMarquee } from "@/components/TechMarquee";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { projects } from "@/data/projects";
+import { Button } from "@/components/ui/button";
+import { publishedBlogs } from "@/data/blogs";
+import { profile } from "@/data/profile";
+import { publicProjects, selectedWorkProjects } from "@/data/projects";
 import { siteConfig } from "@/data/site";
+import { technologyRows } from "@/data/technologies";
 import { useDocumentTitle } from "@/lib/document-title";
-
-const SHIPPED_FLAGSHIP_SLUGS = [
-  "pearl",
-  "paisaproof",
-  "axiom",
-  "glassmail",
-] as const;
+import { isFilled } from "@/lib/placeholders";
+import { getTechIconByKey, LinkedinIcon } from "@/lib/tech-icons";
 
 export default function Home() {
   useDocumentTitle(siteConfig.title, siteConfig.description);
 
-  const shippedFlagships = SHIPPED_FLAGSHIP_SLUGS.map((slug) =>
-    projects.find((p) => p.slug === slug),
-  ).filter((p): p is (typeof projects)[number] => Boolean(p));
+  const hasEmail = isFilled(profile.email);
+  const hasLinkedin = isFilled(profile.linkedin);
 
   return (
-    <>
-      <Container>
-        <Section id="hero" className="pt-8 sm:pt-12 pb-8 md:pb-10">
-          <Hero />
-        </Section>
+    <Container>
+      <Section id="hero" className="pt-10 sm:pt-14 pb-10 md:pb-14">
+        <Hero />
+      </Section>
 
-        <Section id="work" className="border-t border-border/60">
+      <Section id="work" className="border-t border-border">
+        <div className="space-y-6">
+          <SectionHeader
+            title="Selected Work"
+            description="Systems I designed, built, or maintain across AI tooling, native desktop/mobile, and full-stack web."
+            action={{
+              label: `All ${publicProjects.length} projects`,
+              to: "/projects",
+            }}
+          />
+
+          <div className="space-y-4">
+            {selectedWorkProjects.map((project) => (
+              <ProjectCard
+                key={project.slug}
+                project={project}
+                variant="featured"
+              />
+            ))}
+          </div>
+        </div>
+      </Section>
+
+      <Section id="building" className="border-t border-border">
+        <div className="space-y-6">
+          <SectionHeader
+            title="Currently Building"
+            description="Active systems in ongoing development."
+          />
+          <CurrentlyBuilding />
+        </div>
+      </Section>
+
+      <Section id="about" className="border-t border-border">
+        <div className="space-y-6">
+          <SectionHeader title="About" />
+
+          <div className="space-y-4 text-sm sm:text-[15px] leading-relaxed text-muted-foreground">
+            {profile.about.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+            <p className="font-mono text-xs text-foreground/85">
+              {profile.education}
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-5 pt-1 font-mono text-xs text-muted-foreground">
+            <Link
+              to="/uses"
+              className="group inline-flex items-center gap-1.5 transition-colors duration-150 hover:text-foreground"
+            >
+              <span>Hardware &amp; daily setup (/uses)</span>
+              <ArrowRight
+                className="size-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
+                aria-hidden="true"
+              />
+            </Link>
+            <Link
+              to="/highlights"
+              className="group inline-flex items-center gap-1.5 transition-colors duration-150 hover:text-foreground"
+            >
+              <span>Full experience timeline</span>
+              <ArrowRight
+                className="size-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
+                aria-hidden="true"
+              />
+            </Link>
+          </div>
+        </div>
+      </Section>
+
+      <Section id="stack" className="border-t border-border">
+        <div className="space-y-6">
+          <SectionHeader
+            title="Technical Focus"
+            description="Core technologies grouped by engineering domain."
+            action={{ label: "Full /uses", to: "/uses" }}
+          />
+
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {technologyRows.map((group) => (
+              <div
+                key={group.label}
+                className="rounded-xl border border-border bg-surface p-5 space-y-3"
+              >
+                <h3 className="text-sm font-medium text-foreground">
+                  {group.label}
+                </h3>
+                <ul className="flex flex-wrap gap-1.5">
+                  {group.items.map((item) => {
+                    const icon = getTechIconByKey(
+                      "iconKey" in item ? item.iconKey : undefined,
+                      13,
+                    );
+                    return (
+                      <li
+                        key={item.name}
+                        className="inline-flex items-center gap-1.5 rounded-md border border-border bg-surface-subtle px-2.5 py-1 font-mono text-xs text-foreground/90"
+                      >
+                        {icon}
+                        <span>{item.name}</span>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      </Section>
+
+      <Section id="experience" className="border-t border-border">
+        <div className="space-y-6">
+          <SectionHeader
+            title="Experience & Achievements"
+            action={{ label: "All highlights", to: "/highlights" }}
+          />
+          <HighlightsTimeline limit={4} />
+        </div>
+      </Section>
+
+      {publishedBlogs.length > 0 && (
+        <Section id="writing" className="border-t border-border">
           <div className="space-y-6">
             <SectionHeader
-              kicker="01 / Work & Builds"
-              title="Selected Work"
-              action={{ label: `All ${projects.length} Projects`, to: "/projects" }}
+              title="Writing"
+              action={{ label: "All writing", to: "/blogs" }}
             />
-
-            <Tabs defaultValue="building" className="space-y-5">
-              <TabsList>
-                <TabsTrigger value="building">Building Now</TabsTrigger>
-                <TabsTrigger value="shipped">Shipped Flagships</TabsTrigger>
-              </TabsList>
-
-              <TabsContent value="building">
-                <CurrentlyBuilding />
-              </TabsContent>
-
-              <TabsContent value="shipped">
-                <Reveal>
-                  <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                    {shippedFlagships.map((project) => (
-                      <ProjectCard key={project.slug} project={project} />
-                    ))}
-                  </div>
-                </Reveal>
-              </TabsContent>
-            </Tabs>
+            <BlogList limit={3} items={publishedBlogs} />
           </div>
         </Section>
+      )}
 
-        <Section id="stack" className="border-t border-border/60">
-          <TechMarquee />
-        </Section>
+      <Section id="contact" className="border-t border-border">
+        <div className="space-y-5">
+          <SectionHeader
+            title="Contact"
+            description={
+              isFilled(profile.contactNote) ? profile.contactNote : undefined
+            }
+          />
 
-        <Section id="experience" className="border-t border-border/60">
-          <Reveal className="space-y-6">
-            <SectionHeader
-              kicker="03 / Experience & Writing"
-              title="Background & Notes"
-            />
+          <div className="flex flex-wrap items-center gap-3">
+            {hasEmail && profile.email && (
+              <>
+                <Button
+                  asChild
+                  size="sm"
+                  className="bg-accent-primary text-background hover:bg-accent-primary-hover"
+                >
+                  <a href={`mailto:${profile.email}`}>
+                    <Mail className="size-3.5" aria-hidden="true" />
+                    <span>Email me</span>
+                  </a>
+                </Button>
+                <CopyEmail email={profile.email} />
+              </>
+            )}
 
-            <Tabs defaultValue="highlights" className="space-y-5">
-              <TabsList>
-                <TabsTrigger value="highlights">
-                  Experience &amp; Hackathons
-                </TabsTrigger>
-                <TabsTrigger value="writing">Technical Notes</TabsTrigger>
-              </TabsList>
+            <Button asChild variant="outline" size="sm">
+              <ExternalLink href={profile.githubUrl}>
+                <SiGithub size={14} color="currentColor" aria-hidden="true" />
+                <span>GitHub</span>
+              </ExternalLink>
+            </Button>
 
-              <TabsContent value="highlights" className="space-y-4">
-                <HighlightsTimeline limit={4} />
-                <div className="flex justify-end">
-                  <Link
-                    to="/highlights"
-                    className="group inline-flex items-center gap-1.5 font-mono text-xs text-muted-foreground transition-colors duration-150 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
-                  >
-                    <span>All highlights</span>
-                    <ArrowRight
-                      className="size-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
-                      aria-hidden="true"
-                    />
-                  </Link>
-                </div>
-              </TabsContent>
-
-              <TabsContent value="writing" className="space-y-4">
-                <BlogList limit={2} />
-                <div className="flex justify-end">
-                  <Link
-                    to="/blogs"
-                    className="group inline-flex items-center gap-1.5 font-mono text-xs text-muted-foreground transition-colors duration-150 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
-                  >
-                    <span>All writing</span>
-                    <ArrowRight
-                      className="size-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
-                      aria-hidden="true"
-                    />
-                  </Link>
-                </div>
-              </TabsContent>
-            </Tabs>
-          </Reveal>
-        </Section>
-
-        <Section id="metrics" className="border-t border-border/60">
-          <div className="space-y-6">
-            <SectionHeader
-              kicker="04 / Metrics & Activity"
-              title="Engineering Snapshot"
-            />
-
-            <PortfolioStats />
+            {hasLinkedin && profile.linkedin && (
+              <Button asChild variant="outline" size="sm">
+                <ExternalLink href={profile.linkedin}>
+                  <LinkedinIcon className="size-3.5" />
+                  <span>LinkedIn</span>
+                </ExternalLink>
+              </Button>
+            )}
           </div>
-        </Section>
+        </div>
+      </Section>
 
-        <Section className="pt-2 pb-14 md:pb-16">
-          <Quote />
-        </Section>
-      </Container>
-
-      <SectionJumpNav />
-    </>
+      <Section className="pt-2 pb-14 md:pb-16">
+        <Quote />
+      </Section>
+    </Container>
   );
 }

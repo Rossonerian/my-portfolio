@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { useNavigate } from "react-router";
 import { useTheme } from "next-themes";
 import {
@@ -24,9 +24,9 @@ import {
   CommandSeparator,
   CommandShortcut,
 } from "@/components/ui/command";
-import { blogs } from "@/data/blogs";
+import { publishedBlogs } from "@/data/blogs";
 import { profile } from "@/data/profile";
-import { projects } from "@/data/projects";
+import { publicProjects } from "@/data/projects";
 import { isFilled } from "@/lib/placeholders";
 
 interface CommandPaletteProps {
@@ -37,6 +37,7 @@ interface CommandPaletteProps {
 export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
   const navigate = useNavigate();
   const { resolvedTheme, setTheme } = useTheme();
+  const [statusMessage, setStatusMessage] = useState("");
   const isDark = resolvedTheme === "dark";
 
   const hasEmail = isFilled(profile.email);
@@ -45,10 +46,10 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
   const navItems = useMemo(
     () => [
       { label: "Home", path: "/", shortcut: "G H", icon: Home },
-      { label: "Projects", path: "/projects", shortcut: "G P", icon: FolderGit2 },
-      { label: "Highlights", path: "/highlights", icon: ArrowUpRight },
-      { label: "Blogs", path: "/blogs", shortcut: "G B", icon: PenLine },
-      { label: "Uses", path: "/uses", shortcut: "G U", icon: Laptop },
+      { label: "Work", path: "/projects", shortcut: "G P", icon: FolderGit2 },
+      { label: "Experience & Achievements", path: "/highlights", icon: ArrowUpRight },
+      { label: "Writing", path: "/blogs", shortcut: "G B", icon: PenLine },
+      { label: "Uses & Setup", path: "/uses", shortcut: "G U", icon: Laptop },
       { label: "Contact", path: "/contact", icon: Mail },
     ],
     [],
@@ -64,7 +65,7 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
       open={open}
       onOpenChange={onOpenChange}
       title="Command Palette"
-      description="Navigate routes, projects, writing, and quick actions."
+      description="Navigate routes, work, writing, and quick actions."
     >
       <Command>
         <CommandInput placeholder="Type a command or search..." />
@@ -92,8 +93,8 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
 
           <CommandSeparator />
 
-          <CommandGroup heading="Projects">
-            {projects.map((project) => (
+          <CommandGroup heading="Work">
+            {publicProjects.map((project) => (
               <CommandItem
                 key={project.slug}
                 value={`project ${project.title} ${project.tagline} ${project.stack.join(" ")}`}
@@ -107,22 +108,25 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
             ))}
           </CommandGroup>
 
-          <CommandSeparator />
-
-          <CommandGroup heading="Writing">
-            {blogs.map((post) => (
-              <CommandItem
-                key={post.slug}
-                value={`blog ${post.title} ${post.tags.join(" ")}`}
-                onSelect={() =>
-                  runAndClose(() => navigate(`/blogs/${post.slug}`))
-                }
-              >
-                <PenLine className="size-4 text-muted-foreground" aria-hidden="true" />
-                <span className="truncate">{post.title}</span>
-              </CommandItem>
-            ))}
-          </CommandGroup>
+          {publishedBlogs.length > 0 && (
+            <>
+              <CommandSeparator />
+              <CommandGroup heading="Writing">
+                {publishedBlogs.map((post) => (
+                  <CommandItem
+                    key={post.slug}
+                    value={`blog ${post.title} ${post.tags.join(" ")}`}
+                    onSelect={() =>
+                      runAndClose(() => navigate(`/blogs/${post.slug}`))
+                    }
+                  >
+                    <PenLine className="size-4 text-muted-foreground" aria-hidden="true" />
+                    <span className="truncate">{post.title}</span>
+                  </CommandItem>
+                ))}
+              </CommandGroup>
+            </>
+          )}
 
           <CommandSeparator />
 
@@ -132,7 +136,14 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
                 value="copy email"
                 onSelect={() =>
                   runAndClose(() => {
-                    void navigator.clipboard?.writeText(profile.email!);
+                    void navigator.clipboard
+                      ?.writeText(profile.email!)
+                      .then(() => {
+                        setStatusMessage(`Copied ${profile.email} to clipboard.`);
+                      })
+                      .catch(() => {
+                        setStatusMessage(`Copy failed. Email: ${profile.email}`);
+                      });
                   })
                 }
               >
@@ -189,6 +200,9 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
           </CommandGroup>
         </CommandList>
       </Command>
+      <span className="sr-only" aria-live="polite">
+        {statusMessage}
+      </span>
     </CommandDialog>
   );
 }

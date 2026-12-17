@@ -11,14 +11,18 @@ import {
 } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
 
-const MOBILE_LINKS = [
+const PRIMARY_MOBILE_LINKS = [
   { label: "Home", to: "/" },
-  { label: "Projects", to: "/projects" },
-  { label: "Highlights", to: "/highlights" },
-  { label: "Blogs", to: "/blogs" },
-  { label: "Uses", to: "/uses" },
+  { label: "Work", to: "/projects" },
+  { label: "About", to: "/#about" },
+  { label: "Writing", to: "/blogs" },
   { label: "Contact", to: "/contact" },
-];
+] as const;
+
+const MORE_MOBILE_LINKS = [
+  { label: "Experience & Achievements", to: "/highlights" },
+  { label: "Uses & Setup", to: "/uses" },
+] as const;
 
 interface MobileNavProps {
   onOpenCommand: () => void;
@@ -44,16 +48,16 @@ export function MobileNav({ onOpenCommand }: MobileNavProps) {
         </SheetTrigger>
         <SheetContent side="right" className="w-72 p-6">
           <SheetHeader className="p-0 text-left">
-            <SheetTitle className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
+            <SheetTitle className="text-xs font-medium text-muted-foreground">
               Navigation
             </SheetTitle>
           </SheetHeader>
-          <nav aria-label="Mobile navigation" className="mt-6 flex flex-col gap-1">
-            {MOBILE_LINKS.map((link) => {
+          <nav aria-label="Mobile navigation" className="mt-5 flex flex-col gap-1">
+            {PRIMARY_MOBILE_LINKS.map((link) => {
               const active =
                 link.to === "/"
                   ? pathname === "/"
-                  : pathname.startsWith(link.to);
+                  : !link.to.startsWith("/#") && pathname.startsWith(link.to);
               return (
                 <Link
                   key={link.to}
@@ -71,7 +75,31 @@ export function MobileNav({ onOpenCommand }: MobileNavProps) {
               );
             })}
           </nav>
-          <div className="mt-6 border-t border-border pt-4">
+
+          <div className="mt-5 border-t border-border pt-4">
+            <p className="px-3 pb-1.5 text-xs font-medium text-muted-foreground">
+              More
+            </p>
+            <div className="flex flex-col gap-1">
+              {MORE_MOBILE_LINKS.map((link) => (
+                <Link
+                  key={link.to}
+                  to={link.to}
+                  onClick={() => setOpen(false)}
+                  className={cn(
+                    "rounded-md px-3 py-2 text-sm transition-colors duration-150",
+                    pathname.startsWith(link.to)
+                      ? "bg-surface-subtle font-medium text-foreground"
+                      : "text-muted-foreground hover:bg-surface-subtle/60 hover:text-foreground",
+                  )}
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </div>
+          </div>
+
+          <div className="mt-5 border-t border-border pt-4">
             <Button
               type="button"
               variant="outline"

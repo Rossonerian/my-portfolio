@@ -3,7 +3,7 @@ import type { Highlight } from "./types";
 export const highlights = [
   {
     id: "startup-dev-media",
-    org: "Early-Stage Startup", // TODO(ADD): [ADD_STARTUP_NAME_OR_KEEP_CONFIDENTIAL]
+    org: "Early-Stage Startup",
     role: "Software Developer & Media Manager",
     category: "Experience",
     summary:
@@ -14,11 +14,11 @@ export const highlights = [
   {
     id: "team-kaalkrit",
     org: "Team KAALKRIT (Sir MVIT)",
-    role: "Former Website Developer & Media Lead — Drone & Robotics Innovation Team",
+    role: "Website Developer & Media Lead — Drone & Robotics Team",
     category: "Leadership",
     summary:
-      "Served as website developer (deployed on Vercel), media manager, scriptwriter, and visual lead for Sir MVIT's drone and robotics innovation team.",
-    tags: ["Former Lead", "Vercel", "Robotics"],
+      "Built the team website (deployed on Vercel) and led media production, scripting, and visual direction for Sir MVIT's drone and robotics innovation team.",
+    tags: ["Vercel", "Robotics", "Leadership"],
     url: null,
   },
   {
@@ -54,12 +54,12 @@ export const highlights = [
   },
   {
     id: "sjbit-hydropulse",
-    org: "SJBIT Hackathon",
-    role: "Builder — Hydropulse",
+    org: "SJBIT Hackathon (Lakshya 2026)",
+    role: "Builder — DHARA (HydroPulse)",
     category: "Hackathon",
     summary:
-      "Built and deployed Hydropulse during the SJBIT hackathon.",
-    tags: ["Hackathon", "JavaScript", "Vercel"],
+      "Built and deployed DHARA (HydroPulse), a 130-node hydraulic digital twin for water leak localization using US EPA WNTR.",
+    tags: ["Hackathon", "Python", "Vercel"],
     url: "https://hydropulse-iota.vercel.app",
   },
   {
@@ -86,12 +86,13 @@ export const highlights = [
   },
   {
     id: "ibm-z-datathon",
-    org: "IBM Z Datathon",
-    role: "Proposal Author",
+    org: "IBM Z Datathon 2026",
+    role: "Builder — VERITY (BET_Catcher)",
+    date: "2026",
     category: "Datathon",
     summary:
-      "Authored a technical proposal on real-time financial crime interception on LinuxONE for the IBM Z Datathon.",
-    tags: ["IBM Z", "LinuxONE", "Datathon"],
-    url: null,
+      "Built VERITY, a merchant behavioural drift detection prototype with counterfactual explanations, alongside a LinuxONE financial crime interception proposal.",
+    tags: ["IBM Z", "FastAPI", "Datathon"],
+    url: "https://bet-catcher.vercel.app",
   },
 ] as const satisfies readonly Highlight[];

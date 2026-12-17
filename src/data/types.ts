@@ -4,12 +4,12 @@ export interface Profile {
   readonly githubUrl: string;
   readonly avatarUrl?: string | null;
   readonly role: string;
-  readonly rotatingRoles: readonly string[];
   readonly location: string;
   readonly hometown: string;
   readonly timezone: "Asia/Kolkata";
   readonly education: string;
   readonly bio: string;
+  readonly about: readonly string[];
   readonly availability?: string | null;
   readonly contactNote?: string | null;
   readonly email: string | null;
@@ -30,6 +30,12 @@ export interface TechnologyRow {
 
 export type ProjectVisibility = "public" | "proprietary" | "private";
 export type ProjectStatus = "active" | "shipped" | "prototype";
+
+export interface ProjectScreenshot {
+  readonly src: string;
+  readonly alt: string;
+  readonly caption?: string;
+}
 
 export interface ProjectDocs {
   readonly architectureSteps?: readonly {
@@ -58,10 +64,16 @@ export interface Project {
   readonly status: ProjectStatus;
   readonly license?: string;
   readonly redactionNote?: string;
-  readonly role?: string;
+  readonly role: string;
+  readonly contribution: string;
   readonly timeline?: string;
   readonly image?: string | null;
+  readonly imageAlt?: string;
+  readonly screenshots?: readonly ProjectScreenshot[];
   readonly featured: boolean;
+  readonly featuredRank?: number;
+  readonly currentlyBuilding?: boolean;
+  readonly repoFullName?: string | null;
   readonly highlights: readonly string[];
   readonly overview?: string;
   readonly problem?: string;
@@ -106,9 +118,5 @@ export interface SiteConfig {
   readonly quote: {
     readonly text: string;
     readonly author: string;
-  };
-  readonly features: {
-    readonly clickSpark: boolean;
-    readonly grain: boolean;
   };
 }

@@ -1,0 +1,57 @@
+name: GitHub Project Discovery
+
+on:
+  schedule:
+    # Weekly on Monday at 06:00 UTC
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  discover:
+    name: Discover New or Updated Projects
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+
+      - name: Run GitHub discovery script
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_USERNAME: Rossonerian
+        run: bun automation/github-discovery/discover.ts
+
+      - name: Open Draft PR if proposals changed
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ -z "$(git status --porcelain automation/github-discovery/)" ]; then
+            echo "No discovery changes."
+            exit 0
+          fi
+
+          BRANCH="chore/project-discovery-$(date -u +%Y%m%d)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$BRANCH"
+          git add automation/github-discovery/proposals automation/github-discovery/state.json
+          git commit -m "chore(discovery): propose portfolio project updates"
+          git push -u origin "$BRANCH" --force
+
+          if gh pr list --head "$BRANCH" --state open --json number | grep -q '"number"'; then
+            echo "Draft PR already open for $BRANCH."
+          else
+            gh pr create \
+              --draft \
+              --title "chore(discovery): review proposed portfolio project updates" \
+              --body-file automation/github-discovery/proposals/PROPOSAL_SUMMARY.md \
+              --head "$BRANCH" \
+              --base main
+          fi

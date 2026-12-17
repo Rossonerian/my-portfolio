@@ -1,5 +1,8 @@
 import { ArrowUpRight, Mail } from "lucide-react";
 import { SiGithub, SiX } from "@icons-pack/react-simple-icons";
+import { CopyEmail } from "@/components/CopyEmail";
+import { ExternalLink } from "@/components/ExternalLink";
+import { LocalTime } from "@/components/LocalTime";
 import { Container } from "@/components/layout/Container";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Section } from "@/components/layout/Section";
@@ -7,9 +10,6 @@ import { Button } from "@/components/ui/button";
 import { profile } from "@/data/profile";
 import { useDocumentTitle } from "@/lib/document-title";
 import { isFilled } from "@/lib/placeholders";
-import { CopyEmail } from "@/components/CopyEmail";
-import { ExternalLink } from "@/components/ExternalLink";
-import { LocalTime } from "@/components/LocalTime";
 
 export default function Contact() {
   useDocumentTitle(
@@ -25,13 +25,14 @@ export default function Contact() {
     <Container>
       <Section className="space-y-10">
         <PageHeader
-          kicker="Contact"
-          title="Get in Touch"
-          description={isFilled(profile.contactNote) ? profile.contactNote : undefined}
+          title="Contact"
+          description={
+            isFilled(profile.contactNote) ? profile.contactNote : undefined
+          }
         />
 
         <div className="rounded-xl border border-border bg-surface p-6 space-y-6">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border/70 pb-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
             <div className="space-y-1">
               <p className="text-sm font-medium text-foreground">
                 {profile.name}
@@ -45,12 +46,16 @@ export default function Contact() {
 
           {hasEmail && profile.email ? (
             <div className="space-y-3">
-              <p className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
+              <p className="text-xs font-medium text-muted-foreground">
                 Direct Email
               </p>
               <div className="flex flex-wrap items-center gap-3">
                 <CopyEmail email={profile.email} />
-                <Button asChild size="sm">
+                <Button
+                  asChild
+                  size="sm"
+                  className="bg-accent-primary text-background hover:bg-accent-primary-hover"
+                >
                   <a href={`mailto:${profile.email}`}>
                     <Mail className="size-3.5" aria-hidden="true" />
                     <span>Open Mail Client</span>
@@ -60,7 +65,7 @@ export default function Contact() {
             </div>
           ) : (
             <div className="space-y-3">
-              <p className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
+              <p className="text-xs font-medium text-muted-foreground">
                 Primary Channel
               </p>
               <div className="flex flex-wrap items-center gap-3">
@@ -79,14 +84,14 @@ export default function Contact() {
           )}
 
           {(hasEmail || hasLinkedin || hasX) && (
-            <div className="space-y-3 border-t border-border/70 pt-5">
-              <p className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
+            <div className="space-y-3 border-t border-border pt-5">
+              <p className="text-xs font-medium text-muted-foreground">
                 Elsewhere
               </p>
               <div className="flex flex-wrap gap-3">
                 <ExternalLink
                   href={profile.githubUrl}
-                  className="group inline-flex items-center gap-2 rounded-md border border-border/80 bg-surface-subtle/50 px-3 py-2 font-mono text-xs text-foreground transition-[border-color] duration-150 hover:border-foreground/25"
+                  className="hover-border-lift group inline-flex items-center gap-2 rounded-md border border-border bg-surface-subtle px-3 py-2 font-mono text-xs text-foreground"
                 >
                   <SiGithub size={14} color="currentColor" aria-hidden="true" />
                   <span>github.com/{profile.githubHandle}</span>
@@ -99,7 +104,7 @@ export default function Contact() {
                 {hasLinkedin && profile.linkedin && (
                   <ExternalLink
                     href={profile.linkedin}
-                    className="group inline-flex items-center gap-2 rounded-md border border-border/80 bg-surface-subtle/50 px-3 py-2 font-mono text-xs text-foreground transition-[border-color] duration-150 hover:border-foreground/25"
+                    className="hover-border-lift group inline-flex items-center gap-2 rounded-md border border-border bg-surface-subtle px-3 py-2 font-mono text-xs text-foreground"
                   >
                     <span>LinkedIn</span>
                     <ArrowUpRight
@@ -112,7 +117,7 @@ export default function Contact() {
                 {hasX && profile.x && (
                   <ExternalLink
                     href={profile.x}
-                    className="group inline-flex items-center gap-2 rounded-md border border-border/80 bg-surface-subtle/50 px-3 py-2 font-mono text-xs text-foreground transition-[border-color] duration-150 hover:border-foreground/25"
+                    className="hover-border-lift group inline-flex items-center gap-2 rounded-md border border-border bg-surface-subtle px-3 py-2 font-mono text-xs text-foreground"
                   >
                     <SiX size={13} color="currentColor" aria-hidden="true" />
                     <span>X / Twitter</span>

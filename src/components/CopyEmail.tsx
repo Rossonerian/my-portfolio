@@ -14,7 +14,7 @@ export function CopyEmail({
   variant = "button",
   className,
 }: CopyEmailProps) {
-  const [copied, setCopied] = useState(false);
+  const [status, setStatus] = useState<"idle" | "copied" | "error">("idle");
   const timerRef = useRef<number | null>(null);
 
   useEffect(() => {
@@ -26,27 +26,40 @@ export function CopyEmail({
   }, []);
 
   const handleCopy = async () => {
+    let nextStatus: "copied" | "error" = "copied";
     try {
       await navigator.clipboard.writeText(email);
     } catch {
-      const textarea = document.createElement("textarea");
-      textarea.value = email;
-      textarea.style.position = "fixed";
-      textarea.style.opacity = "0";
-      document.body.appendChild(textarea);
-      textarea.select();
-      document.execCommand("copy");
-      document.body.removeChild(textarea);
+      try {
+        const textarea = document.createElement("textarea");
+        textarea.value = email;
+        textarea.style.position = "fixed";
+        textarea.style.opacity = "0";
+        document.body.appendChild(textarea);
+        textarea.select();
+        const ok = document.execCommand("copy");
+        document.body.removeChild(textarea);
+        if (!ok) nextStatus = "error";
+      } catch {
+        nextStatus = "error";
+      }
     }
 
-    setCopied(true);
+    setStatus(nextStatus);
     if (timerRef.current !== null) {
       window.clearTimeout(timerRef.current);
     }
     timerRef.current = window.setTimeout(() => {
-      setCopied(false);
-    }, 1500);
+      setStatus("idle");
+    }, 1800);
   };
+
+  const announcement =
+    status === "copied"
+      ? `Copied ${email} to clipboard`
+      : status === "error"
+        ? `Could not copy automatically. Email is ${email}`
+        : "";
 
   if (variant === "inline") {
     return (
@@ -59,14 +72,14 @@ export function CopyEmail({
           className,
         )}
       >
-        <span>{email}</span>
-        {copied ? (
+        <span>{status === "error" ? `Copy failed (${email})` : email}</span>
+        {status === "copied" ? (
           <Check className="size-3.5 text-accent-status" aria-hidden="true" />
         ) : (
           <Copy className="size-3.5" aria-hidden="true" />
         )}
         <span className="sr-only" aria-live="polite">
-          {copied ? "Copied" : ""}
+          {announcement}
         </span>
       </button>
     );
@@ -81,14 +94,20 @@ export function CopyEmail({
       aria-label={`Copy email address ${email}`}
       className={cn("gap-2 font-mono text-xs cursor-pointer", className)}
     >
-      {copied ? (
+      {status === "copied" ? (
         <Check className="size-3.5 text-accent-status" aria-hidden="true" />
       ) : (
         <Copy className="size-3.5" aria-hidden="true" />
       )}
-      <span>{copied ? "Copied" : email}</span>
+      <span>
+        {status === "copied"
+          ? "Copied"
+          : status === "error"
+            ? "Copy unavailable"
+            : email}
+      </span>
       <span className="sr-only" aria-live="polite">
-        {copied ? "Copied" : ""}
+        {announcement}
       </span>
     </Button>
   );

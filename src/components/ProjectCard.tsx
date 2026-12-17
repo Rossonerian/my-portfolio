@@ -1,128 +1,219 @@
 import { Link } from "react-router";
-import { ArrowRight, ArrowUpRight, Globe, Lock } from "lucide-react";
+import { ArrowRight, Globe, Lock } from "lucide-react";
 import { SiGithub } from "@icons-pack/react-simple-icons";
-import GlareHover from "@/components/bits/GlareHover";
-import SpotlightCard from "@/components/bits/SpotlightCard";
 import { ExternalLink } from "@/components/ExternalLink";
 import { ProjectCover } from "@/components/ProjectCover";
 import { Badge } from "@/components/ui/badge";
 import type { Project } from "@/data/types";
-import { useIsTouch, useReducedMotion } from "@/lib/motion";
 
-export function ProjectCard({ project }: { project: Project }) {
-  const isTouch = useIsTouch();
-  const reducedMotion = useReducedMotion();
+const STATUS_LABEL: Record<Project["status"], string> = {
+  active: "Active",
+  shipped: "Shipped",
+  prototype: "Prototype",
+};
+
+interface ProjectCardProps {
+  project: Project;
+  variant?: "featured" | "compact";
+}
+
+export function ProjectCard({
+  project,
+  variant = "featured",
+}: ProjectCardProps) {
   const visibleStack = project.stack.slice(0, 4);
 
-  const previewContent = (
-    <div className="relative h-full w-full overflow-hidden rounded-lg bg-surface-subtle">
-      <div className="h-full w-full transition-transform duration-300 ease-out group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover:scale-100">
-        <ProjectCover project={project} size="card" />
-      </div>
-    </div>
-  );
-
-  return (
-    <SpotlightCard
-      data-project-card=""
-      spotlightColor="var(--foreground)"
-      intensity={isTouch || reducedMotion ? 0 : 0.16}
-      borderGlow={isTouch || reducedMotion ? 0 : 0.25}
-      spotlightSize={220}
-      flare={false}
-      className="group relative flex h-full w-full flex-col justify-between gap-4 rounded-xl! p-4! sm:p-5! transition-[border-color] duration-200 hover:border-foreground/25"
-    >
-      <div className="space-y-4">
-        <div className="aspect-[16/10] w-full overflow-hidden rounded-lg border border-border/70 bg-surface-subtle">
-          {isTouch || reducedMotion ? (
-            previewContent
-          ) : (
-            <GlareHover
-              width="100%"
-              height="100%"
-              borderRadius="0.5rem"
-              borderColor="transparent"
-              glareColor="var(--foreground)"
-              glareOpacity={0.1}
-              rimGlint={false}
-              className="block! h-full w-full"
-            >
-              {previewContent}
-            </GlareHover>
-          )}
-        </div>
-
-        <div className="space-y-2">
+  if (variant === "compact") {
+    return (
+      <article
+        data-project-card=""
+        className="hover-border-lift group flex h-full flex-col justify-between gap-4 rounded-xl border border-border bg-surface p-5"
+      >
+        <div className="space-y-2.5">
           <div className="flex items-start justify-between gap-3">
-            <h3 className="text-base font-medium tracking-tight text-foreground">
-              <Link
-                to={`/projects/${project.slug}`}
-                className="inline-flex items-center gap-1 focus-visible:outline-none focus-visible:underline after:absolute after:inset-0 after:content-['']"
-              >
-                <span>{project.title}</span>
-                <ArrowUpRight
-                  className="size-3.5 shrink-0 text-muted-foreground transition-transform duration-150 group-hover:translate-x-0.5 group-focus-within:translate-x-0.5"
-                  aria-hidden="true"
-                />
-              </Link>
-            </h3>
+            <div className="space-y-1 min-w-0">
+              <h3 className="text-base font-medium tracking-tight text-foreground">
+                <Link
+                  to={`/projects/${project.slug}`}
+                  className="hover:text-accent-primary transition-colors duration-150 focus-visible:outline-none focus-visible:underline"
+                >
+                  {project.title}
+                </Link>
+              </h3>
+              <div className="flex flex-wrap items-center gap-1.5">
+                <Badge variant="outline" className="font-mono text-[11px]">
+                  {STATUS_LABEL[project.status]}
+                </Badge>
+                {project.visibility === "proprietary" && (
+                  <Badge variant="secondary" className="gap-1 font-mono text-[11px]">
+                    <Lock className="size-2.5" aria-hidden="true" />
+                    Proprietary
+                  </Badge>
+                )}
+              </div>
+            </div>
 
             {(project.links.live || project.links.github) && (
-              <div className="relative z-10 flex shrink-0 items-center gap-1">
+              <div className="flex shrink-0 items-center gap-1">
                 {project.links.live && (
                   <ExternalLink
                     href={project.links.live}
-                    aria-label={`${project.title} live site`}
-                    className="inline-flex size-9 sm:size-7 items-center justify-center rounded-md text-muted-foreground transition-colors duration-150 hover:bg-surface-subtle hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
+                    aria-label={`${project.title} live deployment`}
+                    className="inline-flex size-9 items-center justify-center rounded-md text-muted-foreground transition-colors duration-150 hover:bg-surface-subtle hover:text-foreground"
                   >
-                    <Globe className="size-3.5" aria-hidden="true" />
+                    <Globe className="size-4" aria-hidden="true" />
                   </ExternalLink>
                 )}
                 {project.links.github && (
                   <ExternalLink
                     href={project.links.github}
                     aria-label={`${project.title} GitHub repository`}
-                    className="inline-flex size-9 sm:size-7 items-center justify-center rounded-md text-muted-foreground transition-colors duration-150 hover:bg-surface-subtle hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
+                    className="inline-flex size-9 items-center justify-center rounded-md text-muted-foreground transition-colors duration-150 hover:bg-surface-subtle hover:text-foreground"
                   >
-                    <SiGithub size={14} color="currentColor" aria-hidden="true" />
+                    <SiGithub size={15} color="currentColor" aria-hidden="true" />
                   </ExternalLink>
                 )}
               </div>
             )}
           </div>
 
-          <p className="line-clamp-2 text-sm leading-relaxed text-muted-foreground">
+          <p className="text-sm leading-relaxed text-muted-foreground">
             {project.description}
           </p>
         </div>
-      </div>
 
-      <div className="flex items-end justify-between gap-2 pt-1">
-        <div className="flex flex-wrap gap-1.5">
-          {project.visibility !== "public" && (
-            <Badge variant="secondary" className="gap-1 font-mono text-[11px]">
-              <Lock className="size-2.5" aria-hidden="true" />
-              {project.visibility === "proprietary" ? "Proprietary" : "Private"}
-            </Badge>
-          )}
-          {visibleStack.map((tech) => (
-            <span
-              key={tech}
-              className="rounded border border-border/70 bg-surface-subtle/60 px-2 py-0.5 font-mono text-[11px] text-muted-foreground"
-            >
-              {tech}
-            </span>
-          ))}
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border/70 pt-3">
+          <div className="flex flex-wrap gap-1.5">
+            {visibleStack.map((tech) => (
+              <span
+                key={tech}
+                className="rounded border border-border bg-surface-subtle px-2 py-0.5 font-mono text-[11px] text-muted-foreground"
+              >
+                {tech}
+              </span>
+            ))}
+          </div>
+
+          <Link
+            to={`/projects/${project.slug}`}
+            className="group/link inline-flex shrink-0 items-center gap-1 font-mono text-xs text-foreground transition-colors duration-150 hover:text-accent-primary"
+          >
+            <span>Details</span>
+            <ArrowRight
+              className="size-3.5 transition-transform duration-150 group-hover/link:translate-x-0.5"
+              aria-hidden="true"
+            />
+          </Link>
         </div>
+      </article>
+    );
+  }
 
-        <span
-          className="inline-flex shrink-0 items-center gap-1 font-mono text-[11px] text-muted-foreground transition-colors duration-150 group-hover:text-foreground"
+  return (
+    <article
+      data-project-card=""
+      className="hover-border-lift group flex flex-col gap-5 rounded-xl border border-border bg-surface p-5 sm:p-6"
+    >
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-12 md:items-start">
+        <Link
+          to={`/projects/${project.slug}`}
+          tabIndex={-1}
           aria-hidden="true"
+          className="aspect-[16/10] w-full overflow-hidden rounded-lg border border-border bg-surface-subtle md:col-span-5"
         >
-          <span>Read docs</span>
-          <ArrowRight className="size-3 transition-transform duration-150 group-hover:translate-x-0.5" />
-        </span>
+          <ProjectCover project={project} size="card" />
+        </Link>
+
+        <div className="flex min-w-0 flex-col justify-between gap-4 md:col-span-7">
+          <div className="space-y-2.5">
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <div className="space-y-1 min-w-0">
+                <h3 className="text-lg font-semibold tracking-tight text-foreground">
+                  <Link
+                    to={`/projects/${project.slug}`}
+                    className="transition-colors duration-150 hover:text-accent-primary focus-visible:outline-none focus-visible:underline"
+                  >
+                    {project.title}
+                  </Link>
+                </h3>
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <Badge variant="outline" className="font-mono text-[11px]">
+                    {STATUS_LABEL[project.status]}
+                  </Badge>
+                  {project.visibility === "proprietary" ? (
+                    <Badge variant="secondary" className="gap-1 font-mono text-[11px]">
+                      <Lock className="size-2.5" aria-hidden="true" />
+                      Proprietary
+                    </Badge>
+                  ) : (
+                    project.license && (
+                      <Badge variant="secondary" className="font-mono text-[11px]">
+                        {project.license}
+                      </Badge>
+                    )
+                  )}
+                </div>
+              </div>
+
+              {(project.links.live || project.links.github) && (
+                <div className="flex shrink-0 items-center gap-1">
+                  {project.links.live && (
+                    <ExternalLink
+                      href={project.links.live}
+                      aria-label={`${project.title} live deployment`}
+                      className="inline-flex size-9 items-center justify-center rounded-md border border-border bg-background text-muted-foreground transition-colors duration-150 hover:border-border-strong hover:text-foreground"
+                    >
+                      <Globe className="size-4" aria-hidden="true" />
+                    </ExternalLink>
+                  )}
+                  {project.links.github && (
+                    <ExternalLink
+                      href={project.links.github}
+                      aria-label={`${project.title} GitHub repository`}
+                      className="inline-flex size-9 items-center justify-center rounded-md border border-border bg-background text-muted-foreground transition-colors duration-150 hover:border-border-strong hover:text-foreground"
+                    >
+                      <SiGithub size={15} color="currentColor" aria-hidden="true" />
+                    </ExternalLink>
+                  )}
+                </div>
+              )}
+            </div>
+
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              {project.description}
+            </p>
+
+            <p className="text-xs leading-relaxed text-foreground/85">
+              <span className="font-medium text-foreground">Contribution:</span>{" "}
+              {project.contribution}
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border/70 pt-3">
+            <div className="flex flex-wrap gap-1.5">
+              {visibleStack.map((tech) => (
+                <span
+                  key={tech}
+                  className="rounded border border-border bg-surface-subtle px-2 py-0.5 font-mono text-[11px] text-muted-foreground"
+                >
+                  {tech}
+                </span>
+              ))}
+            </div>
+
+            <Link
+              to={`/projects/${project.slug}`}
+              className="group/link inline-flex shrink-0 items-center gap-1.5 font-mono text-xs font-medium text-accent-primary transition-colors duration-150 hover:text-accent-primary-hover"
+            >
+              <span>Read case study</span>
+              <ArrowRight
+                className="size-3.5 transition-transform duration-150 group-hover/link:translate-x-0.5"
+                aria-hidden="true"
+              />
+            </Link>
+          </div>
+        </div>
       </div>
-    </SpotlightCard>
+    </article>
   );
 }

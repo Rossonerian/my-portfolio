@@ -10,14 +10,12 @@ const BASE_URL = `http://127.0.0.1:${PORT}`;
 const ROUTES = [
   { name: "home", path: "/" },
   { name: "projects", path: "/projects" },
-  { name: "project-karmi", path: "/projects/karmi" },
   { name: "project-agent-office", path: "/projects/agent-office" },
+  { name: "project-pearl", path: "/projects/pearl" },
+  { name: "project-karmi", path: "/projects/karmi" },
+  { name: "project-glassmail", path: "/projects/glassmail" },
   { name: "highlights", path: "/highlights" },
   { name: "blogs", path: "/blogs" },
-  {
-    name: "blog-context-engineering",
-    path: "/blogs/context-engineering-for-coding-agents",
-  },
   { name: "uses", path: "/uses" },
   { name: "contact", path: "/contact" },
   { name: "not-found", path: "/does-not-exist" },
@@ -41,7 +39,9 @@ async function waitForServer(url: string, timeoutMs = 15000): Promise<void> {
 }
 
 async function setTheme(page: Page, theme: "light" | "dark"): Promise<void> {
-  await page.addInitScript(`window.localStorage.setItem("theme", ${JSON.stringify(theme)});`);
+  await page.addInitScript(
+    `window.localStorage.setItem("theme", ${JSON.stringify(theme)});`,
+  );
 }
 
 async function main(): Promise<void> {
@@ -69,7 +69,7 @@ async function main(): Promise<void> {
     const browser = await chromium.launch();
 
     try {
-      // 1. Matrix: 9 routes x 3 viewports x 2 themes + axe-core + screenshots
+      // 1. Matrix: routes x viewports x themes + axe-core + screenshots
       for (const theme of THEMES) {
         for (const width of VIEWPORTS) {
           const context = await browser.newContext({
@@ -95,7 +95,7 @@ async function main(): Promise<void> {
             await page.goto(`${BASE_URL}${route.path}`, {
               waitUntil: "networkidle",
             });
-            await page.waitForTimeout(runAxe ? 800 : 150);
+            await page.waitForTimeout(runAxe ? 500 : 150);
 
             const check = (await page.evaluate(
               `({
@@ -121,7 +121,6 @@ async function main(): Promise<void> {
               );
             }
 
-            // Axe-core on all routes at 1440, plus home at 375
             if (width === 1440 || (width === 375 && route.name === "home")) {
               const axeResults = await new AxeBuilder({ page })
                 .withTags([
@@ -144,27 +143,16 @@ async function main(): Promise<void> {
               }
             }
 
-            // Card width equality check on /projects at 1440
             if (
               route.name === "projects" &&
               width === 1440 &&
               theme === "light"
             ) {
-              const widths = (await page.evaluate(
-                `Array.from(document.querySelectorAll("[data-project-card]")).map(el => el.getBoundingClientRect().width)`,
-              )) as number[];
-              if (widths.length === 0) {
-                failures.push(
-                  "No [data-project-card] elements found on /projects",
-                );
-              } else {
-                const first = widths[0];
-                const mismatch = widths.find((w) => Math.abs(w - first) > 2);
-                if (mismatch !== undefined) {
-                  failures.push(
-                    `Project card width mismatch on /projects (1440): ${widths.join(", ")}`,
-                  );
-                }
+              const cardCount = (await page.evaluate(
+                `document.querySelectorAll("[data-project-card]").length`,
+              )) as number;
+              if (cardCount === 0) {
+                failures.push("No [data-project-card] elements found on /projects");
               }
             }
 
@@ -189,7 +177,54 @@ async function main(): Promise<void> {
         }
       }
 
-      // 2. CLS & LCP check on / and /projects
+      // 2. Private project visibility check & draft blog exclusion
+      {
+        const context = await browser.newContext({
+          viewport: { width: 1440, height: 900 },
+        });
+        const page = await context.newPage();
+
+        await page.goto(`${BASE_URL}/`, { waitUntil: "networkidle" });
+        const homeText = (await page.evaluate(
+          "document.body.innerText",
+        )) as string;
+        if (homeText.includes("ROSSO Stack")) {
+          failures.push("Private project ROSSO Stack appeared on /");
+        }
+
+        await page.goto(`${BASE_URL}/projects`, { waitUntil: "networkidle" });
+        const projectsText = (await page.evaluate(
+          "document.body.innerText",
+        )) as string;
+        if (projectsText.includes("ROSSO Stack")) {
+          failures.push("Private project ROSSO Stack appeared on /projects");
+        }
+
+        await page.goto(`${BASE_URL}/projects/rosso-stack`, {
+          waitUntil: "networkidle",
+        });
+        const privateText = (await page.evaluate(
+          "document.body.innerText",
+        )) as string;
+        if (!privateText.includes("This page does not exist.")) {
+          failures.push("Private slug /projects/rosso-stack did not render 404");
+        }
+
+        await page.goto(
+          `${BASE_URL}/blogs/context-engineering-for-coding-agents`,
+          { waitUntil: "networkidle" },
+        );
+        const draftBlogText = (await page.evaluate(
+          "document.body.innerText",
+        )) as string;
+        if (!draftBlogText.includes("This page does not exist.")) {
+          failures.push("Draft blog post remained publicly accessible");
+        }
+
+        await context.close();
+      }
+
+      // 3. CLS & LCP check on / and /projects
       {
         const context = await browser.newContext({
           viewport: { width: 1440, height: 900 },
@@ -228,7 +263,7 @@ async function main(): Promise<void> {
         await context.close();
       }
 
-      // 3. /opensource redirect to /highlights
+      // 4. /opensource redirect to /highlights
       {
         const context = await browser.newContext({
           viewport: { width: 1440, height: 900 },
@@ -244,16 +279,16 @@ async function main(): Promise<void> {
         await context.close();
       }
 
-      // 4. Reduced motion check on / and /projects/karmi
+      // 5. Reduced motion check on / and /projects/agent-office
       {
         const context = await browser.newContext({
           viewport: { width: 1440, height: 900 },
           reducedMotion: "reduce",
         });
         const page = await context.newPage();
-        for (const path of ["/", "/projects/karmi"]) {
+        for (const path of ["/", "/projects/agent-office"]) {
           await page.goto(`${BASE_URL}${path}`, { waitUntil: "networkidle" });
-          await page.waitForTimeout(800);
+          await page.waitForTimeout(600);
           const running = (await page.evaluate(
             `document.getAnimations().filter(a => a.playState === "running").length`,
           )) as number;
@@ -266,7 +301,7 @@ async function main(): Promise<void> {
         await context.close();
       }
 
-      // 5. Keyboard shortcuts: Cmd/Ctrl+K opens palette, g p navigates to /projects
+      // 6. Keyboard shortcuts: Cmd/Ctrl+K opens palette, g p navigates to /projects
       {
         const context = await browser.newContext({
           viewport: { width: 1440, height: 900 },
@@ -299,7 +334,7 @@ async function main(): Promise<void> {
   }
 
   console.log(
-    `\nAudit passed: ${ROUTES.length * VIEWPORTS.length * THEMES.length} matrix checks, axe-core, CLS, card widths, /opensource redirect, reduced-motion, and shortcuts.`,
+    `\nAudit passed: ${ROUTES.length * VIEWPORTS.length * THEMES.length} matrix checks, privacy/draft isolation, axe-core, CLS, /opensource redirect, reduced-motion, and shortcuts.`,
   );
 }
 

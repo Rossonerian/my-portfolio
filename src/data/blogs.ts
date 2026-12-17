@@ -24,6 +24,14 @@ export const blogs = [
   },
 ] as const satisfies readonly BlogMeta[];
 
+export const publishedBlogs: readonly BlogMeta[] = blogs.filter(
+  (post) => !post.draft,
+);
+
+export function getPublishedBlogBySlug(slug: string): BlogMeta | undefined {
+  return publishedBlogs.find((post) => post.slug === slug);
+}
+
 const markdownModules = import.meta.glob<string>("../content/blogs/*.md", {
   eager: true,
   query: "?raw",
