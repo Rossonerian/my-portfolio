@@ -1,0 +1,62 @@
+{
+  "kind": "new-repository",
+  "repoFullName": "Rossonerian/cross_platform_notesapp",
+  "relevanceScore": 120,
+  "relevanceSignals": [
+    "ai",
+    "rust",
+    "swift",
+    "kotlin",
+    "typescript",
+    "cli",
+    "desktop",
+    "android",
+    "macos"
+  ],
+  "proposedProject": {
+    "slug": "cross-platform-notesapp",
+    "title": "cross_platform_notesapp",
+    "tagline": "Pebble (working title): offline-first Markdown daily and card notes for web, desktop and mobile. v0, unsigned.",
+    "description": "Pebble (working title): offline-first Markdown daily and card notes for web, desktop and mobile. v0, unsigned.",
+    "stack": [
+      "TypeScript",
+      "Swift",
+      "Rust",
+      "Kotlin",
+      "CSS",
+      "JavaScript"
+    ],
+    "links": {
+      "live": null,
+      "github": "https://github.com/Rossonerian/cross_platform_notesapp"
+    },
+    "visibility": "public",
+    "status": "active",
+    "license": "MIT",
+    "repoFullName": "Rossonerian/cross_platform_notesapp",
+    "featured": false
+  },
+  "evidence": {
+    "stars": 0,
+    "forks": 0,
+    "pushedAt": "2026-12-19T20:36:50Z",
+    "latestReleaseTag": null,
+    "topics": [],
+    "readmeExcerpt": "Pebble (working title) is an offline-first Markdown daily and card notes app. This is **v0** (unsigned builds). **Status:** Core, web, and sync tests pass locally; desktop and mobile builds compile, while most device runtimes and live sync services remain unve"
+  },
+  "missingFields": [
+    "role",
+    "contribution",
+    "problem",
+    "approach",
+    "decisions",
+    "screenshots",
+    "visibilityApproval"
+  ],
+  "approvalChecklist": [
+    "[ ] Confirm Rossonerian/cross_platform_notesapp should be publicly featured or listed",
+    "[ ] Fill verified personal role, contribution, problem, and architecture decisions",
+    "[ ] Capture real screenshots into public/screenshots/ if featuring",
+    "[ ] Copy approved entry into src/data/projects.ts manually"
+  ]
+}

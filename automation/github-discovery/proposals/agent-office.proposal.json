@@ -1,0 +1,61 @@
+{
+  "kind": "meaningful-update",
+  "repoFullName": "Rossonerian/agent-office",
+  "relevanceScore": 80,
+  "relevanceSignals": [
+    "ai",
+    "agent",
+    "rust",
+    "typescript",
+    "desktop",
+    "macos"
+  ],
+  "proposedProject": {
+    "slug": "agent-office",
+    "title": "agent-office",
+    "tagline": "TODO: Add concise tagline for agent-office (missing from GitHub description).",
+    "description": "A pixel-art **native desktop studio** (`office-desktop`) and **terminal office** (`office` / `office_mode`) for your AI coding agents ([**Claude Code**](https://docs.anthropic.com/en/docs/claude-code), **Antigravity**, **OpenCode**, **Codex**, and **Ollama**).",
+    "stack": [
+      "Rust",
+      "PowerShell",
+      "Shell",
+      "JavaScript",
+      "TypeScript",
+      "Python"
+    ],
+    "links": {
+      "live": null,
+      "github": "https://github.com/Rossonerian/agent-office"
+    },
+    "visibility": "public",
+    "status": "shipped",
+    "license": "MIT",
+    "repoFullName": "Rossonerian/agent-office",
+    "featured": false
+  },
+  "evidence": {
+    "stars": 0,
+    "forks": 0,
+    "pushedAt": "2026-12-26T09:32:16Z",
+    "latestReleaseTag": "v2.1.3",
+    "topics": [],
+    "readmeExcerpt": "A pixel-art **native desktop studio** (`office-desktop`) and **terminal office** (`office` / `office_mode`) for your AI coding agents ([**Claude Code**](https://docs.anthropic.com/en/docs/claude-code), **Antigravity**, **OpenCode**, **Codex**, and **Ollama**)."
+  },
+  "missingFields": [
+    "tagline",
+    "description",
+    "role",
+    "contribution",
+    "problem",
+    "approach",
+    "decisions",
+    "screenshots",
+    "visibilityApproval"
+  ],
+  "approvalChecklist": [
+    "[ ] Confirm Rossonerian/agent-office should be publicly featured or listed",
+    "[ ] Fill verified personal role, contribution, problem, and architecture decisions",
+    "[ ] Capture real screenshots into public/screenshots/ if featuring",
+    "[ ] Copy approved entry into src/data/projects.ts manually"
+  ]
+}
