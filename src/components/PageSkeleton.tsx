@@ -22,8 +22,8 @@ export function PageSkeleton() {
           </div>
 
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-            <div className="space-y-4 rounded-xl border border-border/60 bg-surface p-4 sm:p-5">
-              <Skeleton className="aspect-[16/10] w-full rounded-lg" />
+            <div className="pixel-panel space-y-4 p-4 sm:p-5">
+              <Skeleton className="aspect-[16/10] w-full" />
               <Skeleton className="h-5 w-40" />
               <Skeleton className="h-4 w-full" />
               <div className="flex gap-1.5">
@@ -33,8 +33,8 @@ export function PageSkeleton() {
               </div>
             </div>
 
-            <div className="space-y-4 rounded-xl border border-border/60 bg-surface p-4 sm:p-5">
-              <Skeleton className="aspect-[16/10] w-full rounded-lg" />
+            <div className="pixel-panel space-y-4 p-4 sm:p-5">
+              <Skeleton className="aspect-[16/10] w-full" />
               <Skeleton className="h-5 w-44" />
               <Skeleton className="h-4 w-full" />
               <div className="flex gap-1.5">

@@ -1,6 +1,8 @@
 #!/usr/bin/env bun
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
+import { projects } from "../../src/data/projects";
+import type { Project } from "../../src/data/types";
 
 interface GitHubRepo {
   name: string;
@@ -11,6 +13,7 @@ interface GitHubRepo {
   fork: boolean;
   archived: boolean;
   private: boolean;
+  visibility?: string;
   size: number;
   stargazers_count: number;
   forks_count: number;
@@ -133,27 +136,44 @@ function slugify(input: string): string {
     .replace(/^-+|-+$/g, "");
 }
 
-function extractRegisteredProjects(projectsFilePath: string): {
+const VALID_REPO_FULL_NAME = /^[A-Za-z0-9._-]+\/[A-Za-z0-9._-]+$/;
+
+export function isPublicRepo(
+  repo: Pick<GitHubRepo, "private" | "visibility">,
+): boolean {
+  return (
+    repo.private === false &&
+    (repo.visibility === undefined || repo.visibility === "public")
+  );
+}
+
+function sanitizeText(input: string): string {
+  return input
+    .replace(/<!--[\s\S]*?-->/g, "")
+    .replace(/<[^>]*>/g, "")
+    .replace(/`/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function registeredProjects(entries: readonly Project[]): {
   slugs: Set<string>;
+  proprietarySlugs: Set<string>;
   repoFullNames: Set<string>;
 } {
-  const source = readFileSync(projectsFilePath, "utf8");
   const slugs = new Set<string>();
+  const proprietarySlugs = new Set<string>();
   const repoFullNames = new Set<string>();
 
-  for (const match of source.matchAll(/slug:\s*"([^"]+)"/g)) {
-    slugs.add(match[1].toLowerCase());
-  }
-  for (const match of source.matchAll(/repoFullName:\s*"([^"]+)"/g)) {
-    repoFullNames.add(match[1].toLowerCase());
-  }
-  for (const match of source.matchAll(
-    /github:\s*"https:\/\/github\.com\/([^"/]+\/[^"/]+)"/g,
-  )) {
-    repoFullNames.add(match[1].toLowerCase());
+  for (const { slug, visibility, repoFullName, links } of entries) {
+    slugs.add(slug.toLowerCase());
+    if (visibility === "proprietary") proprietarySlugs.add(slug.toLowerCase());
+    if (repoFullName) repoFullNames.add(repoFullName.toLowerCase());
+    const linked = links.github?.match(/^https:\/\/github\.com\/([^/]+\/[^/]+)$/);
+    if (linked) repoFullNames.add(linked[1].toLowerCase());
   }
 
-  return { slugs, repoFullNames };
+  return { slugs, proprietarySlugs, repoFullNames };
 }
 
 async function githubFetch<T>(url: string, token?: string): Promise<T | null> {
@@ -165,7 +185,10 @@ async function githubFetch<T>(url: string, token?: string): Promise<T | null> {
     headers.Authorization = `Bearer ${token}`;
   }
 
-  const res = await fetch(url, { headers });
+  const res = await fetch(url, {
+    headers,
+    signal: AbortSignal.timeout(15_000),
+  });
   if (!res.ok) {
     if (res.status === 404) return null;
     throw new Error(`GitHub API ${res.status} for ${url}`);
@@ -201,7 +224,7 @@ function summarizeReadme(readme: string): string {
         !line.startsWith("---"),
     );
   const firstParagraph = lines.slice(0, 3).join(" ").replace(/\s+/g, " ");
-  return firstParagraph.slice(0, 260);
+  return sanitizeText(firstParagraph).slice(0, 260);
 }
 
 function computeRelevance(
@@ -245,13 +268,12 @@ async function main(): Promise<void> {
   const orgs = parseOrgsEnv(process.env.GITHUB_ORGS);
   const token = process.env.GITHUB_TOKEN;
 
-  const projectsFile = resolve(process.cwd(), "src/data/projects.ts");
   const stateFile = resolve(
     process.cwd(),
     "automation/github-discovery/state.json",
   );
 
-  const registered = extractRegisteredProjects(projectsFile);
+  const registered = registeredProjects(projects);
   const prevState: DiscoveryState = existsSync(stateFile)
     ? (JSON.parse(readFileSync(stateFile, "utf8")) as DiscoveryState)
     : { schemaVersion: 1, username, orgs, lastRunAt: null, repos: {} };
@@ -291,8 +313,18 @@ async function main(): Promise<void> {
   const nextStateRepos: DiscoveryState["repos"] = { ...prevState.repos };
 
   for (const repo of repos) {
-    if (repo.private) {
-      skipped.push({ repo: repo.full_name, reason: "private repository" });
+    if (!isPublicRepo(repo)) {
+      skipped.push({
+        repo: repo.full_name,
+        reason: "private or non-public repository",
+      });
+      continue;
+    }
+    if (!VALID_REPO_FULL_NAME.test(repo.full_name)) {
+      skipped.push({
+        repo: repo.full_name,
+        reason: "invalid repository full_name",
+      });
       continue;
     }
     if (repo.fork) {
@@ -320,6 +352,13 @@ async function main(): Promise<void> {
 
     const fullNameLower = repo.full_name.toLowerCase();
     const slug = slugify(repo.name);
+    if (registered.proprietarySlugs.has(slug)) {
+      skipped.push({
+        repo: repo.full_name,
+        reason: "marked proprietary in the portfolio",
+      });
+      continue;
+    }
     const isRegistered =
       registered.repoFullNames.has(fullNameLower) || registered.slugs.has(slug);
     const prevRecord = prevState.repos[repo.full_name];
@@ -377,6 +416,9 @@ async function main(): Promise<void> {
       continue;
     }
 
+    const cleanDescription = repo.description
+      ? sanitizeText(repo.description)
+      : null;
     const missingFields = [
       "role",
       "contribution",
@@ -386,9 +428,13 @@ async function main(): Promise<void> {
       "screenshots",
       "visibilityApproval",
     ];
-    if (!repo.description) missingFields.unshift("tagline", "description");
+    if (!cleanDescription) missingFields.unshift("tagline", "description");
 
     const excerpt = summarizeReadme(readme);
+    const trimmedHomepage = repo.homepage?.trim() ?? "";
+    const liveUrl = trimmedHomepage.startsWith("https://")
+      ? trimmedHomepage
+      : null;
     const license =
       repo.license?.spdx_id && repo.license.spdx_id !== "NOASSERTION"
         ? repo.license.spdx_id
@@ -403,15 +449,15 @@ async function main(): Promise<void> {
         slug,
         title: repo.name,
         tagline:
-          repo.description ??
+          cleanDescription ||
           `TODO: Add concise tagline for ${repo.name} (missing from GitHub description).`,
         description:
-          repo.description ??
-          excerpt ??
+          cleanDescription ||
+          excerpt ||
           `TODO: Add verified description for ${repo.name}.`,
         stack: languages.length > 0 ? languages : repo.language ? [repo.language] : [],
         links: {
-          live: repo.homepage && repo.homepage.trim() ? repo.homepage.trim() : null,
+          live: liveUrl,
           github: repo.html_url,
         },
         visibility: "public",
@@ -515,7 +561,9 @@ async function main(): Promise<void> {
   );
 }
 
-main().catch((error) => {
-  console.error("GitHub discovery failed:", error);
-  process.exit(1);
-});
+if (import.meta.main) {
+  main().catch((error) => {
+    console.error("GitHub discovery failed:", error);
+    process.exit(1);
+  });
+}

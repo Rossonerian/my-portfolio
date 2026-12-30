@@ -5,13 +5,15 @@ import { Badge } from "@/components/ui/badge";
 import type { Project } from "@/data/types";
 
 const STATUS_LABELS = {
-  active: "Active",
+  active: "In play",
   shipped: "Shipped",
   prototype: "Prototype",
 } as const;
 
 export function ProjectMeta({ project }: { project: Project }) {
-  const hasLinks = Boolean(project.links.live || project.links.github);
+  const githubLink =
+    project.visibility === "public" ? project.links.github : null;
+  const hasLinks = Boolean(project.links.live || githubLink);
   const hasStack = project.stack.length > 0;
 
   if (!project.role && !project.timeline && !hasStack && !hasLinks) {
@@ -45,17 +47,20 @@ export function ProjectMeta({ project }: { project: Project }) {
           Status &amp; Visibility
         </dt>
         <dd className="flex flex-wrap items-center gap-2">
-          <Badge variant="outline" className="font-mono text-[11px]">
+          <Badge variant="outline" className="font-pixel text-sm">
             {STATUS_LABELS[project.status]}
           </Badge>
           {project.visibility === "public" ? (
-            <Badge variant="secondary" className="font-mono text-[11px]">
+            <Badge variant="secondary" className="font-pixel text-sm">
               {project.license ? `${project.license} · Open Source` : "Public"}
             </Badge>
           ) : (
-            <Badge variant="secondary" className="gap-1 font-mono text-[11px]">
+            <Badge
+              variant="secondary"
+              className="gap-1 font-pixel text-sm"
+            >
               <Lock className="size-3" aria-hidden="true" />
-              {project.visibility === "proprietary" ? "Proprietary" : "Private"}
+              Sealed
             </Badge>
           )}
         </dd>
@@ -70,7 +75,7 @@ export function ProjectMeta({ project }: { project: Project }) {
             {project.stack.map((tech) => (
               <span
                 key={tech}
-                className="rounded border border-border/70 bg-surface-subtle/60 px-2 py-0.5 font-mono text-xs text-foreground/90"
+                className="border border-border/70 bg-surface-subtle/60 px-2 py-0.5 font-mono text-xs text-foreground/90"
               >
                 {tech}
               </span>
@@ -88,7 +93,7 @@ export function ProjectMeta({ project }: { project: Project }) {
             {project.links.live && (
               <ExternalLink
                 href={project.links.live}
-                className="group inline-flex items-center gap-1.5 text-sm font-medium text-foreground hover:underline"
+                className="group inline-flex min-h-11 sm:min-h-0 items-center gap-1.5 text-sm font-medium text-foreground hover:underline"
               >
                 <Globe className="size-3.5 text-muted-foreground" aria-hidden="true" />
                 <span>Live Deployment</span>
@@ -98,10 +103,10 @@ export function ProjectMeta({ project }: { project: Project }) {
                 />
               </ExternalLink>
             )}
-            {project.links.github && (
+            {githubLink && (
               <ExternalLink
-                href={project.links.github}
-                className="group inline-flex items-center gap-1.5 text-sm font-medium text-foreground hover:underline"
+                href={githubLink}
+                className="group inline-flex min-h-11 sm:min-h-0 items-center gap-1.5 text-sm font-medium text-foreground hover:underline"
               >
                 <SiGithub size={14} color="currentColor" aria-hidden="true" />
                 <span>Source Repository</span>

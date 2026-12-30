@@ -42,9 +42,9 @@ export function MobileNav() {
             <Menu className="size-4" aria-hidden="true" />
           </Button>
         </SheetTrigger>
-        <SheetContent side="right" className="w-72 p-6">
+        <SheetContent side="right" className="w-72 border-l-[3px] border-[var(--pixel-line)] bg-background p-6">
           <SheetHeader className="p-0 text-left">
-            <SheetTitle className="text-xs font-medium text-muted-foreground">
+            <SheetTitle className="font-pixel text-sm text-muted-foreground">
               Navigation
             </SheetTitle>
           </SheetHeader>
@@ -60,12 +60,18 @@ export function MobileNav() {
                   to={link.to}
                   onClick={() => setOpen(false)}
                   className={cn(
-                    "rounded-md px-3 py-2 text-sm transition-colors duration-150",
+                    "inline-flex items-center gap-2 px-3 py-2 font-pixel text-sm transition-colors duration-150",
                     active
-                      ? "bg-surface-subtle font-medium text-foreground"
+                      ? "bg-surface-subtle font-bold text-foreground"
                       : "text-muted-foreground hover:bg-surface-subtle/60 hover:text-foreground",
                   )}
                 >
+                  {active && (
+                    <span
+                      aria-hidden="true"
+                      className="inline-block size-1.5 shrink-0 bg-accent-primary"
+                    />
+                  )}
                   {link.label}
                 </Link>
               );
@@ -73,25 +79,34 @@ export function MobileNav() {
           </nav>
 
           <div className="mt-5 border-t border-border pt-4">
-            <p className="px-3 pb-1.5 text-xs font-medium text-muted-foreground">
+            <p className="px-3 pb-1.5 font-pixel text-sm text-muted-foreground">
               More
             </p>
             <div className="flex flex-col gap-1">
-              {MORE_MOBILE_LINKS.map((link) => (
-                <Link
-                  key={link.to}
-                  to={link.to}
-                  onClick={() => setOpen(false)}
-                  className={cn(
-                    "rounded-md px-3 py-2 text-sm transition-colors duration-150",
-                    pathname.startsWith(link.to)
-                      ? "bg-surface-subtle font-medium text-foreground"
-                      : "text-muted-foreground hover:bg-surface-subtle/60 hover:text-foreground",
-                  )}
-                >
-                  {link.label}
-                </Link>
-              ))}
+              {MORE_MOBILE_LINKS.map((link) => {
+                const active = pathname.startsWith(link.to);
+                return (
+                  <Link
+                    key={link.to}
+                    to={link.to}
+                    onClick={() => setOpen(false)}
+                    className={cn(
+                      "inline-flex items-center gap-2 px-3 py-2 font-pixel text-sm transition-colors duration-150",
+                      active
+                        ? "bg-surface-subtle font-bold text-foreground"
+                        : "text-muted-foreground hover:bg-surface-subtle/60 hover:text-foreground",
+                    )}
+                  >
+                    {active && (
+                      <span
+                        aria-hidden="true"
+                        className="inline-block size-1.5 shrink-0 bg-accent-primary"
+                      />
+                    )}
+                    {link.label}
+                  </Link>
+                );
+              })}
             </div>
           </div>
         </SheetContent>

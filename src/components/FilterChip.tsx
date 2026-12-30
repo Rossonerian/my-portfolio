@@ -22,24 +22,24 @@ export function FilterChip({
       onClick={onClick}
       aria-pressed={active}
       className={cn(
-        "relative rounded-md border px-2.5 py-1 font-mono text-xs transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer",
+        "relative min-h-11 sm:min-h-0 border-2 px-3 py-1.5 font-pixel text-sm transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer",
         active
-          ? "border-transparent text-background"
-          : "border-border/70 bg-surface-subtle/60 text-muted-foreground hover:border-foreground/25 hover:text-foreground",
+          ? "border-[var(--pixel-line)] text-background"
+          : "border-border bg-surface-subtle text-muted-foreground hover:border-[var(--pixel-line)] hover:text-foreground",
       )}
     >
       {active &&
         (reducedMotion ? (
           <span
             aria-hidden="true"
-            className="absolute inset-0 rounded-md bg-foreground"
+            className="absolute inset-0 bg-foreground"
           />
         ) : (
           <motion.span
             layoutId={layoutId}
             aria-hidden="true"
             transition={{ type: "spring", stiffness: 380, damping: 32 }}
-            className="absolute inset-0 rounded-md bg-foreground"
+            className="absolute inset-0 bg-foreground"
           />
         ))}
       <span className="relative z-10">{label}</span>

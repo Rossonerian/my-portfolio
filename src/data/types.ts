@@ -28,7 +28,7 @@ export interface TechnologyRow {
   readonly items: readonly TechnologyItem[];
 }
 
-export type ProjectVisibility = "public" | "proprietary" | "private";
+export type ProjectVisibility = "public" | "proprietary";
 export type ProjectStatus = "active" | "shipped" | "prototype";
 
 export interface ProjectScreenshot {

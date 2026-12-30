@@ -54,12 +54,12 @@ export function Navbar() {
   }, [isHome]);
 
   return (
-    <header className="sticky top-0 z-40 h-14 border-b border-border/70 bg-background/90 backdrop-blur-sm">
-      <Container className="flex h-full items-center justify-between gap-4">
+    <header className="sticky top-0 z-40 h-14 border-b-[3px] border-[var(--pixel-line)] bg-background">
+      <Container className="flex h-full max-w-5xl items-center justify-between gap-4">
         <Link
           to="/"
           aria-label="HB — Hardhik Bhatia Home"
-          className="font-mono text-sm font-semibold tracking-tight text-foreground transition-opacity duration-150 hover:opacity-75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
+          className="font-pixel text-xl tracking-normal text-foreground transition-opacity duration-150 hover:opacity-75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           HB
         </Link>
@@ -83,19 +83,19 @@ export function Navbar() {
                     if (!link.to.startsWith("/#")) prefetchRoute(link.to);
                   }}
                   className={cn(
-                    "relative px-2.5 py-1.5 text-sm transition-colors duration-150 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                    "inline-flex items-center gap-1.5 px-2.5 py-1.5 font-pixel text-lg transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                     active
-                      ? "text-foreground font-medium"
+                      ? "text-foreground font-bold"
                       : "text-muted-foreground hover:text-foreground",
                   )}
                 >
-                  {link.label}
                   {active && (
                     <span
                       aria-hidden="true"
-                      className="absolute inset-x-2.5 -bottom-px h-0.5 rounded-full bg-accent-primary"
+                      className="inline-block size-1.5 shrink-0 bg-accent-primary"
                     />
                   )}
+                  {link.label}
                 </Link>
               );
             })}

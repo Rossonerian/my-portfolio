@@ -30,7 +30,7 @@ export function TerminalPreview({
   return (
     <div
       className={cn(
-        "overflow-hidden rounded-lg border border-border bg-surface font-mono text-xs",
+        "pixel-panel overflow-hidden font-mono text-xs",
         className,
       )}
     >
@@ -41,7 +41,7 @@ export function TerminalPreview({
           type="button"
           onClick={handleCopy}
           aria-label="Copy commands"
-          className="pressable inline-flex items-center gap-1 rounded px-2 py-1 text-[11px] text-muted-foreground hover:bg-surface hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
+          className="pressable inline-flex items-center gap-1 px-2 py-1 text-[11px] text-muted-foreground hover:bg-surface hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
         >
           {status === "copied" ? (
             <>

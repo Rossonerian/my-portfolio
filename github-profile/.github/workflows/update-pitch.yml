@@ -1,0 +1,49 @@
+name: Update contribution pitch
+
+on:
+  schedule:
+    - cron: "17 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-pitch-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  update-pitch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Generate pitch SVGs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY_OWNER: ${{ github.repository_owner }}
+        run: node generate-pitch.mjs
+
+      - name: Commit and push updated pitch
+        run: |
+          if git diff --quiet -- assets/pitch-day.svg assets/pitch-night.svg; then
+            echo "No changes to pitch SVGs."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/pitch-day.svg assets/pitch-night.svg
+          git commit -m "chore: update contribution pitch"
+
+          for attempt in 1 2 3; do
+            if git pull --rebase && git push; then
+              exit 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            echo "Push attempt ${attempt} failed; retrying..."
+            sleep 2
+          done
+          exit 1

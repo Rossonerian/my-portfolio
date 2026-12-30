@@ -31,7 +31,7 @@ export default function Contact() {
           }
         />
 
-        <div className="rounded-xl border border-border bg-surface p-6 space-y-6">
+        <div className="pixel-panel p-6 space-y-6">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
             <div className="space-y-1">
               <p className="text-sm font-medium text-foreground">
@@ -54,7 +54,7 @@ export default function Contact() {
                 <Button
                   asChild
                   size="sm"
-                  className="bg-accent-primary text-background hover:bg-accent-primary-hover"
+                  className="min-h-11 sm:min-h-7 bg-accent-primary text-background hover:bg-accent-primary-hover"
                 >
                   <a href={`mailto:${profile.email}`}>
                     <Mail className="size-3.5" aria-hidden="true" />
@@ -91,7 +91,7 @@ export default function Contact() {
               <div className="flex flex-wrap gap-3">
                 <ExternalLink
                   href={profile.githubUrl}
-                  className="hover-border-lift group inline-flex items-center gap-2 rounded-md border border-border bg-surface-subtle px-3 py-2 font-mono text-xs text-foreground"
+                  className="pixel-link-panel group inline-flex min-h-11 sm:min-h-0 items-center gap-2 border-2 border-[var(--pixel-line)] bg-surface-subtle px-3 py-2 font-mono text-xs text-foreground"
                 >
                   <SiGithub size={14} color="currentColor" aria-hidden="true" />
                   <span>github.com/{profile.githubHandle}</span>
@@ -104,7 +104,7 @@ export default function Contact() {
                 {hasLinkedin && profile.linkedin && (
                   <ExternalLink
                     href={profile.linkedin}
-                    className="hover-border-lift group inline-flex items-center gap-2 rounded-md border border-border bg-surface-subtle px-3 py-2 font-mono text-xs text-foreground"
+                    className="pixel-link-panel group inline-flex min-h-11 sm:min-h-0 items-center gap-2 border-2 border-[var(--pixel-line)] bg-surface-subtle px-3 py-2 font-mono text-xs text-foreground"
                   >
                     <span>LinkedIn</span>
                     <ArrowUpRight
@@ -117,7 +117,7 @@ export default function Contact() {
                 {hasX && profile.x && (
                   <ExternalLink
                     href={profile.x}
-                    className="hover-border-lift group inline-flex items-center gap-2 rounded-md border border-border bg-surface-subtle px-3 py-2 font-mono text-xs text-foreground"
+                    className="pixel-link-panel group inline-flex min-h-11 sm:min-h-0 items-center gap-2 border-2 border-[var(--pixel-line)] bg-surface-subtle px-3 py-2 font-mono text-xs text-foreground"
                   >
                     <SiX size={13} color="currentColor" aria-hidden="true" />
                     <span>X / Twitter</span>

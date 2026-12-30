@@ -76,7 +76,7 @@ function CodeBlock({
   };
 
   return (
-    <div className="my-6 overflow-hidden rounded-lg border border-border bg-surface">
+    <div className="pixel-panel my-6 overflow-hidden">
       <div className="flex items-center justify-between border-b border-border/70 bg-surface-subtle/60 px-3.5 py-2">
         <span className="font-mono text-[11px] text-muted-foreground">
           {language || "text"}
@@ -144,7 +144,7 @@ export default function BlogPost() {
           <div className="space-y-5">
             <Link
               to="/blogs"
-              className="group inline-flex items-center gap-1.5 font-mono text-xs text-muted-foreground transition-colors duration-150 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
+              className="group inline-flex min-h-11 sm:min-h-0 items-center gap-1.5 font-mono text-xs text-muted-foreground transition-colors duration-150 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <ArrowLeft
                 className="size-3.5 transition-transform duration-150 group-hover:-translate-x-0.5"
@@ -159,7 +159,7 @@ export default function BlogPost() {
                 <span>{readTime} min read</span>
               </div>
 
-              <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground">
+              <h1 className="font-pixel text-[2rem] sm:text-[2.75rem] leading-tight tracking-normal text-foreground">
                 {post.title}
               </h1>
 
@@ -168,7 +168,7 @@ export default function BlogPost() {
                   {post.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="rounded border border-border bg-surface-subtle px-2 py-0.5 font-mono text-[11px] text-muted-foreground"
+                      className="border border-border bg-surface-subtle px-2 py-0.5 font-mono text-[11px] text-muted-foreground"
                     >
                       {tag}
                     </span>
@@ -275,7 +275,7 @@ export default function BlogPost() {
                   }
                   return (
                     <code
-                      className="rounded border border-border bg-surface-subtle px-1.5 py-0.5 font-mono text-[0.85em] text-foreground"
+                      className="border border-border bg-surface-subtle px-1.5 py-0.5 font-mono text-[0.85em] text-foreground"
                       {...props}
                     >
                       {children}

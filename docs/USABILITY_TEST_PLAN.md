@@ -5,7 +5,7 @@
 Evaluate whether a recruiter, engineering manager, founder, or technical collaborator understands Hardhik Bhatia's engineering identity, flagship systems, and proof of work within the first 30 seconds.
 
 1. **First-30-Second Comprehension:** Can a first-time visitor accurately state Hardhik's focus areas (AI systems, developer tools, full-stack backends, native macOS/Android) and location without scrolling past the hero + top of Selected Work?
-2. **Evidence & Case Study Discovery:** Can visitors quickly distinguish open-source work (`Agent Office`, `PaisaProof`, `GlassMail`, `Karmi`) from proprietary work (`Pearl`, `Munshiji`) and locate architecture/decision details?
+2. **Evidence & Case Study Discovery:** Can visitors quickly distinguish open-source work (`Agent Office`, `PaisaProof`, `GlassMail`, `Pebble`) from proprietary work (`Pearl`, `Karmi`, `Munshiji`) and locate architecture/decision details?
 3. **Navigation & Filtering Efficiency:** Do visitors move smoothly between Home, `/projects` technology filters, `/projects/:slug`, and `/contact` without confusion?
 4. **Accessibility & Device Parity:** Can keyboard-only and mobile (`375px`) users navigate menus, copy email addresses, and toggle themes without friction?
 

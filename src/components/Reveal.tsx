@@ -1,12 +1,14 @@
 import type { ReactNode } from "react";
 import { motion } from "motion/react";
-import { REVEAL_TRANSITION, useReducedMotion } from "@/lib/motion";
+import { useReducedMotion } from "@/lib/motion";
 
 interface RevealProps {
   children: ReactNode;
   className?: string;
   delay?: number;
 }
+
+const STEP_EASE = (t: number) => Math.floor(t * 4) / 4;
 
 export function Reveal({ children, className, delay = 0 }: RevealProps) {
   const reducedMotion = useReducedMotion();
@@ -18,10 +20,10 @@ export function Reveal({ children, className, delay = 0 }: RevealProps) {
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0, y: 6 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={{ y: 10 }}
+      whileInView={{ y: 0 }}
       viewport={{ once: true, amount: "some" }}
-      transition={{ ...REVEAL_TRANSITION, duration: 0.25, delay }}
+      transition={{ duration: 0.3, delay, ease: STEP_EASE }}
     >
       {children}
     </motion.div>

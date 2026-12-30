@@ -1,23 +1,30 @@
 import { spawn, type ChildProcess } from "node:child_process";
 import { mkdir } from "node:fs/promises";
+import { createServer, type AddressInfo } from "node:net";
 import { setTimeout as sleep } from "node:timers/promises";
 import AxeBuilder from "@axe-core/playwright";
 import { chromium, type Page } from "@playwright/test";
+import { projects } from "../src/data/projects";
 
-const PORT = 4173;
+/** Asks the system for a free port, so parallel or leftover servers never clash. */
+async function freePort(): Promise<number> {
+  const probe = createServer();
+  await new Promise<void>((done) => probe.listen(0, "127.0.0.1", done));
+  const { port } = probe.address() as AddressInfo;
+  await new Promise((done) => probe.close(done));
+  return port;
+}
+
+const PORT = await freePort();
 const BASE_URL = `http://127.0.0.1:${PORT}`;
 
 const ROUTES = [
   { name: "home", path: "/" },
   { name: "projects", path: "/projects" },
-  { name: "project-agent-office", path: "/projects/agent-office" },
-  { name: "project-pearl", path: "/projects/pearl" },
-  { name: "project-karmi", path: "/projects/karmi" },
-  { name: "project-glassmail", path: "/projects/glassmail" },
-  { name: "project-munshiji", path: "/projects/munshiji" },
-  { name: "project-parakh", path: "/projects/parakh" },
-  { name: "project-pandav-1", path: "/projects/pandav-1" },
-  { name: "project-field-yield", path: "/projects/field-yield" },
+  ...projects.map(({ slug }) => ({
+    name: `project-${slug}`,
+    path: `/projects/${slug}`,
+  })),
   { name: "highlights", path: "/highlights" },
   { name: "blogs", path: "/blogs" },
   { name: "uses", path: "/uses" },
@@ -25,7 +32,7 @@ const ROUTES = [
   { name: "not-found", path: "/does-not-exist" },
 ] as const;
 
-const VIEWPORTS = [375, 768, 1440] as const;
+const VIEWPORTS = [375, 768, 1024, 1440] as const;
 const THEMES = ["light", "dark"] as const;
 
 async function waitForServer(url: string, timeoutMs = 15000): Promise<void> {
@@ -63,19 +70,28 @@ async function main(): Promise<void> {
       String(PORT),
       "--strictPort",
     ],
-    { stdio: ["ignore", "ignore", "pipe"] },
+    { stdio: ["ignore", "ignore", "inherit"], detached: true },
   );
 
   const failures: string[] = [];
 
   try {
     await waitForServer(BASE_URL);
-    const browser = await chromium.launch();
+    const browser = await chromium.launch(
+      // Set AUDIT_CHROMIUM to use an installed browser of another version.
+      process.env.AUDIT_CHROMIUM
+        ? { executablePath: process.env.AUDIT_CHROMIUM }
+        : {},
+    );
 
     try {
       // 1. Matrix: routes x viewports x themes + axe-core + screenshots
-      for (const theme of THEMES) {
-        for (const width of VIEWPORTS) {
+      const matrix = THEMES.flatMap((theme) =>
+        VIEWPORTS.map((width) => ({ theme, width })),
+      );
+      const checkMatrix = async () => {
+        for (let next = matrix.shift(); next; next = matrix.shift()) {
+          const { theme, width } = next;
           const context = await browser.newContext({
             viewport: { width, height: 900 },
             colorScheme: theme,
@@ -160,10 +176,13 @@ async function main(): Promise<void> {
               }
             }
 
-            await page.screenshot({
-              path: `.verify/${route.name}-${width}-${theme}.png`,
-              fullPage: true,
-            });
+            // Pictures for a person to look at: one phone and one desktop width.
+            if (width === 375 || width === 1440) {
+              await page.screenshot({
+                path: `.verify/${route.name}-${width}-${theme}.png`,
+                fullPage: true,
+              });
+            }
           }
 
           if (consoleErrors.length > 0) {
@@ -179,9 +198,11 @@ async function main(): Promise<void> {
 
           await context.close();
         }
-      }
+      };
+      // Four at a time keeps the run short without loading the machine.
+      await Promise.all(Array.from({ length: 4 }, checkMatrix));
 
-      // 2. Private project visibility check & draft blog exclusion
+      // 2. Sealed and missing project checks & draft blog exclusion
       {
         const context = await browser.newContext({
           viewport: { width: 1440, height: 900 },
@@ -192,26 +213,28 @@ async function main(): Promise<void> {
         const homeText = (await page.evaluate(
           "document.body.innerText",
         )) as string;
-        if (homeText.includes("ROSSO Stack")) {
-          failures.push("Private project ROSSO Stack appeared on /");
+        if (/\b(11|eleven) projects\b/i.test(homeText)) {
+          failures.push("Home claims eleven projects");
         }
-
-        await page.goto(`${BASE_URL}/projects`, { waitUntil: "networkidle" });
-        const projectsText = (await page.evaluate(
-          "document.body.innerText",
-        )) as string;
-        if (projectsText.includes("ROSSO Stack")) {
-          failures.push("Private project ROSSO Stack appeared on /projects");
+        const hiddenSections = (await page.evaluate(
+          `[...document.querySelectorAll("main section, main section *")].filter((el) => getComputedStyle(el).opacity === "0" && !el.closest("[aria-hidden='true']")).length`,
+        )) as number;
+        if (hiddenSections > 0) {
+          failures.push(`${hiddenSections} home elements stay invisible until scrolled`);
         }
+        const pixelBody = (await page.evaluate(
+          `[...document.querySelectorAll("main p")].filter((el) => el.textContent.length > 60 && getComputedStyle(el).fontFamily.startsWith('"Jersey')).length`,
+        )) as number;
+        if (pixelBody > 0) failures.push(`${pixelBody} paragraphs use the pixel font`);
 
-        await page.goto(`${BASE_URL}/projects/rosso-stack`, {
+        await page.goto(`${BASE_URL}/projects/not-a-project`, {
           waitUntil: "networkidle",
         });
-        const privateText = (await page.evaluate(
+        const missingText = (await page.evaluate(
           "document.body.innerText",
         )) as string;
-        if (!privateText.includes("This page does not exist.")) {
-          failures.push("Private slug /projects/rosso-stack did not render 404");
+        if (!missingText.includes("This page does not exist.")) {
+          failures.push("Unknown project slug did not render the not-found page");
         }
 
         await page.goto(
@@ -226,35 +249,42 @@ async function main(): Promise<void> {
         }
 
         // Proprietary Munshiji: redaction notice shown, zero GitHub links in page content
-        await page.goto(`${BASE_URL}/projects/munshiji`, {
-          waitUntil: "networkidle",
-        });
-        const munshijiText = (await page.evaluate(
-          `document.querySelector("main")?.innerText ?? ""`,
-        )) as string;
-        if (!munshijiText.includes("Technical Internals Redacted")) {
-          failures.push(
-            "/projects/munshiji did not render 'Technical Internals Redacted'",
-          );
-        }
-        const munshijiGithubLinks = (await page.evaluate(
-          `document.querySelectorAll('main a[href*="github.com"]').length`,
-        )) as number;
-        if (munshijiGithubLinks !== 0) {
-          failures.push(
-            `/projects/munshiji rendered ${munshijiGithubLinks} GitHub link(s); expected 0`,
-          );
+        for (const { slug } of projects.filter(
+          (project) => project.visibility === "proprietary",
+        )) {
+          await page.goto(`${BASE_URL}/projects/${slug}`, {
+            waitUntil: "networkidle",
+          });
+          const text = (await page.evaluate(
+            `document.querySelector("main")?.innerText ?? ""`,
+          )) as string;
+          if (!/scouting report sealed/i.test(text)) {
+            failures.push(`/projects/${slug} did not show the sealed notice`);
+          }
+          const sourceLinks = await page
+            .locator('main a[href*="github.com"]')
+            .count();
+          if (sourceLinks > 0) {
+            failures.push(`/projects/${slug} shows ${sourceLinks} GitHub link(s)`);
+          }
         }
 
         await context.close();
       }
 
       // 3. CLS & LCP check on / and /projects
-      {
+      for (const [width, theme] of [
+        [375, "dark"],
+        [768, "light"],
+        [1440, "light"],
+        [1440, "dark"],
+      ] as const) {
         const context = await browser.newContext({
-          viewport: { width: 1440, height: 900 },
+          viewport: { width, height: 900 },
+          colorScheme: theme,
         });
         const page = await context.newPage();
+        await setTheme(page, theme);
         await page.addInitScript(`
           window.__cls = 0;
           window.__lcp = 0;
@@ -274,15 +304,16 @@ async function main(): Promise<void> {
 
         for (const path of ["/", "/projects"]) {
           await page.goto(`${BASE_URL}${path}`, { waitUntil: "networkidle" });
+          await page.evaluate("document.fonts.ready");
           await page.waitForTimeout(500);
           const perf = (await page.evaluate(
             `({ cls: window.__cls, lcp: window.__lcp })`,
           )) as { cls: number; lcp: number };
           console.log(
-            `Perf ${path}: CLS=${perf.cls.toFixed(4)}, LCP=${perf.lcp.toFixed(0)}ms`,
+            `Perf ${path} ${width}px ${theme}: CLS=${perf.cls.toFixed(4)}, LCP=${perf.lcp.toFixed(0)}ms`,
           );
           if (perf.cls >= 0.05) {
-            failures.push(`High CLS on ${path}: ${perf.cls.toFixed(4)} >= 0.05`);
+            failures.push(`High CLS on ${path} at ${width}px ${theme}: ${perf.cls.toFixed(4)} >= 0.05`);
           }
         }
         await context.close();
@@ -311,7 +342,7 @@ async function main(): Promise<void> {
           reducedMotion: "reduce",
         });
         const page = await context.newPage();
-        for (const path of ["/", "/projects/agent-office"]) {
+        for (const path of ["/", "/projects", "/projects/agent-office"]) {
           await page.goto(`${BASE_URL}${path}`, { waitUntil: "networkidle" });
           await page.waitForTimeout(600);
           const running = (await page.evaluate(
@@ -352,7 +383,10 @@ async function main(): Promise<void> {
       await browser.close();
     }
   } finally {
-    server.kill();
+    // The preview runs in its own process group, so its child stops as well.
+    if (server.pid && server.exitCode === null) {
+      process.kill(-server.pid, "SIGTERM");
+    }
   }
 
   if (failures.length > 0) {
@@ -362,7 +396,7 @@ async function main(): Promise<void> {
   }
 
   console.log(
-    `\nAudit passed: ${ROUTES.length * VIEWPORTS.length * THEMES.length} matrix checks, privacy/draft isolation, Munshiji redaction, axe-core, CLS, /opensource redirect, reduced-motion, and shortcuts (no Ctrl+K palette).`,
+    `\nAudit passed: ${ROUTES.length * VIEWPORTS.length * THEMES.length} matrix checks, privacy/draft isolation, sealed projects, axe-core, CLS, /opensource redirect, reduced-motion, and shortcuts (no Ctrl+K palette).`,
   );
 }
 

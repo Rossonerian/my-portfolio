@@ -74,7 +74,7 @@ export function TableOfContents({ markdown, className }: TableOfContentsProps) {
   return (
     <div className={className}>
       {/* Compact collapsible TOC on viewports where a side gutter doesn't fit */}
-      <div className="mb-8 rounded-lg border border-border bg-surface/60 px-4 py-3 xl:hidden">
+      <div className="pixel-panel mb-8 px-4 py-3 xl:hidden">
         <button
           type="button"
           onClick={() => setOpen((prev) => !prev)}

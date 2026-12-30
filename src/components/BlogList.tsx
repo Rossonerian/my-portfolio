@@ -63,7 +63,7 @@ export function BlogList({
                   {blog.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="rounded border border-border bg-surface-subtle px-2 py-0.5 font-mono text-[11px] text-muted-foreground"
+                      className="border border-border bg-surface-subtle px-2 py-0.5 font-mono text-[11px] text-muted-foreground"
                     >
                       {tag}
                     </span>

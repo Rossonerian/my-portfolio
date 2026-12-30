@@ -15,12 +15,12 @@ export function ArchitectureFlow({
         return (
           <li key={step.title} className="relative">
             <span
-              className="absolute -left-[13px] top-1 flex size-6 items-center justify-center rounded-full border border-border bg-surface font-mono text-[10px] font-medium tabular-nums text-foreground"
+              className="absolute -left-[13px] top-1 flex size-6 items-center justify-center border-2 border-[var(--pixel-line)] bg-surface font-mono text-[10px] font-medium tabular-nums text-foreground"
               aria-hidden="true"
             >
               {number}
             </span>
-            <div className="rounded-lg border border-border bg-surface p-4 space-y-1">
+            <div className="pixel-panel p-4 space-y-1">
               <h3 className="text-sm font-medium tracking-tight text-foreground">
                 {step.title}
               </h3>

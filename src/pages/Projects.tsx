@@ -80,7 +80,7 @@ export default function Projects() {
   };
 
   return (
-    <Container>
+    <Container className="max-w-5xl">
       <Section className="space-y-8">
         <PageHeader
           title="Work & Case Studies"
@@ -119,7 +119,7 @@ export default function Projects() {
                 type="button"
                 aria-expanded={showAllTags}
                 onClick={() => setShowAllTags((prev) => !prev)}
-                className="rounded-md border border-dashed border-border px-2.5 py-1 font-mono text-xs text-muted-foreground transition-colors duration-150 hover:border-border-strong hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
+                className="min-h-11 sm:min-h-0 border border-dashed border-border px-2.5 py-1 font-mono text-xs text-muted-foreground transition-colors duration-150 hover:border-border-strong hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
               >
                 {showAllTags ? "Show less" : `+${hiddenTagCount} more`}
               </button>
@@ -136,9 +136,9 @@ export default function Projects() {
         </div>
 
         {filteredProjects.length === 0 ? (
-          <div className="rounded-xl border border-border bg-surface p-8 text-center space-y-4">
+          <div className="pixel-panel p-8 text-center space-y-4">
             <p className="text-sm text-muted-foreground">
-              No public projects match &ldquo;{selectedTag}&rdquo;.
+              No projects match &ldquo;{selectedTag}&rdquo;.
             </p>
             <Button
               type="button"
@@ -152,7 +152,7 @@ export default function Projects() {
         ) : !selectedTag ? (
           <div className="space-y-12">
             <div className="space-y-4">
-              <h2 className="text-base font-medium text-foreground">
+              <h2 className="font-pixel text-xl text-foreground">
                 Selected Work
               </h2>
               <div className="space-y-4">
@@ -168,7 +168,7 @@ export default function Projects() {
 
             {moreProjects.length > 0 && (
               <div className="space-y-4 border-t border-border pt-10">
-                <h2 className="text-base font-medium text-foreground">
+                <h2 className="font-pixel text-xl text-foreground">
                   Additional Builds
                 </h2>
                 <div className="grid grid-cols-1 gap-4 md:grid-cols-2">

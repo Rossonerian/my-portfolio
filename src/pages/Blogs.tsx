@@ -46,7 +46,7 @@ export default function Blogs() {
         />
 
         {publishedBlogs.length === 0 ? (
-          <div className="rounded-xl border border-border bg-surface p-8 space-y-4">
+          <div className="pixel-panel p-8 space-y-4">
             <h2 className="text-base font-medium text-foreground">
               No published articles yet
             </h2>

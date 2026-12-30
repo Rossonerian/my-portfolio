@@ -1,29 +1,45 @@
 import { Link } from "react-router";
 import { ArrowRight, Lock } from "lucide-react";
+import { CREATURES } from "@/art/creatures";
+import { PixelSprite } from "@/components/PixelSprite";
 import { Badge } from "@/components/ui/badge";
 
 interface RedactedNoticeProps {
-  visibility: "proprietary" | "private";
+  visibility: "proprietary";
   note?: string;
   projectTitle: string;
+  slug?: string;
 }
 
 export function RedactedNotice({
-  visibility,
+  visibility: _visibility,
   note,
   projectTitle,
+  slug,
 }: RedactedNoticeProps) {
-  const label = visibility === "proprietary" ? "Proprietary" : "Private";
+  const creature =
+    slug && Object.hasOwn(CREATURES, slug)
+      ? CREATURES[slug as keyof typeof CREATURES]
+      : undefined;
 
   return (
-    <div className="rounded-xl border border-border bg-surface p-6 space-y-4">
+    <div className="pixel-panel p-6 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex items-center gap-2 text-sm font-medium text-foreground">
-          <Lock className="size-4 text-muted-foreground" aria-hidden="true" />
-          <span>Technical Internals Redacted</span>
+        <div className="flex items-center gap-3">
+          {creature && (
+            <PixelSprite
+              sprite={creature}
+              scale={3}
+              solid="var(--pixel-line)"
+            />
+          )}
+          <div className="inline-flex items-center gap-2 font-pixel text-xl text-foreground">
+            <Lock className="size-4 text-muted-foreground" aria-hidden="true" />
+            <span>Scouting report sealed</span>
+          </div>
         </div>
-        <Badge variant="secondary" className="font-mono text-[11px]">
-          {label}
+        <Badge variant="secondary" className="font-pixel text-sm">
+          Sealed
         </Badge>
       </div>
 
@@ -35,7 +51,7 @@ export function RedactedNotice({
       <div className="pt-1">
         <Link
           to="/contact"
-          className="group inline-flex items-center gap-1.5 font-mono text-xs text-foreground transition-opacity duration-150 hover:opacity-75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
+          className="group inline-flex min-h-11 sm:min-h-0 items-center gap-1.5 font-mono text-xs text-foreground transition-opacity duration-150 hover:opacity-75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           <span>Request a high-level walkthrough</span>
           <ArrowRight

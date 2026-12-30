@@ -34,7 +34,7 @@ export function HighlightsTimeline({ limit }: { limit?: number }) {
                   <ExternalLink
                     href={item.url}
                     aria-label={`${item.org} external link`}
-                    className="mt-0.5 inline-flex shrink-0 items-center text-muted-foreground transition-colors duration-150 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
+                    className="mt-0.5 inline-flex shrink-0 items-center text-muted-foreground transition-colors duration-150 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     <ArrowUpRight className="size-3.5" aria-hidden="true" />
                   </ExternalLink>
@@ -50,7 +50,7 @@ export function HighlightsTimeline({ limit }: { limit?: number }) {
                   {item.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="rounded-md border border-border bg-surface-subtle px-2 py-0.5 font-mono text-[11px] text-muted-foreground"
+                      className="border border-border bg-surface-subtle px-2 py-0.5 font-mono text-[11px] text-muted-foreground"
                     >
                       {tag}
                     </span>

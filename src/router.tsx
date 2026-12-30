@@ -12,9 +12,9 @@ import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { PageSkeleton } from "@/components/PageSkeleton";
 import { PageTransition } from "@/components/PageTransition";
+import { ScrollProgress } from "@/components/ScrollProgress";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { useGlobalShortcuts } from "@/lib/shortcuts";
-import { SmoothScrollProvider } from "@/lib/smooth-scroll";
 
 const ShortcutsDialog = lazy(() =>
   import("@/components/ShortcutsDialog").then((m) => ({
@@ -74,6 +74,7 @@ function RootShell() {
       </a>
 
       <Navbar />
+      <ScrollProgress />
 
       <main id="main-content" className="flex-1">
         <Suspense fallback={<PageSkeleton />}>
@@ -103,24 +104,22 @@ export function AppRouter() {
       disableTransitionOnChange
     >
       <TooltipProvider>
-        <SmoothScrollProvider>
-          <BrowserRouter>
-            <Routes>
-              <Route element={<RootShell />}>
-                <Route path="/" element={<Home />} />
-                <Route path="/projects" element={<Projects />} />
-                <Route path="/projects/:slug" element={<ProjectDetail />} />
-                <Route path="/opensource" element={<Navigate to="/highlights" replace />} />
-                <Route path="/highlights" element={<Highlights />} />
-                <Route path="/blogs" element={<Blogs />} />
-                <Route path="/blogs/:slug" element={<BlogPost />} />
-                <Route path="/uses" element={<Uses />} />
-                <Route path="/contact" element={<Contact />} />
-                <Route path="*" element={<NotFound />} />
-              </Route>
-            </Routes>
-          </BrowserRouter>
-        </SmoothScrollProvider>
+        <BrowserRouter>
+          <Routes>
+            <Route element={<RootShell />}>
+              <Route path="/" element={<Home />} />
+              <Route path="/projects" element={<Projects />} />
+              <Route path="/projects/:slug" element={<ProjectDetail />} />
+              <Route path="/opensource" element={<Navigate to="/highlights" replace />} />
+              <Route path="/highlights" element={<Highlights />} />
+              <Route path="/blogs" element={<Blogs />} />
+              <Route path="/blogs/:slug" element={<BlogPost />} />
+              <Route path="/uses" element={<Uses />} />
+              <Route path="/contact" element={<Contact />} />
+              <Route path="*" element={<NotFound />} />
+            </Route>
+          </Routes>
+        </BrowserRouter>
       </TooltipProvider>
     </ThemeProvider>
   );

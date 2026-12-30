@@ -22,7 +22,7 @@ export default function Uses() {
         <div className="space-y-10">
           {usesCategories.map((category) => (
             <div key={category.title} className="space-y-3">
-              <h2 className="text-sm font-medium text-foreground">
+              <h2 className="font-pixel text-xl text-foreground">
                 {category.title}
               </h2>
 

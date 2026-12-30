@@ -39,6 +39,7 @@ export const projects = [
     currentlyBuilding: true,
     repoFullName: "Rossonerian/agent-office",
     highlights: [
+      "Latest release v2.1.3 (26 Dec 2026), packaged for macOS, Linux and Windows",
       "Dual interface: native desktop GUI (office-desktop via eframe/egui) and terminal TUI (Kitty Graphics, Sixel/iTerm2, 24-bit half-blocks, and --text)",
       "Real-time desk pod and intern-desk mapping for Claude Code sessions, agy/agy-route calls, Antigravity Swarm Teams, OpenCode, and Codex",
       "Interactive Boss Inbox, permission approve/deny triage, persisted whiteboard checklist, and local Unix socket IPC with zero telemetry",
@@ -147,72 +148,37 @@ export const projects = [
   {
     slug: "karmi",
     title: "Karmi",
-    tagline:
-      "Bounded privacy-scoped AI assistant with FastAPI backend, Flutter mobile client, and shadow model routing.",
+    tagline: "Privacy-scoped AI assistant for mobile and web, in beta.",
     description:
-      "Cross-platform assistant combining a FastAPI + PostgreSQL/Redis gateway, Flutter Android/iOS app, and Python-served web/admin shell with daily request caps.",
-    stack: ["Python", "FastAPI", "PostgreSQL", "Flutter", "Dart", "Redis"],
+      "An AI assistant with clear daily limits, built with a small team as an Android and iOS app with a web companion.",
+    stack: ["Python", "FastAPI", "Flutter", "Dart"],
     links: {
       live: null,
-      github: "https://github.com/Ruud-en-Blauw/Karmi",
+      github: null,
     },
-    visibility: "public",
+    visibility: "proprietary",
     status: "active",
+    redactionNote:
+      "Karmi is team work in progress. Its architecture, data handling and model setup are intentionally withheld.",
     role: "Co-Builder & Release/UI Contributor",
     contribution:
-      "Implemented the Ananta teal theme across the Flutter app and web manifest, release-acceptance verification on device, deterministic markdown cache benchmarks, and privacy/PII scrubbing.",
+      "Built the app's visual theme across mobile and web, checked releases on real devices, and worked on privacy scrubbing.",
     image: null,
     featured: true,
     featuredRank: 3,
     currentlyBuilding: true,
-    repoFullName: "Ruud-en-Blauw/Karmi",
+    repoFullName: null,
     highlights: [
-      "Server-side model gateway enforcing configurable daily request caps with a deterministic demo fallback, so provider keys never reach clients",
-      "Flutter Android/iOS beta client with Clerk email-code and SSO sign-in plus in-app bug reporting",
-      "PostgreSQL with Alembic migrations, Redis rate limits, and Parakh shadow-bundle contract checks in CI",
+      "Android and iOS beta with a matching web companion",
+      "Clear daily usage limits, enforced on the server",
+      "Personal details scrubbed as a design requirement, not an afterthought",
     ],
     overview:
-      "Karmi is a beta AI assistant built around bounded daily usage, server-enforced request caps, and a Flutter mobile client backed by a FastAPI gateway.",
+      "Karmi is a beta AI assistant built around bounded daily use and careful handling of personal data.",
     problem:
-      "Consumer AI assistants often expose provider keys to clients, lack hard daily request caps, or silently swap models without offline evaluation.",
+      "Many consumer AI assistants give people little say over usage limits or how their data is handled.",
     approach:
-      "A server-side FastAPI gateway with PostgreSQL + Redis rate limits and Clerk auth sits behind the Flutter client, while a shadow-only Parakh policy integration records candidate routing decisions without affecting live replies.",
-    docs: {
-      architectureSteps: [
-        {
-          title: "Flutter Mobile & Owned Web Shell",
-          detail:
-            "Android/iOS client and Python-served web/admin shell share one authenticated API surface.",
-        },
-        {
-          title: "FastAPI Gateway & Clerk Auth",
-          detail:
-            "Verifies sessions and routes model calls server-side so provider credentials stay off devices.",
-        },
-        {
-          title: "PostgreSQL + Redis Rate-Limit Store",
-          detail:
-            "Persists conversations with Alembic-managed schema and enforces per-user daily request caps.",
-        },
-        {
-          title: "Shadow-Only Parakh Policy Evaluator",
-          detail:
-            "Scores candidate routing decisions from signed Parakh bundles without changing live responses.",
-        },
-      ],
-      decisions: [
-        {
-          title: "Server-side gateway with strict daily caps",
-          rationale:
-            "Keeps provider keys out of clients and bounds spend per user regardless of client behaviour.",
-        },
-        {
-          title: "Shadow-only model routing",
-          rationale:
-            "Separates offline candidate scoring from live replies so routing changes are measured before they ship.",
-        },
-      ],
-    },
+      "The team keeps sensitive work on the server and the apps thin. Internal implementation details are withheld.",
   },
   {
     slug: "paisaproof",
@@ -368,6 +334,76 @@ export const projects = [
     },
   },
   {
+    slug: "pebble",
+    title: "Pebble",
+    tagline:
+      "Offline-first Markdown daily and card notes for web, desktop and mobile (working title).",
+    description:
+      "A notes app that keeps working without a connection or an account, built from one shared codebase. Currently an unsigned v0 build.",
+    stack: ["TypeScript", "React", "Yjs", "Tauri", "Capacitor", "Rust"],
+    links: {
+      live: null,
+      github: "https://github.com/Rossonerian/cross_platform_notesapp",
+    },
+    visibility: "public",
+    status: "active",
+    license: "MIT",
+    role: "Author",
+    contribution:
+      "Designed and built the shared notes core, the interface, the desktop and mobile shells, and optional device sync.",
+    image: null,
+    featured: false,
+    currentlyBuilding: true,
+    repoFullName: "Rossonerian/cross_platform_notesapp",
+    highlights: [
+      "Notes stay on the device and work offline, with no account needed",
+      "One shared app for web, Tauri desktop and Capacitor mobile",
+      "Optional encrypted sync, still being hardened before a first release",
+    ],
+    overview:
+      "Pebble is an offline-first notes app for daily pages and loose cards. It is an unsigned v0 under a working title.",
+    problem:
+      "Many notes apps need an account or a connection before they are useful, and behave differently on each device.",
+    approach:
+      "Notes live on the device first and merge through Yjs when sync is turned on. Thin desktop and mobile shells wrap the same React app.",
+    docs: {
+      architectureSteps: [
+        {
+          title: "Shared core and interface",
+          detail:
+            "TypeScript packages hold the note model, themes and React interface used on every platform.",
+        },
+        {
+          title: "On-device storage",
+          detail:
+            "IndexedDB on web and desktop, SQLite on mobile.",
+        },
+        {
+          title: "Desktop and mobile shells",
+          detail:
+            "Tauri v2 for desktop and Capacitor for Android and iOS, including widgets and share targets.",
+        },
+        {
+          title: "Optional sync",
+          detail:
+            "Yjs updates merge between devices through a small sync API. Notes work fully without it.",
+        },
+      ],
+      decisions: [
+        {
+          title: "Offline first, sync optional",
+          rationale:
+            "The app must be useful with no server, so sync is an addition and never a requirement.",
+        },
+        {
+          title: "One interface, thin shells",
+          rationale:
+            "Sharing the interface keeps behaviour the same across platforms and keeps native code small.",
+        },
+      ],
+    },
+  },
+  {
     slug: "munshiji",
     title: "Munshiji",
     tagline:
@@ -427,7 +463,7 @@ export const projects = [
     highlights: [
       "Frozen 60-case seed bank split 36 train / 12 calibration / 12 sealed holdout",
       "Fail-closed verify gate checking regressions, dirty Git state, and explicit cost/latency ceilings",
-      "Ed25519-signed read-only shadow bundle export consumed by Karmi",
+      "Ed25519-signed read-only shadow bundle export for a companion app",
       "Interactive Textual TUI alongside an argparse CLI",
     ],
     overview:
@@ -801,41 +837,14 @@ export const projects = [
     approach:
       "Built a cohesive Next.js / TypeScript web experience with custom DNS and integrated OAuth flows.",
   },
-  {
-    slug: "rosso-stack",
-    title: "ROSSO Stack",
-    tagline: "Private multi-agent developer workflow and orchestration harness.",
-    description:
-      "Personal multi-agent routing and verification harness kept private.",
-    stack: ["TypeScript", "Bun", "MCP"],
-    links: {
-      live: null,
-      github: null,
-    },
-    visibility: "private",
-    status: "active",
-    redactionNote:
-      "ROSSO Stack is private and excluded from public listings.",
-    role: "Architect & Maintainer",
-    contribution: "Private internal tooling.",
-    image: null,
-    featured: false,
-    currentlyBuilding: false,
-    repoFullName: null,
-    highlights: [],
-  },
 ] as const satisfies readonly Project[];
 
-export const publicProjects: readonly Project[] = projects.filter(
-  (project) => project.visibility !== "private",
-);
+/** Every entry here is visible. Hidden work is never written to this file. */
+export const publicProjects: readonly Project[] = projects;
 
 export const selectedWorkProjects: readonly Project[] = [...publicProjects]
   .filter((project) => project.featuredRank !== undefined)
   .sort((a, b) => (a.featuredRank ?? 99) - (b.featuredRank ?? 99));
-
-export const currentlyBuildingProjects: readonly Project[] =
-  publicProjects.filter((project) => Boolean(project.currentlyBuilding));
 
 export const secondaryProjects: readonly Project[] = publicProjects.filter(
   (project) => project.featuredRank === undefined,

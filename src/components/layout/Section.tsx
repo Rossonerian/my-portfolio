@@ -10,7 +10,7 @@ export function Section({
   return (
     <section
       id={id}
-      className={cn("py-10 md:py-14", className)}
+      className={cn("scroll-mt-20 py-10 md:py-14", className)}
       {...rest}
     >
       {children}
