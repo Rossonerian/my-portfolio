@@ -45,3 +45,41 @@ bun run audit        # Playwright full-matrix + axe-core WCAG 2.2 AA + CLS + red
 - `bun run art:build` redraws the stadium backgrounds and favicon after a sprite change.
 - `bun run profile:build` redraws the GitHub profile README and its images in `github-profile/`.
 - `bun run audit` needs a Playwright browser. To use one that is already installed, set `AUDIT_CHROMIUM` to its path. Stop any other `vite preview` of this project first.
+
+## Adding a project
+
+Add the entry to `src/data/projects.ts`, then its slug to `scripts/visible-slugs.json`, its page address to `public/sitemap.xml` and a creature to `src/art/creatures.ts`. The build or tests fail if one is missing.
+
+## How the code fits together
+
+The site is a React single-page app built with Vite and hosted on Vercel. Content is typed data in `src/data/`, so there is no CMS or database behind the pages. The same sprites draw the site, its stadium backgrounds and the owner's [GitHub profile README](../github-profile/README.md).
+
+```mermaid
+flowchart LR
+  data["Content<br/>src/data"] --> app["React pages"]
+  art["Sprites<br/>src/art"] --> app
+  app --> build["Vite build and<br/>privacy check"]
+  build --> site["Static site<br/>on Vercel"]
+  art --> profile["GitHub profile<br/>images and README"]
+  data --> profile
+```
+
+| Path | What is there |
+|---|---|
+| `src/data/` | Profile, projects, highlights and other content |
+| `src/art/` | Sprites, palette and drawing code |
+| `src/pages/`, `src/components/` | Pages and interface parts |
+| `scripts/` | Privacy, link and browser checks, and the art generator |
+| `github-profile/` | Generator for the GitHub profile README |
+| `automation/github-discovery/` | Script that [suggests new projects](../automation/github-discovery/README.md) for review |
+| `api/` | Two optional serverless functions that the site does not use yet |
+
+## Known limitations
+
+- **Checks are not automated.** No CI workflow runs the tests, lint, build or audit on a push or pull request.
+- **Project discovery cannot open pull requests yet.** The weekly workflow runs, but GitHub Actions is not allowed to create them in this repository.
+- **The functions in `api/` are off.** They cover GitHub contributions and a visitor count. No page calls them, and the local dev server does not run them.
+- **No articles are published.** The Blogs page works, but both entries are drafts.
+- **JavaScript is required.** Pages are rendered in the browser, so link previews for every page show the home page's title and image.
+- **The audit uses Chromium only.** It does not cover Firefox or Safari.
+- **Hidden-name checks need your list.** Without one, the build prints a warning and skips that part.
